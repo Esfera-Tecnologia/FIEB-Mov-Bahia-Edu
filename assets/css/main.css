@@ -1054,6 +1054,7 @@ html.js-anim .notebook--mini .hw--3 span { animation-delay: 2.5s; }
 .logos__item { flex: none; scroll-snap-align: start; display: grid; place-items: center; width: clamp(170px, 14vw + 60px, 236px); height: 128px; padding: 1.25rem 1.4rem; position: relative; }
 .logos__item + .logos__item::before { content: ""; position: absolute; left: -4px; top: 28%; bottom: 28%; width: 1px; background: var(--rule); }
 .logos__item img { width: auto; height: auto; max-width: 100%; max-height: 58px; object-fit: contain; }
+.logos__item--tall img { max-height: 76px; }
 .logos__item--text { text-align: center; align-content: center; gap: .2rem; }
 .logos__item--text b { font-family: var(--font-head); font-weight: 800; font-size: 1rem; line-height: 1.2; color: var(--mbe-ink); }
 .logos__item--text span { font-size: .85rem; color: var(--muted); line-height: 1.3; }

@@ -106,9 +106,9 @@ def nav_mobile(atual):
             cur = ' aria-current="page"' if atual == "index.html" else ""
             L.append(f'  <li><a class="m-l1__link" href="index.html"{cur}>{e(top["label"])}</a></li>')
             continue
-        sid = f"msub-{i}"
-        L.append(f'  <li><button type="button" class="m-l1__btn" aria-expanded="false" aria-controls="{sid}">{e(top["label"])}{CHEV}</button>')
-        L.append(f'    <div class="m-sub" id="{sid}" hidden><ul>' + "\n" + l2_list(top["filhos"], atual, "      ") + "\n    </ul></div></li>")
+        sid, ativo = f"msub-{i}", " is-section" if contem(top, atual) else ""
+        L.append(f'  <li><button type="button" class="m-l1__btn{ativo}" aria-expanded="{'true' if ativo else 'false'}" aria-controls="{sid}">{e(top["label"])}{CHEV}</button>')
+        L.append(f'    <div class="m-sub" id="{sid}"{'' if ativo else ' hidden'}><ul>' + "\n" + l2_list(top["filhos"], atual, "      ") + "\n    </ul></div></li>")
     return "\n".join(L + ["</ul>"])
 
 def footer_map(atual):
@@ -255,12 +255,6 @@ def politica():
 POL_CORPO, POL_TOC = politica()
 INSTA = CONFIG.get("instagram_url") or ""
 INSTA_H = (INSTA.rstrip("/").rsplit("/", 1)[-1] if INSTA else "")
-def painel_barras():
-    cnt = Counter(m["nv"] for m in MUNS if m["nv"] is not None); mx = max(cnt.values())
-    curto = ["abaixo de 1", "nível 1", "nível 2", "nível 3", "nível 4", "nível 5"]
-    longo = ["abaixo do nível 1", "no nível 1", "no nível 2", "no nível 3", "no nível 4", "no nível 5"]
-    return "".join(f'<li class="nv{k}" style="--h:{cnt.get(k, 0) / mx * 100:.0f}%"><span class="visually-hidden">{cnt.get(k, 0)} municípios {longo[k]}</span>'
-                   f'<b aria-hidden="true">{cnt.get(k, 0)}</b><i aria-hidden="true"></i><span class="bi__rot" aria-hidden="true">{curto[k]}</span></li>' for k in range(6))
 COMP_INSTA = {
     "INSTA_FOOTER": (f'<p class="site-footer__contact"><a href="{e(INSTA)}" target="_blank" rel="noopener">Instagram @{e(INSTA_H)}{EXT}</a></p>' if INSTA else ""),
     "INSTA_CTA": (f'<a class="insta-cta" href="{e(INSTA)}" target="_blank" rel="noopener"><svg class="insta-cta__ico" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span><small>Siga no Instagram</small><b>@{e(INSTA_H)}</b></span>{EXT}</a>' if INSTA else ""),
@@ -276,7 +270,6 @@ COMP = {
     "POL_APROVADO_POR": e(POL["aprovado_por"]),
 }
 COMP.update(COMP_INSTA)
-COMP["PAINEL_BARRAS"] = painel_barras()
 for ano, ed in CONFIG["premio"].items():
     for cat, nomes in ed["categorias"].items():
         COMP[f"PREMIO_{ano}_{geo.norm(cat).replace(' ', '_').upper()}"] = premio_lista(nomes)

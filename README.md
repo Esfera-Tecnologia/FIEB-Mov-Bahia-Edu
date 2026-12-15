@@ -32,7 +32,6 @@ Links nas páginas usam a rota de produção (`href="/acoes/premio"`); o build t
 
 | Parâmetro | Efeito |
 |---|---|
-| `index.html?home=v2` | Home v2, com o destaque do Painel na capa (`?home=v1` volta) |
 | `index.html?municipio=2925931` | Abre a folha de um município (código IBGE) |
 | `?revisao` | Mostra as notas de revisão |
 | `?semcookies` / `?cookies` | Esconde / mostra o aviso de cookies |

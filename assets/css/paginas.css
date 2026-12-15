@@ -382,45 +382,6 @@ body:not([data-pagina="index"]) .members { background: var(--paper); }
 @media (max-width: 600px) { .painel-modal__origem span:not(.visually-hidden) { display: none; } }
 @media (min-width: 960px) { .pg-duas:has(> .pg-texto--largo) { grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 2rem; } }
 
-/* ---------- Home v2: destaque do Painel em faixa de largura total, no fim da capa ----------
-   Folha colada no caderno (fita nas cores da marca) com uma miniatura do painel montada com dados reais
-   (ICA 2025 por município, planilha CNCA_2025). O cartão inteiro é clicável. */
-.capa__painel { position: relative; display: grid; gap: 1.5rem 2.5rem; margin: 3rem 0 1.5rem; padding: 1.75rem clamp(1.25rem, 1rem + 1.5vw, 2.25rem); background: #fff; box-shadow: 0 20px 38px -22px rgba(22,23,29,.55), 0 2px 0 rgba(22,23,29,.06); transform: rotate(-.35deg); transition: transform .25s, box-shadow .25s; cursor: pointer; }
-.capa__painel[hidden] { display: none; }
-.capa__painel:hover, .capa__painel:focus-within { transform: rotate(0) translateY(-3px); box-shadow: 0 26px 44px -22px rgba(22,23,29,.6), 0 2px 0 rgba(22,23,29,.06); }
-@media (min-width: 900px) { .capa__painel { grid-template-columns: minmax(16rem, .8fr) minmax(0, 1.6fr); align-items: center; } }
-.capa__painel-fita { position: absolute; top: -12px; left: 50%; width: 150px; height: 24px; transform: translateX(-50%) rotate(-2deg); background: var(--grad-brand); opacity: .85; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
-.capa__painel-anot { position: absolute; right: 1.25rem; top: -2.7rem; margin: 0; color: var(--acento); font-size: 1.45rem; line-height: 1; display: flex; align-items: flex-end; gap: .1rem; transform: rotate(-3deg); }
-.capa__painel-anot svg { width: 42px; height: 26px; transform: scaleX(-1) translateY(14px); }
-.capa__painel-eyebrow { margin: 0 0 .35rem; font-family: var(--font-head); font-weight: 700; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--purple-600); }
-.capa__painel-t { font-family: var(--font-head); font-weight: 800; font-size: clamp(1.3rem, 1.1rem + .8vw, 1.75rem); line-height: 1.15; margin: 0 0 .5rem; }
-.capa__painel-txt > p:not(.capa__painel-eyebrow) { margin: 0 0 1.1rem; font-size: 1rem; color: #3A3E49; line-height: 1.5; }
-.capa__painel-btn { display: inline-flex; align-items: center; gap: .6rem; white-space: normal; text-align: left; line-height: 1.25; min-height: 54px; padding-inline: 1.25rem; box-shadow: 0 4px 0 var(--blue-900); }
-.capa__painel-btn svg { flex: none; transition: transform .2s; }
-.capa__painel:hover .capa__painel-btn svg { transform: translateX(4px); }
-.capa__painel-btn::after { content: ""; position: absolute; inset: 0; }
-/* miniatura do painel */
-.bi { border: 1px solid #D9DCE3; border-radius: 8px; background: #FBFCFE; padding: .8rem .9rem .7rem; color: #4A4F5C; }
-.bi__cab { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin: 0 0 .7rem; padding-bottom: .5rem; border-bottom: 1px solid #E4E7EE; font-family: var(--font-head); font-weight: 700; font-size: .75rem; letter-spacing: .03em; color: var(--mbe-ink); }
-.bi__cab b { flex: none; padding: .12rem .45rem; border-radius: 3px; background: #F2C811; color: #16171D; font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; }
-.bi__corpo { display: grid; gap: .6rem; }
-@media (min-width: 600px) { .bi__corpo { grid-template-columns: minmax(9rem, .7fr) minmax(0, 2fr); } }
-.bi__kpis { display: grid; gap: .5rem; }
-@media (max-width: 599px) { .bi__kpis { grid-template-columns: repeat(3, 1fr); } }
-.bi__kpis p { margin: 0; padding: .5rem .6rem; background: #fff; border: 1px solid #E4E7EE; border-radius: 6px; line-height: 1.2; font-size: .78rem; }
-.bi__kpis b { display: block; font-family: var(--font-head); font-size: 1.45rem; color: var(--mbe-blue); }
-.bi__kpis p:last-child b { color: var(--orange-700); }
-.bi__graf { margin: 0; background: #fff; border: 1px solid #E4E7EE; border-radius: 6px; padding: .55rem .7rem .45rem; display: flex; flex-direction: column; }
-.bi__graf-t { margin: 0 0 .4rem; font-weight: 600; font-size: .8rem; color: var(--mbe-ink); }
-.bi__barras { list-style: none; margin: 0; padding: 0; flex: 1; min-height: 140px; display: grid; grid-template-columns: repeat(6, 1fr); gap: .6rem; align-items: end; }
-.bi__barras li { height: 100%; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; align-items: end; }
-.bi__barras b { font-family: var(--font-head); font-size: .85rem; color: var(--mbe-ink); padding-bottom: .15rem; }
-.bi__barras i { width: 100%; height: var(--h); min-height: 3px; background: var(--c); border-radius: 3px 3px 0 0; transform-origin: bottom; transition: transform .35s; outline: 1px solid rgba(22,23,29,.08); }
-.bi__rot { font-size: .7rem; color: var(--muted); padding-top: .25rem; text-align: center; line-height: 1.15; }
-.capa__painel:hover .bi__barras i { transform: scaleY(1.05); }
-.bi__fonte { margin: .55rem 0 0; font-size: .7rem; color: var(--muted); line-height: 1.35; }
-@media (prefers-reduced-motion: reduce) { .capa__painel, .capa__painel:hover { transform: none; transition: none; } .bi__barras i, .capa__painel-btn svg { transition: none; transform: none !important; } }
-
 /* ---------- Lições da home: só o número da lição acima do título (15/12/2026) ---------- */
 p.licao-n--tit { font-size: 1.7rem; margin: 0 0 .35rem; line-height: 1; }
 .pg-capa .breadcrumb { margin-bottom: 1rem; }
@@ -453,17 +414,17 @@ button.link-arrow { text-align: left; border: 0; background-color: transparent; 
 .ind-meta__links .link-arrow { color: var(--soc-yellow); font-size: .9rem; padding: .1rem 0; }
 @media (max-width: 640px) { .ind-meta--insight .ind-meta__insight { grid-column: auto; } }
 
-/* Lição 3: títulos do Prêmio e do Painel claramente clicáveis */
-.row-link__title { display: inline-flex; align-items: center; gap: .45rem; color: var(--mbe-blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.row-link__seta { flex: none; transition: transform .2s; }
-.row-link:hover .row-link__seta, .row-link:focus-visible .row-link__seta { transform: translateX(4px); }
+/* Lição 3: Prêmio e Painel com "Saiba mais" visível, como nas frentes (combinado em 07/12/2026) */
 .row-link::after { display: none; }
+.row-link__mais { grid-column: 1 / -1; justify-self: start; margin-top: .25rem; }
+@media (min-width: 800px) { .row-link__mais { grid-column: 2; } }
+.row-link:hover .row-link__mais::after, .row-link:focus-visible .row-link__mais::after { transform: translateX(4px); }
 .front__foto-pend { min-height: 0; border-radius: 0; }
 
 /* Lição 4: Conhecimento para transformar (em breve) */
 .breve { display: grid; gap: 1rem; margin-top: 1.5rem; }
 @media (min-width: 720px) { .breve { grid-template-columns: 1fr 1fr; } }
-.breve__item { position: relative; padding: 1.4rem 1.5rem; background: #fff; border: 2px dashed #CDBFE0; border-radius: var(--radius); }
+.breve__item { position: relative; padding: 1.4rem 1.5rem; background: #fff; border: 2px dashed #DDB9CF; border-radius: var(--radius); }
 .breve__selo { position: absolute; top: -.9rem; right: 1rem; margin: 0; padding: 0 .4rem; background: inherit; color: var(--acento); font-size: 1.4rem; line-height: 1.2; }
 .training .breve__item { background: #fff; }
 .breve__t { font-family: var(--font-head); font-weight: 800; font-size: 1.2rem; margin: 0 0 .4rem; }
@@ -521,3 +482,69 @@ button.link-arrow { text-align: left; border: 0; background-color: transparent; 
 /* Fale conosco: formulário em fundo branco com contorno lilás */
 .contato__form-wrap--branco { background: #fff; border: 2px solid var(--acento); border-radius: var(--radius); box-shadow: none; padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); }
 @media (max-width: 899px) { .par-lista { columns: 2; column-gap: 1.25rem; } .par-lista li { break-inside: avoid; } }
+
+/* =========================================================
+   Rodada 3 (15/12/2026): legibilidade e acessibilidade
+   Observações da comunicação (Michel) e decisão da FIEB:
+   - a fonte manuscrita (Caveat) sai de legendas, datas e rótulos funcionais;
+   - fica só no que é ornamento: "Lição N", numerais dos itens, anotações
+     desenhadas sobre o mapa e os anos do Histórico.
+   ========================================================= */
+.album__slide figcaption .hand,
+.figura figcaption .hand, figcaption.hand,
+.folha__topo .hand, .nota, .par-mapa__nome,
+.form-contato__ok .hand {
+  font-family: var(--font-body); font-weight: 700; letter-spacing: 0;
+}
+.album__slide figcaption .hand { font-size: 1rem; line-height: 1.3; color: var(--mbe-blue); }
+.folha__topo .hand { font-size: .95rem; color: var(--mbe-blue); }
+.nota { font-size: 1.05rem; line-height: 1.4; }
+.par-mapa__nome { font-size: 1.05rem; min-height: 1.4rem; }
+.arte-pend figcaption { font-family: var(--font-body); font-size: 1rem; }
+
+/* rótulos funcionais: margem ("Veja mais no caderno", "em resumo", "edições"),
+   "página anterior / próxima", "em breve", "1ª edição" */
+.pg-margem__t.hand, .pg-seq .hand, .breve__selo.hand, .pg-bloco__rot.hand {
+  font-family: var(--font-head); font-weight: 700; font-size: .74rem; line-height: 1.3;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.pg-margem__t.hand { margin-bottom: .6rem; }
+.breve__selo.hand { font-size: .7rem; top: -.55rem; padding: 0 .5rem; }
+.pg-bloco__rot.hand { margin-bottom: .35rem; }
+
+/* datas: Histórico, eventos, tabela dos encontros, anos das formações */
+.marco__data.hand, .evento__data .hand, .enc__data .hand,
+.item__rot .hand:not([aria-hidden]) {
+  font-family: var(--font-head); font-weight: 800; letter-spacing: 0; line-height: 1.15;
+}
+.marco__data.hand { font-size: 1.05rem; }
+.evento__data .hand { font-size: 1rem; }
+.enc__data .hand { font-size: 1rem; }
+.item__rot .hand:not([aria-hidden]) { font-size: 1.15rem; margin-bottom: .1rem; }
+
+/* contraste dos textos de apoio */
+.figura figcaption, .marco__foto figcaption, .itens--midia .item__midia figcaption { color: #3F4450; font-size: .8rem; }
+.album__slide figcaption small { color: #4A4F5B; }
+.ruler__scale { color: #DCE3F2; font-size: .85rem; }
+.capa__mapa figcaption, .mapa-nivel__leg small { color: #4A4F5B; }
+.form-contato__ok .hand { font-family: var(--font-head); font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+
+/* Menu no celular: retorno visual ao toque e página atual (observação da comunicação, 15/12/2026) */
+.m-l1__link, .m-l1__btn, .m-sub a { -webkit-tap-highlight-color: rgba(154,42,116,.12); transition: background-color .12s; }
+.m-l1__link:active, .m-l1__btn:active, .m-sub a:active { background: #F6E9F1; }
+.m-l1__btn.is-section { color: var(--acento); box-shadow: inset 4px 0 0 var(--acento); }
+.m-l1__link[aria-current="page"] { color: var(--acento); box-shadow: inset 4px 0 0 var(--acento); }
+.m-sub a[aria-current="page"] { color: var(--acento); font-weight: 700; }
+.m-sub a[aria-current="page"]::before { content: "● "; font-size: .6em; vertical-align: middle; }
+.fontes-box { margin: 0 0 1.5rem; padding: .9rem 1rem; background: #fff; border: 1px solid var(--rule); border-left: 4px solid var(--mbe-blue); border-radius: var(--radius); }
+.fontes-box .pg-margem__t { margin-top: 0 !important; color: var(--mbe-blue); }
+.fontes-box__pe { margin: .5rem 0 0; font-size: .82rem; color: #4A4F5B; }
+/* Prêmio: busca nas listas */
+.premio-busca { margin: 1.5rem 0; padding: 1rem 1.1rem; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); }
+.premio-busca label { display: block; font-family: var(--font-head); font-weight: 700; font-size: .95rem; margin-bottom: .5rem; }
+.premio-busca input { width: 100%; min-height: 46px; padding: .5rem .8rem; font: inherit; border: 2px solid var(--mbe-ink); border-radius: 4px; background: #fff; }
+.premio-busca input:focus-visible { outline: 3px solid var(--mbe-orange); outline-offset: 2px; }
+.premio-busca__res { margin: .6rem 0 0; font-size: .95rem; line-height: 1.5; min-height: 1.5em; }
+.cat__lista li.is-achado { background: #F6E9F1; color: var(--acento); font-weight: 700; box-shadow: -6px 0 0 #F6E9F1, 6px 0 0 #F6E9F1; }
+.ind-meta__links button.link-arrow { display: inline; text-align: left; line-height: 1.35; }
+.ind-meta__links button.link-arrow::after { margin-left: .35rem; display: inline-block; }

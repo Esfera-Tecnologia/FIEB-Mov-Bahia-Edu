@@ -93,8 +93,8 @@
       <li class="nav-l2"><a href="como-atuamos.html">Como atuamos?</a></li>
       <li class="nav-l2"><a href="o-desafio-da-bahia.html">O desafio da Bahia</a></li>
     </ul></div></li>
-  <li><button type="button" class="m-l1__btn" aria-expanded="false" aria-controls="msub-2">Nossas ações<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div class="m-sub" id="msub-2" hidden><ul>
+  <li><button type="button" class="m-l1__btn is-section" aria-expanded="true" aria-controls="msub-2">Nossas ações<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="m-sub" id="msub-2"><ul>
       <li class="nav-l2"><a href="nossas-formacoes.html">Nossas formações</a><ul class="nav-l3"><li><a href="encontros-territoriais.html">Encontros territoriais</a></li><li><a href="par.html">Formações para professores</a></li><li><a href="alfabetizacao-inclusiva.html">Alfabetização Inclusiva</a></li><li><a href="liderancas-transformacionais.html">Lideranças Transformacionais para a Escola</a></li></ul></li>
       <li class="nav-l2"><a href="painel-da-educacao.html">Painel da Educação dos Municípios</a></li>
       <li class="nav-l2"><a href="premio.html" aria-current="page">Prêmio Município Alfabetizador</a></li>
@@ -119,6 +119,11 @@
     <div class="pg-texto">
       <p>O <strong>Prêmio Município Alfabetizador</strong> tem como objetivo reconhecer e valorizar gestores e educadores que alcançam resultados expressivos na alfabetização na idade certa, fortalecendo políticas e práticas educacionais capazes de transformar a aprendizagem.</p>
       <p>Os municípios premiados são definidos a partir dos resultados obtidos no Indicador Criança Alfabetizada (ICA).</p>
+      <form class="premio-busca" role="search" aria-label="Procurar município nas listas do Prêmio" onsubmit="return false" data-note="Busca nas listas de premiados (observação da comunicação, 15/12/2026): mostra em que edição e categoria o município foi reconhecido e destaca o nome nas listas abaixo. Funciona só com os nomes já publicados nesta página." data-note-type="confirmado">
+        <label for="premio-q">Procure um município nas listas de premiados</label>
+        <div class="premio-busca__campo"><input id="premio-q" type="search" autocomplete="off" placeholder="Ex.: Malhada de Pedras" aria-describedby="premio-res"></div>
+        <p class="premio-busca__res" id="premio-res" aria-live="polite"></p>
+      </form>
       <div class="figuras figuras--2">
         <figure class="figura foto-pend" data-note="Foto do troféu (pedido de 15/12/2026). Espaço reservado até o envio da foto." data-note-type="provisorio"><span>Foto do troféu</span></figure>
       </div>

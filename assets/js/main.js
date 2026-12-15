@@ -431,22 +431,6 @@
 
   }
 
-  /* ---------- Versão da home: ?home=v2 (ou #home-v2) mostra o destaque do Painel na capa ----------
-     A escolha fica guardada durante a visita (sessionStorage); ?home=v1 ou #home-v1 volta à home padrão.
-     O hash existe porque a prévia hospedada no Claude não repassa parâmetros de URL. */
-  const capaPainel = $("#capa-painel");
-  const aplicarHome = () => {
-    const q = new URLSearchParams(location.search).get("home"), h = (location.hash.match(/^#home-(v[12])$/) || [])[1];
-    const pedido = h || q;
-    try { if (pedido === "v2" || pedido === "v1") sessionStorage.setItem("mbe-home", pedido); } catch {}
-    let v = pedido; if (!v) { try { v = sessionStorage.getItem("mbe-home"); } catch {} }
-    document.body.classList.toggle("home-v2", v === "v2");
-    if (capaPainel) capaPainel.hidden = v !== "v2";
-    if (h) { try { history.replaceState(null, "", location.pathname + location.search); } catch {} }
-  };
-  aplicarHome();
-  window.addEventListener("hashchange", () => { if (/^#home-v[12]$/.test(location.hash)) aplicarHome(); });
-
   /* ---------- Janela de conteúdo incorporado (RF47 Painel · RF20 álbuns do Flickr) ----------
      Uma única janela modal. Cada gatilho informa o que carregar: [data-painel] abre o Power BI;
      [data-album="id"] abre o álbum do Flickr (embed oficial do Flickr). Ambos são "conteúdo incorporado
@@ -690,6 +674,30 @@
       p.addEventListener("click", () => marcar(p.dataset.cod));
     });
     bts.forEach((b) => b.addEventListener("click", () => marcar(b.getAttribute("aria-pressed") === "true" ? null : b.dataset.par, true)));
+  }
+
+  /* ---------- Prêmio: busca nas listas de premiados (15/12/2026) ----------
+     Mostra em que edição e categoria o município aparece e destaca o nome nas listas. */
+  const pq = $("#premio-q");
+  if (pq) {
+    const nz = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    const res = $("#premio-res");
+    const itens = $$(".cat__lista li").map((li) => {
+      const sec = li.closest("section.pg-bloco"), cat = li.closest(".cat");
+      return { li, n: nz(li.textContent), nome: li.textContent.trim(), ano: sec ? sec.querySelector(".pg-h2").textContent.trim() : "", cat: cat ? cat.querySelector(".cat__t").textContent.trim() : "" };
+    });
+    const buscar = () => {
+      const q = nz(pq.value);
+      itens.forEach((x) => x.li.classList.remove("is-achado"));
+      if (q.length < 2) { res.textContent = ""; return; }
+      const ach = itens.filter((x) => x.n.includes(q));
+      ach.forEach((x) => x.li.classList.add("is-achado"));
+      if (!ach.length) { res.textContent = "Nenhum município com esse nome nas listas do Prêmio."; return; }
+      const por = {};
+      ach.forEach((x) => { (por[x.nome] = por[x.nome] || []).push(`${x.ano} · ${x.cat}`); });
+      res.innerHTML = Object.entries(por).slice(0, 6).map(([n, l]) => `<b>${n}</b>: ${l.join("; ")}`).join("<br>") + (Object.keys(por).length > 6 ? "<br>…" : "");
+    };
+    pq.addEventListener("input", buscar);
   }
 
   /* ---------- Fale conosco: validação e envio simulado (RF40) ---------- */

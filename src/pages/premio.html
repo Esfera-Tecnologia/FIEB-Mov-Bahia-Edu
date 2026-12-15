@@ -13,6 +13,11 @@
     <div class="pg-texto">
       <p>O <strong>Prêmio Município Alfabetizador</strong> tem como objetivo reconhecer e valorizar gestores e educadores que alcançam resultados expressivos na alfabetização na idade certa, fortalecendo políticas e práticas educacionais capazes de transformar a aprendizagem.</p>
       <p>Os municípios premiados são definidos a partir dos resultados obtidos no Indicador Criança Alfabetizada (ICA).</p>
+      <form class="premio-busca" role="search" aria-label="Procurar município nas listas do Prêmio" onsubmit="return false" data-note="Busca nas listas de premiados (observação da comunicação, 15/12/2026): mostra em que edição e categoria o município foi reconhecido e destaca o nome nas listas abaixo. Funciona só com os nomes já publicados nesta página." data-note-type="confirmado">
+        <label for="premio-q">Procure um município nas listas de premiados</label>
+        <div class="premio-busca__campo"><input id="premio-q" type="search" autocomplete="off" placeholder="Ex.: Malhada de Pedras" aria-describedby="premio-res"></div>
+        <p class="premio-busca__res" id="premio-res" aria-live="polite"></p>
+      </form>
       <div class="figuras figuras--2">
         <figure class="figura foto-pend" data-note="Foto do troféu (pedido de 15/12/2026). Espaço reservado até o envio da foto." data-note-type="provisorio"><span>Foto do troféu</span></figure>
       </div>

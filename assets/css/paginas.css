@@ -480,10 +480,9 @@ button.link-arrow { text-align: left; border: 0; background-color: transparent; 
 .painel-img__cta::after { content: " →"; }
 
 /* Fale conosco: formulário em fundo branco com contorno lilás */
-/* Fale conosco: cartão leve (15/12/2026 — o contorno grosso pesava). Fundo branco, borda fina
-   e o fio colorido da marca no topo, o mesmo do cabeçalho do menu. */
-.contato__form-wrap--branco { position: relative; background: #fff; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 10px 30px -24px rgba(22,23,29,.35); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); overflow: hidden; }
-.contato__form-wrap--branco::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--grad-brand); }
+/* Fale conosco: como o cliente pediu — fundo branco e só uma linha fina no entorno, na cor de destaque
+   (15/12/2026; o contorno grosso da rodada 2 pesava). */
+.contato__form-wrap--branco { position: relative; background: #fff; border: 1px solid var(--acento); border-radius: 8px; box-shadow: none; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); overflow: hidden; }
 .contato__form-wrap--branco .pg-h2 { margin-top: 0; }
 .contato__form-wrap--branco .campo label { font-family: var(--font-body); font-weight: 700; font-size: 1rem; color: var(--mbe-ink); }
 .contato__form-wrap--branco .campo input[type="text"], .contato__form-wrap--branco .campo input[type="email"], .contato__form-wrap--branco .campo textarea { border: 1px solid #8E929C; border-radius: 6px; background: #fff; transition: border-color .15s, box-shadow .15s; }
@@ -570,3 +569,6 @@ button.link-arrow { text-align: left; border: 0; background-color: transparent; 
 .redes a:focus-visible { outline: 3px solid var(--mbe-orange); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) { .redes a:hover { transform: translateY(-2px); } }
 .contato__form-wrap--branco .campo--check label { font-weight: 400; }
+
+/* Capa no celular: mapa um pouco menor (pedido de 07/12, aprovado em 15/12/2026) */
+@media (max-width: 959px) { .capa__mapa .mapa-nivel__svg { max-width: 84%; margin-inline: auto; } }

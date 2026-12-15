@@ -209,7 +209,7 @@ def premio_lista(nomes):
 def logos(grade=False):
     out = []
     for it in CONFIG["integrantes"]:
-        nome, arq, papel = it["nome"], it.get("logo"), it.get("papel")
+        nome, arq, papel = it["nome"], it.get("logo"), it.get("papel") or "Membro"  # legenda "Membro" nos demais (sugestão de 07/12, aprovada em 15/12/2026)
         if grade:
             tag = f'<p class="integ__papel">{e(papel)}</p>' if papel else ""
             vis = (f'<img src="assets/img/logos/{arq}" alt="{e(nome)}" loading="lazy">' if arq

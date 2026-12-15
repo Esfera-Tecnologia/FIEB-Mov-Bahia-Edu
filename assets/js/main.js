@@ -316,7 +316,7 @@
     return it;
   }
   function folhaHTML(x) {
-    const topo = `<div class="folha__topo"><b>Folha do município</b><span class="hand">Atualizado em ${esc(CFG0.atualizado || "")}</span></div>
+    const topo = `<div class="folha__topo"><b>Folha do município</b></div>
       <div class="folha__id"><div><h2 id="folha-nome" class="folha__nome" tabindex="-1"><small>Alfabetização em</small> ${esc(x.n)}</h2>
       <p class="folha__sub">Percentual de estudantes alfabetizados e metas anuais</p></div>${localizador(x.c)}</div>`;
     const pe = `<div class="folha__pe">

@@ -10,7 +10,7 @@ Fonte: Documento de Requisitos Fase 1 v1.2, seção 3.1. Itens das Fases 2 e 3 n
 | &nbsp;&nbsp;Visão e propósito | `/sobre/visao-e-proposito` | `visao-e-proposito.html` |
 | &nbsp;&nbsp;Histórico | `/sobre/historico` | `historico.html` |
 | &nbsp;&nbsp;Como atuamos? | `/sobre/como-atuamos` | `como-atuamos.html` |
-| &nbsp;&nbsp;O desafio da Bahia | `/sobre/o-desafio-da-bahia` | `o-desafio-da-bahia.html` |
+| &nbsp;&nbsp;O Desafio da Bahia | `/sobre/o-desafio-da-bahia` | `o-desafio-da-bahia.html` |
 | Nossas ações | `—` | `—` |
 | &nbsp;&nbsp;Nossas formações | `/acoes/formacoes` | `nossas-formacoes.html` |
 | &nbsp;&nbsp;&nbsp;&nbsp;Encontros territoriais | `/acoes/formacoes/encontros-territoriais` | `encontros-territoriais.html` |

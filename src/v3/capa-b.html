@@ -1,0 +1,30 @@
+<!-- @section: capa v3 · variação B — proposta da reunião de 11/12: o que é o Movimento + carrossel de fotos à esquerda; mapa com a busca logo abaixo à direita -->
+<section class="capa capa3 capa3--b papel" id="capa" aria-labelledby="hero-titulo" data-variacao="b">
+  <div class="wrap capa3__in">
+    <div class="capa3__texto">
+      <p class="cab"><b>Caderno da Bahia</b><span class="hand escreve" data-local-data aria-hidden="true">{{hoje_extenso}}</span></p>
+      <h1 id="hero-titulo"><span class="capa__n">417</span><span class="capa__h">municípios.<br>Uma meta.</span></h1>
+      <p class="capa__meta">Até 2030, <strong>80% das crianças</strong> baianas alfabetizadas na idade certa.</p>
+      <p class="capa3__oque">O <strong>Movimento Bahia pela Educação</strong> é uma iniciativa intersetorial e apartidária, articulada pela FIEB, que reúne organizações públicas e privadas comprometidas com a melhoria dos indicadores educacionais do estado.</p>
+      <p class="capa3__ctas">
+        <a class="btn btn--primary" href="/sobre/quem-somos">Conheça o Movimento</a>
+        <a class="link-arrow" href="#municipio" data-ir-municipio>Consulte o seu município</a>
+      </p>
+      {{ALBUM}}
+    </div>
+
+    <div class="capa3__dados">
+      <figure class="capa__mapa mapa-nivel capa3__mapa" data-note="Capa v3, variação B (reunião de 11/12): o mapa do ICA continua na primeira tela, à direita, com a busca logo abaixo. As fotos ficam no carrossel à esquerda, sem ligação com o mapa." data-note-type="provisorio">
+        {{MAPA_NIVEIS}}
+        <figcaption>
+          <ul class="capa3__leg">
+            <li><span class="capa3__leg-escala" aria-hidden="true"><i class="nv0"></i><i class="nv1"></i><i class="nv2"></i><i class="nv3"></i><i class="nv4"></i><i class="nv5"></i></span>Nível no ICA {{ica_ano}}: quanto mais escuro, mais crianças alfabetizadas</li>
+          </ul>
+        </figcaption>
+        {{MAPA_TIP}}
+      </figure>
+      {{FORM_MUNICIPIO}}
+    </div>
+  </div>
+  {{ARCO}}
+</section>

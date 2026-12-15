@@ -1,0 +1,37 @@
+<!-- @section: capa v3 · variação A — "Onde o Movimento esteve": o que é o Movimento + mapa com os encontros + faixa de fotos ligada ao mapa -->
+<section class="capa capa3 papel" id="capa" aria-labelledby="hero-titulo" data-variacao="a">
+  <div class="wrap capa3__in">
+    <div class="capa3__texto">
+      <p class="cab"><b>Caderno da Bahia</b><span class="hand escreve" data-local-data aria-hidden="true">{{hoje_extenso}}</span></p>
+      <h1 id="hero-titulo"><span class="capa__n">417</span><span class="capa__h">municípios.<br>Uma meta.</span></h1>
+      <p class="capa__meta">Até 2030, <strong>80% das crianças</strong> baianas alfabetizadas na idade certa.</p>
+      <p class="capa3__oque">O <strong>Movimento Bahia pela Educação</strong> é uma iniciativa intersetorial e apartidária, articulada pela FIEB, que reúne organizações públicas e privadas comprometidas com a melhoria dos indicadores educacionais do estado.</p>
+      <p class="capa3__ctas">
+        <a class="btn btn--primary" href="/sobre/quem-somos">Conheça o Movimento</a>
+        <a class="link-arrow" href="#municipio" data-ir-municipio>Consulte o seu município</a>
+      </p>
+      <p class="capa__fonte">Meta do Compromisso Nacional Criança Alfabetizada (MEC) · Indicador Criança Alfabetizada (ICA) {{ica_ano}}</p>
+    </div>
+
+    <div class="capa3__dados">
+      <figure class="capa__mapa mapa-nivel capa3__mapa" data-note="Capa v3, variação A: o mesmo mapa do ICA, em tons mais suaves, com 7 marcadores numerados nas cidades dos encontros territoriais de 2026 (data/config.json → encontros). Os marcadores são pontos com área de toque de 44 px, independentes do tamanho do município. Passar o mouse, focar ou tocar num marcador destaca a foto correspondente na faixa abaixo, e vice-versa. Clicar no município (fora do marcador) abre a folha, como na v2." data-note-type="provisorio">
+        {{MAPA_NIVEIS_ENC}}
+        <figcaption>
+          <ul class="capa3__leg">
+            <li><i class="capa3__leg-pin" aria-hidden="true">1</i>Encontros territoriais 2026</li>
+            <li><span class="capa3__leg-escala" aria-hidden="true"><i class="nv0"></i><i class="nv1"></i><i class="nv2"></i><i class="nv3"></i><i class="nv4"></i><i class="nv5"></i></span>Nível no ICA {{ica_ano}}: quanto mais escuro, mais crianças alfabetizadas</li>
+          </ul>
+        </figcaption>
+        {{MAPA_TIP}}
+      </figure>
+      {{FORM_MUNICIPIO}}
+    </div>
+
+    <section class="capa3__faixa" aria-labelledby="enc-faixa-t">
+      <h2 id="enc-faixa-t" class="capa3__faixa-t">Onde o Movimento esteve em 2026 <span>· encontros territoriais com gestores e profissionais da educação</span></h2>
+      <ol class="polas" id="enc-faixa">{{ENC_FAIXA}}</ol>
+      <p class="capa3__faixa-cred">Clique numa foto para abrir o álbum do encontro. Fotos: Ivan Cruz e Sergio Pedreira/Coperphoto/Sistema FIEB.</p>
+    </section>
+  </div>
+  {{ARCO}}
+</section>

@@ -346,7 +346,7 @@ for f in sorted((ROOT / "src/pages").glob("*.html")):
 js_data("busca.js", "MBE_BUSCA", indice)
 
 ROTAS_JS = {r: {"nome": " › ".join(l for l, _ in ARQ2CRUMB.get(a, [("Home", None)])), "arquivo": a} for r, a in ROTA2ARQ.items()}
-for meta, main in paginas:
+def render(meta, main):
     arq = meta["arquivo"]
     out = LAYOUT
     out = out.replace("{{NAV_DESKTOP}}", nav_desktop(arq)).replace("{{NAV_MOBILE}}", nav_mobile(arq))
@@ -363,7 +363,71 @@ for meta, main in paginas:
     out = out.replace("{{MAIN}}", main)
     out = out.replace('<body>', f'<body data-pagina="{arq[:-5]}">', 1)
     assert "{{" not in out, (arq, re.findall(r"\{\{[^}]+\}\}", out)[:3])
-    (ROOT / arq).write_text(out, encoding="utf-8")
+    return out
+for meta, main in paginas:
+    (ROOT / meta["arquivo"]).write_text(render(meta, main), encoding="utf-8")
+
+# ------------------------------------------------------------------ v3: nova página inicial (em preparação)
+# Gera o site inteiro em v3/: as páginas internas são as mesmas da raiz; muda só a home.
+#   v3/index.html   → capa variação A ("Onde o Movimento esteve": mapa com os encontros + faixa de fotos)
+#   v3/index-b.html → capa variação B (proposta da reunião de 11/12: carrossel à esquerda, mapa + busca à direita)
+# O resto da home v3 = seções da home atual a partir do Desafio, sem a Lição 1 (foi para a capa) e sem a Lição 4.
+import shutil
+IDX = (ROOT / "src/pages/index.html").read_text(encoding="utf-8")
+def _entre(txt, ini, fim, incl_fim=True):
+    i = txt.index(ini); j = txt.index(fim, i)
+    return txt[i:j + (len(fim) if incl_fim else 0)]
+FOTOS_ENC = {
+    "Juazeiro": ("encontro-territorial-juazeiro-2026.jpg", "Auditório com gestores e profissionais da educação durante o encontro territorial em Juazeiro", "Ivan Cruz/Coperphoto/Sistema FIEB"),
+    "Feira de Santana": ("encontro-territorial-feira-de-santana-2026.jpg", "Participantes do encontro territorial em Feira de Santana acompanham uma palestra", "Sergio Pedreira/Coperphoto/Sistema FIEB"),
+}
+def mapa_niveis_enc():
+    pins = []
+    for k, x in enumerate(CONFIG["encontros"], 1):
+        cod = geo_cod(x["cidade"]); g = next(g for g in geo_muns if int(g["cod"]) == cod); cx, cy = g["c"]
+        pins.append(f'<g class="enc-pin" data-enc="{k}" tabindex="0" role="button" aria-label="{k}. Encontro territorial em {e(x["cidade"])}, {dlong(x["data"])}. Destaca a foto na faixa abaixo.">'
+                    f'<circle class="enc-pin__hit" cx="{cx:.1f}" cy="{cy:.1f}" r="40"/><circle class="enc-pin__c" cx="{cx:.1f}" cy="{cy:.1f}" r="17"/>'
+                    f'<text class="enc-pin__n" x="{cx:.1f}" y="{cy:.1f}" text-anchor="middle" dominant-baseline="central">{k}</text></g>')
+    return mapa_niveis().replace("</svg>", f'<g id="mapa-encontros">{"".join(pins)}</g></svg>', 1)
+def enc_faixa():
+    li = []
+    for k, x in enumerate(CONFIG["encontros"], 1):
+        d = datetime.date.fromisoformat(x["data"]); alb = x["album"].rstrip("/").rsplit("/", 1)[-1]
+        f = FOTOS_ENC.get(x["cidade"])
+        foto = (f'<img src="assets/img/fotos/{f[0]}" alt="{e(f[1])}" width="320" height="213" loading="lazy">' if f
+                else f'<span class="pola__pend" data-note="Foto do encontro de {e(x["cidade"])} a selecionar no álbum do Flickr (atividade da Valma)." data-note-type="provisorio">Foto a selecionar</span>')
+        cred = ""
+        li.append(f'<li class="pola" data-enc="{k}"><a href="{e(x["album"])}" data-album="{alb}" data-album-titulo="Encontro territorial em {e(x["cidade"])} — fotos" aria-haspopup="dialog">'
+                  f'<span class="pola__n" aria-hidden="true">{k}</span><span class="pola__foto">{foto}</span>'
+                  f'<span class="pola__leg"><b>{e(x["cidade"])}</b> {d.day} {MES3[d.month - 1]}</span>{cred}'
+                  f'<span class="visually-hidden">: abrir o álbum de fotos</span></a></li>')
+    return "".join(li)
+PARTES = {
+    "FORM_MUNICIPIO": _entre(IDX, '<form class="pergunta"', "</form>"),
+    "MAPA_TIP": _entre(IDX, '<div class="mapa-nivel__tip capa__tip"', "\n    </figure>", False),
+    "ARCO": re.search(r'<svg class="arc-divider.*?</svg>', IDX, re.S).group(0),
+    "ALBUM": _entre(IDX, '<div class="album about__album"', "\n\n  </div>\n</section>", False).replace("album about__album", "album capa3__album"),
+    "MAPA_NIVEIS_ENC": mapa_niveis_enc(), "ENC_FAIXA": enc_faixa(),
+}
+RESTO = _entre(IDX, "<!-- @section: folha do município", "</main>", False)
+for rot in ("Lição 1", "Lição 4"):
+    RESTO = re.sub(r"<!-- @section: " + rot + r".*?(?=<!-- @section:)", "", RESTO, flags=re.S)
+for de, para in (("Lição 2<", "Lição 1<"), ("Lição 3<", "Lição 2<"), ("Lição 5<", "Lição 3<")):
+    RESTO = RESTO.replace(de, para)
+def home_v3(capa):
+    txt = (ROOT / "src/v3" / capa).read_text(encoding="utf-8")
+    for k, v in PARTES.items(): txt = txt.replace("{{" + k + "}}", v)
+    main = '<main id="conteudo" tabindex="-1">\n\n' + txt + "\n" + RESTO + "</main>"
+    return resolve_links(fill(main, "index.html"), "index.html")
+V3 = ROOT / "v3"
+if V3.exists(): shutil.rmtree(V3)
+V3.mkdir(); shutil.copytree(ROOT / "assets", V3 / "assets")
+V3CSS = '<link rel="stylesheet" href="assets/css/v3.css">\n</head>'
+for meta, main in paginas:
+    corpo = home_v3("capa-a.html") if meta["arquivo"] == "index.html" else main
+    (V3 / meta["arquivo"]).write_text(render(meta, corpo).replace("</head>", V3CSS, 1), encoding="utf-8")
+    if meta["arquivo"] == "index.html":
+        (V3 / "index-b.html").write_text(render(meta, home_v3("capa-b.html")).replace("</head>", V3CSS, 1), encoding="utf-8")
 
 # ------------------------------------------------------------------ docs/rotas.md
 md = ["# Rotas da Fase 1 — gerado por build.py a partir de data/navegacao.json", "",

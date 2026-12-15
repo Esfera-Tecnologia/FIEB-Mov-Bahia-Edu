@@ -679,6 +679,25 @@
     });
   }
 
+  /* ---------- v3, capa A: marcadores dos encontros no mapa ligados à faixa de fotos ----------
+     Passar o mouse, focar ou tocar num marcador destaca a foto (e rola a faixa até ela); passar ou focar
+     uma foto acende o marcador. Clicar na foto abre o álbum (janela da página). */
+  const pins = $$("#mapa-encontros .enc-pin"), polas = $$("#enc-faixa .pola");
+  if (pins.length && polas.length) {
+    const ativar = (k, rolar) => {
+      pins.forEach((p) => p.classList.toggle("is-ativo", p.dataset.enc === k));
+      polas.forEach((li) => li.classList.toggle("is-ativo", li.dataset.enc === k));
+      const li = k && polas.find((x) => x.dataset.enc === k);
+      if (li && rolar) { const f = li.parentElement; f.scrollTo({ left: li.offsetLeft - f.offsetLeft - 8, behavior: reduceMotion ? "auto" : "smooth" }); }
+    };
+    pins.forEach((p) => {
+      ["mouseenter", "focus"].forEach((t) => p.addEventListener(t, () => ativar(p.dataset.enc, true)));
+      p.addEventListener("click", (ev) => { ev.stopPropagation(); ativar(p.dataset.enc, true); });
+      p.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); const a = polas.find((x) => x.dataset.enc === p.dataset.enc); if (a) a.querySelector("a").click(); } });
+    });
+    polas.forEach((li) => ["mouseenter", "focusin"].forEach((t) => li.addEventListener(t, () => ativar(li.dataset.enc, false))));
+  }
+
   /* ---------- Prêmio: busca nas listas de premiados (15/12/2026) ----------
      Mostra em que edição e categoria o município aparece e destaca o nome nas listas. */
   const pq = $("#premio-q");

@@ -1,0 +1,78 @@
+<!-- @pagina {"arquivo": "fale-conosco.html", "titulo": "Fale conosco — Movimento Bahia pela Educação", "descricao": "Contatos do Movimento Bahia pela Educação e formulário de mensagem para a coordenação executiva."} -->
+<main id="conteudo" tabindex="-1">
+<!-- @page: Fale conosco (RF40) — modelo padrão: capa + texto com margem (formulário no texto; contatos na margem) -->
+<section class="pg-capa papel" aria-labelledby="pg-titulo" data-bloco="capa">
+  <div class="wrap pg-capa__in">
+    {{BREADCRUMB}}
+    <p class="cab"><b>{{SECAO}}</b><span class="hand">fale conosco</span></p>
+    <h1 id="pg-titulo" class="pg-titulo">Fale conosco</h1>
+    <p class="pg-lead">Escreva para a coordenação executiva do Movimento pelo formulário ou pelos contatos desta página.</p>
+  </div>
+</section>
+
+<section class="pg-sec" aria-label="Contatos e formulário" data-bloco="texto-margem">
+  <div class="wrap pg-duas">
+    <div class="pg-texto pg-texto--largo">
+      <div class="contato__form-wrap papel" data-bloco="formulario">
+        <form class="form-contato" id="form-contato" novalidate data-note="RF40: valida antes do envio, com o erro em texto junto a cada campo e resumo anunciado a leitores de tela; exige aceite da Política de Privacidade; Mensagem até 2.000 caracteres; Município preenchido com a cidade identificada quando a localização foi autorizada na capa (pode ser alterado). Anti-spam: campo oculto (honeypot), limite de envios e CAPTCHA, integrados na implementação. ENVIO SIMULADO no protótipo: nada é enviado. Para ver a mensagem de falha, abra a página com ?falha." data-note-type="provisorio">
+          <h2 class="pg-h2">Envie uma mensagem</h2>
+          <p class="form-contato__obrig">Campos com <span aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> são obrigatórios.</p>
+          <div class="form-contato__erros" id="fc-erros" tabindex="-1" hidden></div>
+
+          <div class="campo">
+            <label for="fc-nome">Nome <span aria-hidden="true">*</span></label>
+            <input id="fc-nome" name="nome" type="text" autocomplete="name" required aria-describedby="fc-nome-erro" maxlength="120">
+            <p class="campo__erro" id="fc-nome-erro"></p>
+          </div>
+          <div class="campo">
+            <label for="fc-email">E-mail <span aria-hidden="true">*</span></label>
+            <input id="fc-email" name="email" type="email" autocomplete="email" required aria-describedby="fc-email-erro" maxlength="160">
+            <p class="campo__erro" id="fc-email-erro"></p>
+          </div>
+          <div class="campo">
+            <label for="fc-mun">Município</label>
+            <input id="fc-mun" name="municipio" type="text" autocomplete="address-level2" aria-describedby="fc-mun-ajuda" maxlength="80">
+            <p class="campo__ajuda" id="fc-mun-ajuda">Opcional.</p>
+          </div>
+          <div class="campo">
+            <label for="fc-msg">Mensagem <span aria-hidden="true">*</span></label>
+            <textarea id="fc-msg" name="mensagem" rows="7" maxlength="2000" required aria-describedby="fc-msg-cont fc-msg-erro"></textarea>
+            <p class="campo__ajuda" id="fc-msg-cont" aria-live="polite">Até 2.000 caracteres.</p>
+            <p class="campo__erro" id="fc-msg-erro"></p>
+          </div>
+          <div class="campo campo--hp" aria-hidden="true">
+            <label for="fc-site">Não preencha este campo</label>
+            <input id="fc-site" name="site" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="campo campo--check">
+            <input id="fc-aceite" name="aceite" type="checkbox" required aria-describedby="fc-aceite-erro">
+            <label for="fc-aceite">Li e aceito a <a href="/privacidade">Política de Privacidade</a>. <span aria-hidden="true">*</span></label>
+            <p class="campo__erro" id="fc-aceite-erro"></p>
+          </div>
+          <div class="captcha-pend" data-note="CAPTCHA: o serviço (por exemplo, reCAPTCHA, hCaptcha ou Turnstile) será definido com a infraestrutura da FIEB. O espaço fica reservado; nenhuma marca de serviço é simulada." data-note-type="provisorio">
+            <span>Verificação contra envios automáticos</span>
+          </div>
+          <button type="submit" class="btn btn--primary">Enviar mensagem</button>
+        </form>
+        <div class="form-contato__ok" id="fc-ok" tabindex="-1" role="status" hidden data-note="Confirmação de recebimento (RF40.4). No protótipo o envio é simulado: nada foi enviado." data-note-type="provisorio">
+          <p class="hand">mensagem recebida</p>
+          <h2 class="pg-h2">Obrigado pela mensagem</h2>
+          <p>Sua mensagem foi enviada para a coordenação executiva do Movimento Bahia pela Educação.</p>
+          <button type="button" class="btn btn--ghost" id="fc-nova">Escrever outra mensagem</button>
+        </div>
+      </div>
+    </div>
+    <aside class="pg-margem" aria-label="Nesta página">
+      <p class="pg-margem__t hand">contatos</p>
+      <ul class="contact-list contact-list--pg">
+        <li><span>E-mail</span><a href="mailto:bahiapelaeducacao@fieb.org.br">bahiapelaeducacao@fieb.org.br</a></li>
+        <li><span>Coordenadora Executiva do Movimento Bahia pela Educação</span><span class="contact-list__v"><b>Daniela Bitencourt</b><br><a href="mailto:daniela.bitencourt@fieb.org.br">daniela.bitencourt@fieb.org.br</a></span></li>
+        <li><span>Telefone</span><a href="tel:+5571999952729">(71) 99995-2729</a></li>{{INSTA_LI}}
+      </ul>
+      <figure class="arte-pend" data-note="RF40: &quot;colocar a arte das crianças&quot; (Textos Etapa 1). Arte ainda não recebida; o espaço fica reservado até a definição." data-note-type="provisorio">
+        <figcaption class="hand">arte das crianças</figcaption>
+      </figure>
+    </aside>
+  </div>
+</section>
+</main>

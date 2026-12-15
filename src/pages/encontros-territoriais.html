@@ -1,0 +1,58 @@
+<!-- @pagina {"arquivo": "encontros-territoriais.html", "titulo": "Encontros territoriais — Movimento Bahia pela Educação", "descricao": "Sete encontros territoriais em 2026, em Juazeiro, Ilhéus, Feira de Santana, Vitória da Conquista, Barreiras, Eunápolis e Salvador, com 1.156 profissionais da educação certificados."} -->
+<main id="conteudo" tabindex="-1">
+<!-- @page: Encontros territoriais (RF20) — modelo padrão: capa + texto com margem + bloco "tabela" -->
+<section class="pg-capa papel" aria-labelledby="pg-titulo" data-bloco="capa">
+  <div class="wrap pg-capa__in">
+    {{BREADCRUMB}}
+    <p class="cab"><b>{{SECAO}}</b><span class="hand">nossas formações · encontros</span></p>
+    <h1 id="pg-titulo" class="pg-titulo">Encontros territoriais</h1>
+    <p class="pg-lead">Os <strong>Encontros Territoriais do Movimento Bahia pela Educação</strong> foram realizados em sete municípios baianos ao longo de 2026 e reuniram representantes de mais da metade dos municípios do estado.</p>
+  </div>
+</section>
+
+<section class="pg-sec" aria-label="Sobre os encontros" data-bloco="texto-margem">
+  <div class="wrap pg-duas">
+    <div class="pg-texto">
+      <p>Ao todo, foram certificados 1.156 profissionais, entre secretários municipais de educação, coordenadores pedagógicos, gestores escolares, formadores, articuladores e técnicos educacionais.</p>
+      <p>A programação contou com palestras e debates sobre alfabetização na idade certa, letramento matemático, financiamento educacional e boas práticas na gestão da educação pública.</p>
+      <p>Entre os palestrantes estiveram referências nacionais da área educacional, como Mozart Neves Ramos, Maria Helena Guimarães de Castro, Kátia Smole, Leomar da Silva, Cristiane Chica, Silvia Regina Longato e Cenilza Pereira.</p>
+      <p>A expressiva participação dos municípios baianos evidencia o fortalecimento do compromisso coletivo com a melhoria da educação e reforça o papel do Movimento como espaço de cooperação, articulação e disseminação de políticas voltadas à garantia do direito de aprender.</p>
+    </div>
+    <aside class="pg-margem" aria-label="Nesta página">
+      <p class="pg-margem__t hand">em números</p>
+      <p class="num"><b>7</b> encontros em 2026</p>
+      <p class="num"><b>1.156</b> profissionais certificados</p>
+      <p class="pg-margem__t hand">no caderno</p>
+      <ul class="pg-margem__links"><li><a class="link-arrow" href="/acoes/formacoes">Nossas formações</a></li><li><a class="link-arrow" href="/sobre/historico">Histórico</a></li></ul>
+    </aside>
+  </div>
+</section>
+
+<section class="pg-bloco pg-bloco--papel2" id="os-encontros" aria-labelledby="os-encontros-t" data-bloco="tabela">
+  <div class="wrap">
+    <header class="pg-bloco__cab">
+      <h2 id="os-encontros-t" class="pg-h2">Os sete encontros</h2>
+      <p class="pg-intro">Ordene por data, município ou participantes. Os álbuns de fotos, publicados no Flickr do Sistema FIEB, abrem nesta página.</p>
+    </header>
+    <div class="enc" data-note="RF20: tabela ordenável por data, município e participantes (botões no cabeçalho, com aria-sort e aviso da ordem). No celular, cada encontro vira um cartão. &quot;Ver álbum de fotos&quot; abre o álbum do Flickr na janela da página (embed oficial do Flickr, conteúdo de terceiros sujeito ao consentimento de cookies), com link para o álbum completo; sem JavaScript, o link leva ao Flickr. Foto de destaque: só Feira de Santana tem foto publicada no protótipo; as demais ficam com o espaço reservado até a definição da foto nos álbuns (fotos autorizadas pelo cliente em 20/11/2026). Local de Salvador: o texto traz &quot;auditório Federação das Indústrias do Estado da Bahia da (FIEB)&quot;; a tabela ajusta a ordem das palavras para &quot;auditório da Federação das Indústrias do Estado da Bahia (FIEB)&quot; — confirmar." data-note-type="provisorio">
+      <table class="enc__tab" id="enc-tab">
+        <caption class="visually-hidden">Encontros territoriais de 2026: foto, município, data, local, participantes e álbum de fotos. Os botões do cabeçalho ordenam a tabela.</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="enc__foto-h"><span class="visually-hidden">Foto</span></th>
+            <th scope="col" aria-sort="none"><button type="button" data-ordenar="municipio">Município<span class="enc__seta" aria-hidden="true"></span></button></th>
+            <th scope="col" aria-sort="ascending"><button type="button" data-ordenar="data">Data<span class="enc__seta" aria-hidden="true"></span></button></th>
+            <th scope="col">Local</th>
+            <th scope="col" aria-sort="none"><button type="button" data-ordenar="participantes">Participantes<span class="enc__seta" aria-hidden="true"></span></button></th>
+            <th scope="col">Álbum de fotos</th>
+          </tr>
+        </thead>
+        <tbody>
+{{ENCONTROS_TABELA}}
+        </tbody>
+      </table>
+      <p class="visually-hidden" id="enc-status" role="status"></p>
+    </div>
+  </div>
+</section>
+</main>

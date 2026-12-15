@@ -19,6 +19,19 @@ Protótipo navegável da Fase 1 conforme o Documento de Requisitos Fase 1 v1.2, 
 | `assets/data/*.js` | Dados para o navegador, gerados pelo build |
 | `docs/` | Modelo de página interna (CMS), rotas e notas |
 
+## Versões do protótipo
+
+Cada versão fica numa pasta própria e abre como um site completo, para comparar as mudanças. A lista está em `versoes.html` (página de apoio à revisão, fora do menu).
+
+| Endereço | Versão | Como é mantida |
+|---|---|---|
+| raiz (`index.html` …) | Versão vigente (hoje a v2) | Gerada pelo `build.py` |
+| `v1/` | Antes dos ajustes de dezembro de 2026 (commit `34ac9c1`) | Cópia congelada; **não editar** |
+| `v2/` | Ajustes de dezembro de 2026 (rodadas 1 a 3, PR #3) | Cópia congelada da raiz em 15/12/2026; **não editar** |
+| `v3/` | Nova página inicial (em preparação) | Será gerada pelo `build.py` |
+
+O build não toca em `v1/` e `v2/`. Os links das páginas são relativos, então a navegação funciona inteira dentro de cada pasta.
+
 ## Como alterar e publicar
 
 1. Edite `src/`, `data/` ou `assets/css|js|img`.

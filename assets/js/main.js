@@ -655,8 +655,8 @@
   }
 
   /* ---------- PAR: mapa e lista ligados (RF19) ----------
-     Passar o mouse, tocar ou focar um município no mapa destaca o nome na lista; clicar ou tocar um nome
-     da lista destaca o município no mapa (pedido de 15/12/2026: nomes clicáveis). */
+     Passar o mouse, tocar ou focar um município no mapa destaca o nome na lista; passar o mouse, focar ou tocar
+     um nome da lista pinta o município no mapa (pedido de 15/12/2026). */
   const parMapa = $(".mapa-par--grande");
   if (parMapa) {
     const nomeEl = $("#par-nome"), bts = $$("#par-lista [data-par]");
@@ -673,7 +673,10 @@
       ["mouseenter", "focus"].forEach((t) => p.addEventListener(t, () => marcar(p.dataset.cod)));
       p.addEventListener("click", () => marcar(p.dataset.cod));
     });
-    bts.forEach((b) => b.addEventListener("click", () => marcar(b.getAttribute("aria-pressed") === "true" ? null : b.dataset.par, true)));
+    bts.forEach((b) => {
+      ["mouseenter", "focus"].forEach((t) => b.addEventListener(t, () => marcar(b.dataset.par)));
+      b.addEventListener("click", () => marcar(b.dataset.par, true));
+    });
   }
 
   /* ---------- Prêmio: busca nas listas de premiados (15/12/2026) ----------

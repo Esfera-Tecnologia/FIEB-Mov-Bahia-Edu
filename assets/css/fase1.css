@@ -64,8 +64,10 @@ html.js-anim .album__slide.is-ativo img { animation: sub-in .45s ease both; }
 #mapa-muns path { stroke: #fff; stroke-width: .5; cursor: pointer; }
 #mapa-muns path:hover { stroke: var(--mbe-ink); stroke-width: 1.2; }
 #mapa-muns path.sel { stroke: var(--mbe-orange); stroke-width: 2.4; }
+#mapa-muns path.toque { stroke: var(--mbe-ink); stroke-width: 2.2; }
 .mapa-nivel__contorno { fill: none; stroke: var(--mbe-ink); stroke-width: 1.4; pointer-events: none; }
-.nv0 { --c: #F3E7C9; } .nv1 { --c: #CFE0EF; } .nv2 { --c: #9EC2E3; } .nv3 { --c: #6A9DD0; } .nv4 { --c: #3B6DB7; } .nv5 { --c: #1B3A7F; } .nd { --c: #fff; }
+/* escala lilás → roxo (pedido de 15/12/2026), do nível mais baixo ao mais alto */
+.nv0 { --c: #F4EEF8; } .nv1 { --c: #E0D0EE; } .nv2 { --c: #C5A9DF; } .nv3 { --c: #A57ECB; } .nv4 { --c: #7F52AE; } .nv5 { --c: #55287F; } .nd { --c: #fff; }
 #mapa-muns path { fill: var(--c); }
 #mapa-muns path.nd { fill: url(#nd-hach); fill: #EEE; }
 .mapa-nivel__titulo { font-family: var(--font-head); font-weight: 700; font-size: .85rem; margin: .6rem 0 .4rem; }

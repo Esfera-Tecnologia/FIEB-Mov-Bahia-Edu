@@ -7,7 +7,7 @@
     <div class="capa__texto">
       <p class="cab"><b>Caderno da Bahia</b><span class="hand escreve" data-local-data aria-hidden="true">{{hoje_extenso}}</span></p>
       <h1 id="hero-titulo"><span class="capa__n">417</span><span class="capa__h">municípios.<br>Uma meta.</span></h1>
-      <p class="capa__meta">Até 2030, <strong>80% das crianças</strong> baianas alfabetizadas na idade certa. Hoje, a Bahia tem <strong>{{ica_ba}}%</strong> e ocupa a <strong>{{ranking}}ª posição</strong> no ranking nacional.</p>
+      <p class="capa__meta">Até 2030, <strong>80% das crianças</strong> baianas alfabetizadas na idade certa.</p>
       <p class="capa__fonte">Meta do Compromisso Nacional Criança Alfabetizada (MEC) · Indicador Criança Alfabetizada (ICA) {{ica_ano}}</p>
       <form class="pergunta" id="municipio" novalidate data-note="RF51 / RF07: a chamada &quot;Tudo sobre a educação no seu município&quot; leva a este campo. Busca nos municípios da planilha CNCA_2025 (414), com sugestões a partir de 2 letras, com ou sem acento. Abre a folha do município na própria home, com endereço próprio (?municipio=código IBGE)." data-note-type="confirmado">
         <p class="pergunta__cta" id="cta-municipio">Tudo sobre a educação no seu município</p>
@@ -20,11 +20,11 @@
           <button type="submit" class="btn btn--primary">Abrir a folha</button>
         </div>
         <p id="mun-ajuda" class="capa__aviso" role="status">Alfabetização, metas até 2030 e nível no ICA. Digite ao menos 2 letras ou toque no mapa.</p>
-        <p class="capa__exp">Experimente: <button type="button" data-mun="2925931">Quixabeira</button> · <button type="button" data-mun="2919900">Macururé</button> · <button type="button" data-mun="2918407">Juazeiro</button> · <button type="button" data-mun="2927408">Salvador</button></p>
+        <p class="capa__exp">Experimente: <button type="button" data-mun="2927408">Salvador</button> · <button type="button" data-mun="2919405">Licínio de Almeida</button> · <button type="button" data-mun="2920304">Malhada de Pedras</button> · <button type="button" data-mun="2916856">Itatim</button></p>
       </form>
-      <p class="capa__links"><a class="link-arrow" href="/sobre/quem-somos" data-pending>Conheça o Movimento</a></p>
+      <p class="capa__links"><button type="button" class="link-arrow capa__link-painel" data-painel>Painel da Educação dos Municípios</button></p>
     </div>
-    <figure class="capa__mapa mapa-nivel" data-note="Malha municipal do IBGE (CC0) colorida pelo nível de cada município no ICA 2025 (planilha CNCA_2025). Quanto mais escuro, mais crianças alfabetizadas: a página do caderno mais preenchida." data-note-type="confirmado">
+    <figure class="capa__mapa mapa-nivel" data-note="Malha municipal do IBGE (CC0) colorida pelo nível de cada município no ICA 2025 (planilha CNCA_2025), em tons de lilás a roxo (15/12/2026). Quanto mais escuro, mais crianças alfabetizadas. No celular e em telas de toque, o primeiro toque destaca o município e mostra o resultado; o botão &quot;Abrir a folha&quot; confirma (evita abrir o município errado ao tocar áreas pequenas). No celular o mapa aparece logo depois do título, antes da busca." data-note-type="confirmado">
       <p class="capa__dica hand" aria-hidden="true">toque no seu<br>município<svg viewBox="0 0 70 40"><path d="M6 4 C 20 30, 45 34, 64 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M54 22 L65 30 L53 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
       {{MAPA_NIVEIS}}
       <figcaption>
@@ -32,6 +32,10 @@
         <ul class="mapa-nivel__leg">{{LEGENDA_NIVEIS}}</ul>
       </figcaption>
       <div class="mapa-nivel__tip capa__tip" id="mapa-tip" hidden></div>
+      <div class="mapa-escolha" id="mapa-escolha" hidden aria-live="polite">
+        <p class="mapa-escolha__txt"><b id="mapa-escolha-nome"></b><span id="mapa-escolha-dado"></span></p>
+        <button type="button" class="btn btn--primary btn--sm" id="mapa-escolha-abrir">Abrir a folha</button>
+      </div>
     </figure>
   </div>
   <div class="wrap">
@@ -79,26 +83,26 @@
   <div class="wrap about__grid">
     <div class="about__intro" data-anim="rise">
       <p class="licao-n licao-n--tit">Lição 1</p>
-      <h2 id="about-titulo" class="h2">Movimento Bahia pela Educação</h2>
+      <h2 id="about-titulo" class="h2">O que é o Movimento</h2>
       <p class="lead">O Movimento Bahia pela Educação é uma iniciativa intersetorial e apartidária, articulada pela Federação das Indústrias do Estado da Bahia (FIEB), que reúne organizações públicas e privadas comprometidas com a melhoria dos indicadores educacionais do estado.</p>
       <ul class="link-list">
-        <li><a href="/sobre/quem-somos" data-pending>Quem somos</a></li>
+        <li><a href="/sobre/quem-somos" data-pending>Conheça o Movimento</a></li>
         <li><a href="/sobre/historico" data-pending>Histórico</a></li>
         <li><a href="/sobre/como-atuamos" data-pending>Como atuamos?</a></li>
       </ul>
     </div>
 
-    <div class="album about__album" id="album" role="region" aria-roledescription="carrossel" aria-label="Fotos do Movimento" data-note="RF01: até 4 fotos do Movimento, com troca automática, avançar, voltar e pausar. Os Textos Etapa 1 pedem o carrossel junto ao texto &quot;O que é&quot;. Fotos publicadas pelo Sistema FIEB, com uso autorizado pelo cliente (20/11/2026). Nenhuma mostra crianças." data-note-type="provisorio">
+    <div class="album about__album" id="album" role="region" aria-roledescription="carrossel" aria-label="Fotos do Movimento" data-note="RF01: fotos do Movimento, com troca automática (o carrossel aceita mais fotos: basta acrescentar slides; legendas corrigidas pelo cliente em 15/12/2026), avançar, voltar e pausar. Os Textos Etapa 1 pedem o carrossel junto ao texto &quot;O que é&quot;. Fotos publicadas pelo Sistema FIEB, com uso autorizado pelo cliente (20/11/2026). Nenhuma mostra crianças." data-note-type="provisorio">
       <div class="album__folha">
         <span class="album__fita album__fita--a" aria-hidden="true"></span><span class="album__fita album__fita--b" aria-hidden="true"></span>
         <div class="album__slides" aria-live="off" id="album-slides">
           <figure class="album__slide is-ativo" role="group" aria-roledescription="slide" aria-label="1 de 4">
-            <img src="assets/img/fotos/capacitacao-2025-fieb.jpg" alt="Profissionais da educação reunidos em mesas no auditório da FIEB, com a marca do Movimento nos telões" width="1200" height="800">
-            <figcaption><span class="hand">Formação no auditório da FIEB, 2025</span><small>Foto: Valter Pontes/Coperphoto/Sistema FIEB</small></figcaption>
+            <img src="assets/img/fotos/cafe-com-a-imprensa-2025.jpg" alt="Participantes reunidos em mesas no auditório da FIEB, com a marca do Movimento nos telões, durante o Café com a Imprensa" width="1200" height="800">
+            <figcaption><span class="hand">Café com a Imprensa</span><small>Foto: Valter Pontes/Coperphoto/Sistema FIEB</small></figcaption>
           </figure>
           <figure class="album__slide" role="group" aria-roledescription="slide" aria-label="2 de 4" hidden>
-            <img src="assets/img/fotos/encontro-territorial-2026-03.jpg" alt="Auditório com gestores e profissionais da educação durante um encontro territorial" width="1200" height="800" loading="lazy">
-            <figcaption><span class="hand">Encontros territoriais, 2026</span><small>Foto: Ivan Cruz/Coperphoto/Sistema FIEB</small></figcaption>
+            <img src="assets/img/fotos/encontro-territorial-juazeiro-2026.jpg" alt="Auditório com gestores e profissionais da educação durante o encontro territorial em Juazeiro" width="1200" height="800" loading="lazy">
+            <figcaption><span class="hand">Encontro em Juazeiro, 10 de março de 2026</span><small>Foto: Ivan Cruz/Coperphoto/Sistema FIEB</small></figcaption>
           </figure>
           <figure class="album__slide" role="group" aria-roledescription="slide" aria-label="3 de 4" hidden>
             <img src="assets/img/fotos/encontro-territorial-feira-de-santana-2026.jpg" alt="Participantes do encontro territorial em Feira de Santana acompanham uma palestra" width="1200" height="800" loading="lazy">
@@ -142,11 +146,10 @@
   <div class="wrap">
     <div class="challenge__head" data-anim="rise">
       <p class="licao-n licao-n--tit licao-n--light">Lição 2</p>
-      <h2 id="desafio-titulo" class="h2">Como está a Bahia?</h2>
-      <p class="lead">O estado tem índice de {{ica_ba}}%, conforme o dado mais recente do Indicador Criança Alfabetizada {{ica_ano}}, e ocupa a {{ranking}}ª posição no ranking nacional de alfabetização na idade certa, cenário que demanda mobilização conjunta.</p>
+      <h2 id="desafio-titulo" class="h2">O desafio da Bahia</h2>
     </div>
 
-    <figure class="ruler" data-anim="ruler" style="--now:{{ica_ba}}%;--goal:80%" data-note="RF16 / RN02: 55% (ICA 2025, valor corrigido pelo cliente em 15/12/2026) e meta de 80% até 2030 (CNCA/MEC), conforme os Textos Etapa 1. Pendente: metodologia resumida do ICA (PD13)." data-note-type="confirmado">
+    <figure class="ruler" data-anim="ruler" style="--now:{{ica_ba}}%;--goal:80%" data-note="RF16 / RN02: 55% (ICA 2025, valor corrigido pelo cliente em 15/12/2026) e meta de 80% até 2030 (CNCA/MEC). Pedido de 15/12/2026: sem texto abaixo do título, insight no lugar de &quot;Atualizado em&quot;, links &quot;Saiba mais&quot; no lugar de &quot;Metodologia&quot; e sem os três quadros abaixo da régua. Metodologia resumida do ICA segue pendente (PD13)." data-note-type="confirmado">
       <figcaption class="ruler__cap">
         <span class="ruler__title">Crianças alfabetizadas na idade certa na Bahia × meta 2030</span>
       </figcaption>
@@ -157,34 +160,13 @@
         <div class="ruler__goal"><span class="ruler__goal-pin"></span><span class="ruler__goal-label"><b>80%</b> meta 2030</span></div>
       </div>
       <div class="ruler__scale" aria-hidden="true"><span>0%</span><span>20%</span><span>40%</span><span>60%</span><span>80%</span><span>100%</span></div>
-      <dl class="ind-meta ind-meta--light">
+      <dl class="ind-meta ind-meta--light ind-meta--insight">
         <div><dt>Fonte</dt><dd>Indicador Criança Alfabetizada (ICA) — MEC. Meta: Compromisso Nacional Criança Alfabetizada</dd></div>
         <div><dt>Ano de referência</dt><dd>{{ica_ano}}</dd></div>
-        <div><dt>Atualizado em</dt><dd>{{atualizado_br}}</dd></div>
-        <div data-note="Metodologia resumida do ICA a fornecer pela coordenação (PD13). Entrará na página O desafio da Bahia." data-note-type="provisorio"><dt>Metodologia</dt><dd><a href="/sobre/o-desafio-da-bahia" data-pending>Saiba mais em O desafio da Bahia</a></dd></div>
+        <div class="ind-meta__insight"><dt>Em resumo</dt><dd>O estado tem <b>{{ica_ba}}%</b> e ocupa a <b>{{ranking}}ª posição</b> no ranking nacional de alfabetização na idade certa.</dd></div>
+        <div><dt>Saiba mais</dt><dd class="ind-meta__links"><button type="button" class="link-arrow link-arrow--light" data-painel>Painel da Educação dos Municípios</button><a class="link-arrow link-arrow--light" href="/sobre/o-desafio-da-bahia">O desafio da Bahia</a></dd></div>
       </dl>
     </figure>
-
-    <div class="challenge__grid challenge__grid--f1">
-      <div class="ideb rank" data-anim="rise">
-        <h3 class="h5">Ranking nacional</h3>
-        <p class="ideb__value"><b>{{ranking}}ª</b><span>posição da Bahia na alfabetização na idade certa</span></p>
-        <p class="ind-src">Fonte: Textos do Movimento (Etapa 1), com base no ICA {{ica_ano}}</p>
-        <a class="link-arrow link-arrow--light" href="/sobre/o-desafio-da-bahia" data-pending>O desafio da Bahia</a>
-      </div>
-
-      <div class="finder finder--f1" data-anim="rise">
-        <h3 class="finder__title">O seu município no caderno</h3>
-        <p class="finder__txt">Veja a evolução do percentual de crianças alfabetizadas desde 2023, as metas anuais até 2030, o nível no ICA e a participação na avaliação.</p>
-        <a class="btn btn--sun" href="#municipio" data-ir-municipio>Abra a folha do seu município</a>
-      </div>
-
-      <div class="painel-chamada" data-anim="rise">
-        <h3 class="h5">Painel da Educação dos Municípios</h3>
-        <p>Dados abertos do MEC, do Inep e do IBGE para acompanhar a aprendizagem em cada município baiano.</p>
-        <button type="button" class="btn btn--light" data-painel>Acessar o Painel da Educação dos Municípios</button>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -197,95 +179,63 @@
         <h2 id="work-titulo" class="h2">Como o Movimento atua?</h2>
         <p class="lead">Ações gratuitas para professores, gestores e redes municipais, orientadas por dados.</p>
       </div>
-      <a class="link-arrow" href="/sobre/como-atuamos" data-pending>Como atuamos?</a>
+      <a class="link-arrow" href="/sobre/como-atuamos">Como atuamos?</a>
     </div>
 
     <div class="fronts">
-      <article class="front front--par" data-anim="rise">
-        <figure class="front__art front__mapa-par" data-note="Mapa dos 31 municípios do PAR em 2026 (lista dos Textos Etapa 1), sobre a malha do IBGE." data-note-type="confirmado">
-          {{MAPA_PAR}}
-        </figure>
-        <div class="front__body">
-          <p class="front__kicker">Frente 1 · Professores</p>
-          <h3 class="h3">Formação continuada de professores</h3>
-          <p>O Programa Alfabetização Responsável (PAR), do Sesi Bahia e do Sesi São Paulo, apoia os municípios que enfrentam maiores desafios na alfabetização na idade certa.</p>
-          <dl class="facts">
-            <div><dt>Em 2026</dt><dd>cerca de 1.800 professores alfabetizadores em 31 municípios</dd></div>
-            <div><dt>Carga horária</dt><dd>40 horas, em quatro trilhas formativas</dd></div>
-          </dl>
-          <a class="link-arrow" href="/acoes/formacoes/par" data-pending>Saiba mais sobre o PAR</a>
-        </div>
-      </article>
-
       <article class="front front--territorios" data-anim="rise">
-        <figure class="front__art front__photo">
-          <img src="assets/img/fotos/encontro-territorial-feira-de-santana-2026.jpg" width="799" height="533" loading="lazy" alt="Gestores públicos em auditório durante o encontro territorial de Feira de Santana; no telão, a apresentação do Movimento.">
-          <figcaption class="photo-cap photo-cap--below">Feira de Santana, 14 de abril de 2026 · Foto: Sergio Pedreira/Coperphoto/Sistema FIEB</figcaption>
-        </figure>
+        <figure class="front__art foto-pend front__foto-pend" data-note="Frente 1: foto de um encontro territorial diferente das que estão no carrossel da Lição 1 (Juazeiro e Feira de Santana). Espaço reservado até a escolha da foto (pedido de 15/12/2026)." data-note-type="provisorio"><span>Foto de um encontro territorial</span></figure>
         <div class="front__body">
-          <p class="front__kicker">Frente 2 · Gestores e profissionais da educação</p>
+          <p class="front__kicker">Frente 1 · Gestores e profissionais da educação</p>
           <h3 class="h3">Encontros territoriais</h3>
           <p>Sete encontros em 2026 reuniram representantes de mais da metade dos municípios do estado, com 1.156 profissionais certificados.</p>
           <ol class="dates">{{ENCONTROS}}</ol>
-          <a class="link-arrow" href="/acoes/formacoes/encontros-territoriais" data-pending>Saiba mais sobre os encontros</a>
+          <a class="link-arrow" href="/acoes/formacoes/encontros-territoriais">Saiba mais sobre os encontros</a>
+        </div>
+      </article>
+
+      <article class="front front--par" data-anim="rise">
+        <figure class="front__art foto-pend front__foto-pend" data-note="Frente 2: imagem neutra que represente de modo genérico as formações para professores, a enviar (pedido de 15/12/2026)." data-note-type="provisorio"><span>Imagem das formações para professores</span></figure>
+        <div class="front__body">
+          <p class="front__kicker">Frente 2 · Professores</p>
+          <h3 class="h3">Formação continuada</h3>
+          <p>Somente em 2026, as formações realizadas pelo Movimento Bahia pela Educação alcançaram mais de 2 mil professores, de várias partes da Bahia, incluindo os municípios com os cenários mais desafiadores em alfabetização de crianças na idade certa.</p>
+          <a class="link-arrow" href="/acoes/formacoes">Saiba mais sobre as formações</a>
         </div>
       </article>
     </div>
 
     <div class="work__more" data-anim="stagger">
-      <a class="row-link" href="/acoes/premio" data-pending>
-        <span class="row-link__title">Prêmio Município Alfabetizador</span>
-        <span class="row-link__text">Reconhece os municípios com os maiores índices de alfabetização na idade certa, a partir do ICA: 11 municípios na 1ª edição (15/12/2025) e 62 na 2ª edição (27/11/2026), com menção honrosa aos maiores avanços.</span>
+      <a class="row-link" href="/acoes/premio">
+        <span class="row-link__title">Prêmio Município Alfabetizador<svg class="row-link__seta" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="row-link__text">Reconhece os municípios com os maiores índices de alfabetização na idade certa, a partir do ICA: 11 municípios na 1ª edição (15/12/2025) e 62 na 2ª edição (27/11/2026), com menção honrosa aos maiores avanços, em pontos percentuais.</span>
       </a>
-      <a class="row-link" href="/acoes/painel-da-educacao" data-pending>
-        <span class="row-link__title">Painel da Educação dos Municípios</span>
+      <a class="row-link" href="/acoes/painel-da-educacao">
+        <span class="row-link__title">Painel da Educação dos Municípios<svg class="row-link__seta" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <span class="row-link__text">Uso de dados estruturados para orientar ações e decisões, além de monitorar resultados.</span>
       </a>
     </div>
   </div>
 </section>
 
-<!-- @section: Lição 4 — Como apoiamos os educadores? (RF02.3, RF18, RF19, RF21) -->
+<!-- @section: Lição 4 — Conhecimento para transformar (Fase 2: Biblioteca e Downloads) -->
 <section class="training section" id="licao-4" aria-labelledby="training-titulo">
   <div class="wrap">
-    <div class="section-head section-head--row" data-anim="rise">
-      <div>
-        <p class="licao-n licao-n--tit">Lição 4</p>
-        <h2 id="training-titulo" class="h2">Como apoiamos os educadores?</h2>
-        <p class="lead">Formações gratuitas já realizadas pelo Movimento.</p>
-      </div>
-      <a class="link-arrow" href="/acoes/formacoes" data-pending>Nossas formações</a>
+    <div class="section-head" data-anim="rise">
+      <p class="licao-n licao-n--tit">Lição 4</p>
+      <h2 id="training-titulo" class="h2">Conhecimento para transformar</h2>
+      <p class="lead">Um espaço com materiais para apoiar o trabalho de educadores e gestores: biblioteca e downloads.</p>
     </div>
-
-    <div class="tl tl--f1" data-anim="stagger">
-      <article class="tl__item tl__item--trilhas">
-        <p class="tl__status"><span class="status status--closed">PAR · 2026</span><span class="tl__when">40 horas</span></p>
-        <h3 class="tl__title">As quatro trilhas do PAR</h3>
-        <ol class="trilhas__lista">
-          <li><b>Alfabetizar com sentido</b><span>Cultura, concepções e direito de aprender.</span></li>
-          <li><b>Alfabetizar é construir caminhos</b><span>Componentes essenciais da alfabetização e práticas pedagógicas.</span></li>
-          <li><b>Pensar Matemática</b><span>Letramento, estratégias e significados.</span></li>
-          <li><b>Da avaliação à intervenção pedagógica</b><span>Uso intencional dos dados da aprendizagem.</span></li>
-        </ol>
-        <a class="link-arrow" href="/acoes/formacoes/par" data-pending>Conheça o PAR</a>
+    <div class="breve" data-anim="rise" data-note="Pedido de 15/12/2026: a Lição 4 passa a apresentar &quot;Conhecimento para transformar&quot;, previsto para a Fase 2 (Biblioteca e Downloads no cronograma). Sem links nesta fase (RN15). O texto de apresentação é da Esfera e precisa de validação." data-note-type="provisorio">
+      <article class="breve__item">
+        <p class="breve__selo hand">em breve</p>
+        <h3 class="breve__t">Biblioteca</h3>
+        <p>Publicações, estudos e materiais de referência sobre alfabetização na idade certa.</p>
       </article>
-
-      <article class="tl__item tl__item--closed tl__item--photo">
-        <img class="tl__photo" src="assets/img/fotos/fernando-lauria.jpg" width="700" height="407" loading="lazy" alt="O neurocientista Fernando Lauria fala ao microfone em um palco.">
-        <div class="tl__content">
-          <p class="tl__status"><span class="status status--closed">Realizado</span><span class="tl__when">set e out 2026 · on-line</span></p>
-          <h3 class="tl__title">Alfabetização Inclusiva</h3>
-          <p class="tl__meta">Três aulas com o neurocientista Fernando Lauria, no canal do YouTube do Sesi Bahia, sobre neurociência, aprendizagem e inclusão. Mais de mil participantes certificados.</p>
-          <a class="link-arrow" href="/acoes/formacoes/alfabetizacao-inclusiva" data-pending>Saiba mais</a>
-          <p class="photo-cap">Foto: Divulgação</p>
-        </div>
-      </article>
-
-      <article class="tl__item tl__item--closed">
-        <p class="tl__status"><span class="status status--closed">Realizado</span><span class="tl__when">12 nov e 5 dez 2025</span></p>
-        <h3 class="tl__title">Lideranças Transformacionais para a Escola</h3>
-        <p class="tl__meta">174 participantes de 51 municípios certificados, no auditório da FIEB, com Mozart Neves Ramos, Kátia Smole, Filomena Siqueira e Carlos Eduardo Sanches.</p>
-        <a class="link-arrow" href="/acoes/formacoes/liderancas-transformacionais" data-pending>Saiba mais</a>
+      <article class="breve__item">
+        <p class="breve__selo hand">em breve</p>
+        <h3 class="breve__t">Downloads</h3>
+        <p>Materiais das formações e dos encontros para baixar e usar na rede.</p>
       </article>
     </div>
   </div>
@@ -300,13 +250,16 @@
     <div class="join__grid join__grid--f1" data-anim="stagger">
       <div class="join__card join__card--contact">
         <span class="join__kicker">Dúvidas, sugestões ou interesse em participar das ações</span>
-        <span class="join__name">Escreva para a coordenação do Movimento</span>
+        <span class="join__name">Escreva para o Movimento</span>
         <ul class="contact-list">
           <li><span>E-mail</span><a href="mailto:bahiapelaeducacao@fieb.org.br">bahiapelaeducacao@fieb.org.br</a></li>
           <li><span>Coordenação executiva</span><span class="contact-list__v">Daniela Bitencourt · <a href="mailto:daniela.bitencourt@fieb.org.br">daniela.bitencourt@fieb.org.br</a></span></li>
-          <li><span>Telefone</span><a href="tel:+5571999952729">(71) 99995-2729</a></li>{{INSTA_LI}}
+          <li><span>Telefone</span><a href="tel:+5571999952729">(71) 99995-2729</a></li>
         </ul>
-        <a class="btn btn--primary" href="/participe/fale-conosco" data-pending>Fale conosco</a>
+        <div class="join__acoes">
+          <a class="btn btn--primary" href="/participe/fale-conosco">Fale conosco</a>
+          {{INSTA_CTA}}
+        </div>
       </div>
     </div>
   </div>

@@ -308,7 +308,7 @@
     const P = CFG0.premio || {};
     Object.entries(P).forEach(([ano, cats]) => Object.entries(cats).forEach(([cat, cods]) => {
       if (!cods.includes(c)) return;
-      it.push(`<li class="ok"><span><strong>${cat === "Menção honrosa" ? `Menção honrosa no Prêmio ${ano}` : `Prêmio Município Alfabetizador ${ano} · ${cat}`}</strong><small>${ano === "2025" ? "1ª edição, 15 dez 2025" : "2ª edição, 27 nov 2026"}</small></span></li>`);
+      it.push(`<li class="ok"><span><strong>${cat === "Menção honrosa" ? `Menção honrosa no Prêmio ${ano}` : `Prêmio Município Alfabetizador ${ano} · ${cat}`}</strong><small>${ano === "2025" ? "1ª edição, 15 dez 2025" : "2ª edição, 27 nov 2026"}${cat === "Menção honrosa" ? " · maiores avanços no ICA entre 2024 e 2025, em pontos percentuais" : ""}</small></span></li>`);
     }));
     if ((CFG0.par || []).includes(c)) it.push(`<li class="ok"><span><strong>Professores no PAR em 2026</strong><small>Programa Alfabetização Responsável</small></span></li>`);
     const sede = (CFG0.encontros || []).find(([k]) => k === c);
@@ -393,7 +393,22 @@
   /* mapa por nível: clique e nome ao passar o mouse */
   const gm = $("#mapa-muns"), tip = $("#mapa-tip"), figM = $(".mapa-nivel");
   if (gm) {
-    gm.addEventListener("click", (ev) => { const c = ev.target.dataset && ev.target.dataset.cod; if (c) escolher(+c); });
+    /* Toque (celular/tablet): o 1º toque destaca e mostra o resultado; "Abrir a folha" confirma.
+       Mouse: clique abre a folha direto. */
+    const esc = $("#mapa-escolha");
+    let toque = false, escolhido = null;
+    gm.addEventListener("pointerdown", (ev) => { toque = ev.pointerType === "touch" || ev.pointerType === "pen"; });
+    gm.addEventListener("click", (ev) => {
+      const c = ev.target.dataset && ev.target.dataset.cod; if (!c) return;
+      if (!toque || !esc) { escolher(+c); return; }
+      const x = BYC[c]; escolhido = +c;
+      $$("#mapa-muns path.toque").forEach((p) => p.classList.remove("toque"));
+      ev.target.classList.add("toque"); ev.target.parentNode.append(ev.target);
+      $("#mapa-escolha-nome").textContent = x ? x.n : "";
+      $("#mapa-escolha-dado").textContent = !x || x.sem ? " · sem resultado na avaliação" : ` · ${x.r[2]}% em 2025 · ${x.f}`;
+      esc.hidden = false; tip.hidden = true;
+    });
+    if (esc) $("#mapa-escolha-abrir").addEventListener("click", () => { if (escolhido) { esc.hidden = true; $$("#mapa-muns path.toque").forEach((p) => p.classList.remove("toque")); escolher(escolhido); } });
     gm.addEventListener("mousemove", (ev) => {
       const c = ev.target.dataset && ev.target.dataset.cod; const x = c && BYC[c];
       if (!x) { tip.hidden = true; return; }
@@ -655,23 +670,26 @@
     }));
   }
 
-  /* ---------- PAR: nome do município no mapa e na lista (RF19) ---------- */
+  /* ---------- PAR: mapa e lista ligados (RF19) ----------
+     Passar o mouse, tocar ou focar um município no mapa destaca o nome na lista; clicar ou tocar um nome
+     da lista destaca o município no mapa (pedido de 15/12/2026: nomes clicáveis). */
   const parMapa = $(".mapa-par--grande");
   if (parMapa) {
-    const nomeEl = $("#par-nome"), itens = $$("#par-lista li");
-    const marcar = (p) => {
-      const n = p ? p.querySelector("title").textContent : "";
+    const nomeEl = $("#par-nome"), bts = $$("#par-lista [data-par]");
+    const marcar = (cod, rolar) => {
+      const p = cod ? $(`path[data-cod="${cod}"]`, parMapa) : null;
       $$("path.is-ativo", parMapa).forEach((x) => x.classList.remove("is-ativo"));
-      itens.forEach((li) => li.classList.toggle("is-ativo", !!n && normz(li.textContent) === normz(n)));
-      if (p) p.classList.add("is-ativo");
-      nomeEl.textContent = n;
+      bts.forEach((b) => { const on = !!cod && b.dataset.par === String(cod); b.classList.toggle("is-ativo", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+      if (p) { p.classList.add("is-ativo"); p.parentNode.appendChild(p); }
+      nomeEl.textContent = p ? p.querySelector("title").textContent : "";
+      if (p && rolar && parMapa.getBoundingClientRect().top < 0) parMapa.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
     };
     $$("path.par", parMapa).forEach((p) => {
       p.setAttribute("role", "img"); p.setAttribute("aria-label", p.querySelector("title").textContent);
-      ["mouseenter", "focus"].forEach((t) => p.addEventListener(t, () => marcar(p)));
-      p.addEventListener("click", () => marcar(p));
+      ["mouseenter", "focus"].forEach((t) => p.addEventListener(t, () => marcar(p.dataset.cod)));
+      p.addEventListener("click", () => marcar(p.dataset.cod));
     });
-    parMapa.addEventListener("mouseleave", () => { if (!parMapa.contains(document.activeElement)) marcar(null); });
+    bts.forEach((b) => b.addEventListener("click", () => marcar(b.getAttribute("aria-pressed") === "true" ? null : b.dataset.par, true)));
   }
 
   /* ---------- Fale conosco: validação e envio simulado (RF40) ---------- */

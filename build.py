@@ -86,6 +86,7 @@ def l2_list(children, atual, ind):
 def nav_desktop(atual):
     L = ['<ul class="nav-l1">']
     for i, top in enumerate(nav["principal"]):
+        if top.get("menu") is False: continue
         if "filhos" not in top:
             cur = ' aria-current="page"' if atual == "index.html" else ""
             L.append(f'  <li><a class="nav-l1__link" href="index.html"{cur}>{e(top["label"])}</a></li>')
@@ -100,6 +101,7 @@ def nav_desktop(atual):
 def nav_mobile(atual):
     L = ['<ul class="m-l1">']
     for i, top in enumerate(nav["principal"]):
+        if top.get("menu") is False: continue
         if "filhos" not in top:
             cur = ' aria-current="page"' if atual == "index.html" else ""
             L.append(f'  <li><a class="m-l1__link" href="index.html"{cur}>{e(top["label"])}</a></li>')
@@ -174,12 +176,12 @@ def mapa_par(w=300, grande=False):
     mg, mw, mh = geo.municipios(w, tol=0.01 if w <= 300 else 0.006)
     c, _, _ = geo.outline(w)
     assert len([g for g in mg if int(g["cod"]) in alvo]) == 31
-    ps = "".join(f'<path d="{g["d"]}"{" class=\"par\" tabindex=\"0\"" if (grande and int(g["cod"]) in alvo) else (" class=\"par\"" if int(g["cod"]) in alvo else "")}><title>{e(g["nome"])}</title></path>' for g in mg)
+    ps = "".join(f'<path d="{g["d"]}"{(" class=\"par\" tabindex=\"0\" data-cod=\"" + str(g["cod"]) + "\"") if (grande and int(g["cod"]) in alvo) else (" class=\"par\"" if int(g["cod"]) in alvo else "")}><title>{e(g["nome"])}</title></path>' for g in mg)
     leg = '' if grande else '<p class="mapa-par__leg"><i aria-hidden="true"></i>31 municípios do PAR em 2026</p>'
     return (f'<svg class="mapa-par{" mapa-par--grande" if grande else ""}" viewBox="0 0 {mw:.0f} {mh:.0f}" role="img" aria-label="Mapa da Bahia com os 31 municípios do PAR em 2026: {e(", ".join(PAR))}.">'
             f'<g>{ps}</g><path class="mapa-par__contorno" d="{c}"/></svg>{leg}')
 def par_lista():
-    return "".join(f"<li>{e(n)}</li>" for n in PAR)
+    return "".join(f'<li><button type="button" data-par="{geo_cod(n)}">{e(n)}</button></li>' for n in PAR)
 
 def encontros_datas():
     return "".join(f'<li><b>{x["data"][8:10]} {MES3[int(x["data"][5:7]) - 1]}</b> {e(x["cidade"])}</li>' for x in CONFIG["encontros"])
@@ -261,6 +263,7 @@ def painel_barras():
                    f'<b aria-hidden="true">{cnt.get(k, 0)}</b><i aria-hidden="true"></i><span class="bi__rot" aria-hidden="true">{curto[k]}</span></li>' for k in range(6))
 COMP_INSTA = {
     "INSTA_FOOTER": (f'<p class="site-footer__contact"><a href="{e(INSTA)}" target="_blank" rel="noopener">Instagram @{e(INSTA_H)}{EXT}</a></p>' if INSTA else ""),
+    "INSTA_CTA": (f'<a class="insta-cta" href="{e(INSTA)}" target="_blank" rel="noopener"><svg class="insta-cta__ico" aria-hidden="true" viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span><small>Siga no Instagram</small><b>@{e(INSTA_H)}</b></span>{EXT}</a>' if INSTA else ""),
     "INSTA_LI": (f'<li><span>Instagram</span><a href="{e(INSTA)}" target="_blank" rel="noopener">@{e(INSTA_H)}{EXT}</a></li>' if INSTA else ""),
 }
 COMP = {

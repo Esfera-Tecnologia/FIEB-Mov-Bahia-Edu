@@ -45,7 +45,7 @@
     },
     {
       "label": "Nossas ações",
-      "descricao": "Formações já realizadas, o Painel da Educação dos Municípios e o Prêmio Município Alfabetizador.",
+      "descricao": "Formações, Painel da Educação dos Municípios, Prêmio Município Alfabetizador e mais.",
       "filhos": [
         {
           "label": "Nossas formações",
@@ -53,28 +53,28 @@
           "status": "pagina",
           "filhos": [
             {
-              "label": "PAR — Programa Alfabetização Responsável",
-              "url": "/acoes/formacoes/par",
-              "status": "pagina",
-              "arquivo": "par.html"
-            },
-            {
               "label": "Encontros territoriais",
               "url": "/acoes/formacoes/encontros-territoriais",
               "status": "pagina",
               "arquivo": "encontros-territoriais.html"
             },
             {
-              "label": "Lideranças Transformacionais para a Escola",
-              "url": "/acoes/formacoes/liderancas-transformacionais",
+              "label": "Formações para professores",
+              "url": "/acoes/formacoes/par",
               "status": "pagina",
-              "arquivo": "liderancas-transformacionais.html"
+              "arquivo": "par.html"
             },
             {
               "label": "Alfabetização Inclusiva",
               "url": "/acoes/formacoes/alfabetizacao-inclusiva",
               "status": "pagina",
               "arquivo": "alfabetizacao-inclusiva.html"
+            },
+            {
+              "label": "Lideranças Transformacionais para a Escola",
+              "url": "/acoes/formacoes/liderancas-transformacionais",
+              "status": "pagina",
+              "arquivo": "liderancas-transformacionais.html"
             }
           ],
           "arquivo": "nossas-formacoes.html"
@@ -94,16 +94,12 @@
       ]
     },
     {
-      "label": "Participe",
-      "descricao": "Fale com a coordenação do Movimento.",
-      "filhos": [
-        {
-          "label": "Fale conosco",
-          "url": "/participe/fale-conosco",
-          "status": "pagina",
-          "arquivo": "fale-conosco.html"
-        }
-      ]
+      "label": "Fale conosco",
+      "url": "/participe/fale-conosco",
+      "status": "pagina",
+      "arquivo": "fale-conosco.html",
+      "menu": false,
+      "_nota": "Fora do menu principal até a Fase 2 (Participe volta com as inscrições). Acesso pelo botão do cabeçalho, pela Lição 5 e pelo rodapé."
     }
   ],
   "rodape": [

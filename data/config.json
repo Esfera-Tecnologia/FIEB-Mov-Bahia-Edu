@@ -110,11 +110,12 @@
       "papel": "Articuladora"
     },
     {
-      "nome": "Governo do Estado da Bahia",
-      "logo": "governo-bahia.png"
+      "nome": "Serviço Social da Indústria (Sesi)",
+      "logo": "sesi.svg",
+      "papel": "Coordenação executiva"
     },
     {
-      "nome": "Secretaria da Educação do Estado da Bahia",
+      "nome": "Governo do Estado da Bahia e Secretaria da Educação do Estado da Bahia",
       "logo": "secretaria-educacao-ba.png"
     },
     {
@@ -138,10 +139,6 @@
       "logo": "sebrae.svg"
     },
     {
-      "nome": "Serviço Social da Indústria (Sesi)",
-      "logo": "sesi.svg"
-    },
-    {
       "nome": "Federação das Empresas de Transportes dos Estados da Bahia e Sergipe (Fetrabase)",
       "logo": "fetrabase.png"
     },
@@ -161,10 +158,6 @@
     {
       "nome": "Instituto Natura",
       "logo": "instituto-natura.png"
-    },
-    {
-      "nome": "Serviço Social do Transporte e Serviço Nacional de Aprendizagem do Transporte (SEST SENAT)",
-      "logo": "sest-senat.png"
     }
   ],
   "premio": {
@@ -279,6 +272,7 @@
     }
   },
   "_grafia": "Nomes do Prêmio 2026 com grafia corrigida só para ligar ao município (lbicuí, Conceicão, Lajedāo, Botuporā, Erico): revisão pendente PD16.",
-  "instagram_url": "",
-  "_instagram": "Instagram confirmado pelo cliente (20/11/2026). Preencher instagram_url com o endereço do perfil: o link aparece no rodapé, na Lição 5 e no Fale conosco. Vazio = não aparece (RN15)."
+  "instagram_url": "https://www.instagram.com/bahiapelaeducacao/",
+  "_instagram": "Instagram confirmado pelo cliente (20/11/2026). Preencher instagram_url com o endereço do perfil: o link aparece no rodapé, na Lição 5 e no Fale conosco. Vazio = não aparece (RN15).",
+  "_integrantes": "14 membros e 13 marcas (15/12/2026): Governo do Estado e Secretaria da Educação contam como dois membros e aparecem com uma só marca (a da Secretaria). SEST SENAT retirado. Sesi ao lado da FIEB, como coordenação executiva."
 }

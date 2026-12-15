@@ -424,3 +424,100 @@ body:not([data-pagina="index"]) .members { background: var(--paper); }
 /* ---------- Lições da home: só o número da lição acima do título (15/12/2026) ---------- */
 p.licao-n--tit { font-size: 1.7rem; margin: 0 0 .35rem; line-height: 1; }
 .pg-capa .breadcrumb { margin-bottom: 1rem; }
+
+/* =========================================================
+   Rodada 2 de ajustes do cliente (15/12/2026)
+   ========================================================= */
+/* links em forma de botão (abrem a janela do Painel) */
+button.link-arrow { text-align: left; border: 0; background-color: transparent; padding: .2rem 0; cursor: pointer; font: inherit; font-family: var(--font-head); font-weight: 700; font-size: .95rem; }
+.capa__link-painel { color: var(--mbe-blue); }
+
+/* capa: no celular, o mapa vem logo depois do título, antes da busca */
+@media (max-width: 959px) {
+  .capa__in { display: flex; flex-direction: column; align-items: stretch; }
+  .capa__texto { display: contents; }
+  .capa__texto > .cab { order: 1; } .capa__texto > h1 { order: 2; } .capa__texto > .capa__meta { order: 3; } .capa__texto > .capa__fonte { order: 4; }
+  .capa__mapa { order: 5; } .capa__texto > form { order: 6; } .capa__texto > .capa__links { order: 7; }
+  .capa__mapa .capa__dica { display: none; }
+}
+.mapa-escolha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin: .5rem 0 0; padding: .7rem .9rem; background: #fff; border: 2px solid var(--acento); border-radius: var(--radius); }
+.mapa-escolha[hidden] { display: none; }
+.mapa-escolha__txt { margin: 0; font-size: .95rem; }
+.mapa-escolha__txt b { font-family: var(--font-head); }
+
+/* Lição 2: insight e links "Saiba mais" na faixa da régua */
+.ind-meta--insight .ind-meta__insight { grid-column: span 2; }
+.ind-meta--insight .ind-meta__insight dd { font-size: 1.05rem; line-height: 1.4; }
+.ind-meta--insight .ind-meta__insight b { color: var(--soc-yellow); }
+.ind-meta__links { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; }
+.ind-meta__links .link-arrow { color: var(--soc-yellow); font-size: .9rem; padding: .1rem 0; }
+@media (max-width: 640px) { .ind-meta--insight .ind-meta__insight { grid-column: auto; } }
+
+/* Lição 3: títulos do Prêmio e do Painel claramente clicáveis */
+.row-link__title { display: inline-flex; align-items: center; gap: .45rem; color: var(--mbe-blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.row-link__seta { flex: none; transition: transform .2s; }
+.row-link:hover .row-link__seta, .row-link:focus-visible .row-link__seta { transform: translateX(4px); }
+.row-link::after { display: none; }
+.front__foto-pend { min-height: 0; border-radius: 0; }
+
+/* Lição 4: Conhecimento para transformar (em breve) */
+.breve { display: grid; gap: 1rem; margin-top: 1.5rem; }
+@media (min-width: 720px) { .breve { grid-template-columns: 1fr 1fr; } }
+.breve__item { position: relative; padding: 1.4rem 1.5rem; background: #fff; border: 2px dashed #CDBFE0; border-radius: var(--radius); }
+.breve__selo { position: absolute; top: -.9rem; right: 1rem; margin: 0; padding: 0 .4rem; background: inherit; color: var(--acento); font-size: 1.4rem; line-height: 1.2; }
+.training .breve__item { background: #fff; }
+.breve__t { font-family: var(--font-head); font-weight: 800; font-size: 1.2rem; margin: 0 0 .4rem; }
+.breve__item p:last-child { margin: 0; color: #3A3E49; }
+
+/* Lição 5 e Fale conosco: Instagram */
+.join__acoes { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .75rem; }
+.join__acoes .btn { margin: 0 !important; }
+.insta-cta { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; color: inherit; padding: .35rem .2rem; }
+.insta-cta span { display: grid; line-height: 1.15; }
+.insta-cta small { font-size: .78rem; opacity: .85; }
+.insta-cta b { font-family: var(--font-head); font-size: 1.05rem; }
+.insta-cta:hover b { text-decoration: underline; }
+.join .insta-cta { color: #fff; }
+.pg-margem .insta-cta { margin: .25rem 0 1.25rem; color: var(--acento); }
+
+/* Páginas internas: itens com mídia à direita (fotos/imagens) */
+.itens--midia .item__midia figcaption { font-size: .74rem; color: var(--muted); padding-top: .35rem; }
+.item__midia.foto-pend { aspect-ratio: 3 / 2; min-height: 0; }
+.item__midia--trilhas { background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); padding: .8rem 1rem; }
+.item__midia-t { margin: 0 0 .4rem; font-family: var(--font-head); font-weight: 700; font-size: .8rem; color: var(--acento); }
+.item__midia--trilhas ol { margin: 0; padding-left: 1.1rem; font-size: .9rem; line-height: 1.35; }
+.item__midia--trilhas li { padding: .15rem 0; }
+
+/* PAR: logo ao lado do título; lista clicável; trilhas + carrossel */
+.pg-capa__marca { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.pg-capa__marca .pg-titulo { margin-bottom: 0; }
+.logo-pend { margin: 0; display: grid; place-items: center; width: 180px; height: 90px; border: 2px dashed #C9C3B3; background: #fff; color: var(--muted); font-size: .85rem; }
+.par-lista li { padding: 0 !important; }
+.par-lista li::before { top: .95em; }
+.par-lista button { all: unset; box-sizing: border-box; display: block; width: 100%; padding: .3rem 0 .3rem 1.1rem; cursor: pointer; line-height: 1.35; }
+.par-lista button:hover, .par-lista button.is-ativo { color: var(--mbe-blue); font-weight: 700; }
+.par-lista button:focus-visible { outline: 3px solid var(--mbe-orange); outline-offset: 1px; }
+.trilhas-fotos { display: grid; gap: 1.5rem 2.5rem; }
+@media (min-width: 900px) { .trilhas-fotos { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.itens--mini .item { padding: .6rem 0; }
+@media (min-width: 900px) { .itens--mini .item { grid-template-columns: 4rem minmax(0, 1fr); } }
+.itens--mini .item__rot .hand { font-size: 1.6rem; }
+.itens--mini .item__t { font-size: 1rem; }
+.itens--mini .item__corpo p { font-size: .92rem; }
+.trilhas-fotos__carrossel { aspect-ratio: 4 / 3; }
+
+/* Histórico: três fotos lado a lado */
+@media (min-width: 720px) { .figuras--3 { grid-template-columns: repeat(3, 1fr); } }
+.figuras--3 .figura.foto-pend { aspect-ratio: 4 / 3; }
+
+/* Painel: imagem clicável na margem */
+.painel-img { all: unset; box-sizing: border-box; display: block; width: 100%; margin: 0 0 1.25rem; cursor: pointer; border: 2px solid var(--mbe-ink); border-radius: var(--radius); overflow: hidden; background: #fff; box-shadow: 4px 4px 0 var(--acento); transition: transform .2s, box-shadow .2s; }
+.painel-img:hover, .painel-img:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--acento); }
+.painel-img:focus-visible { outline: 3px solid var(--mbe-orange); outline-offset: 3px; }
+.painel-img__ph { display: grid; aspect-ratio: 16 / 10; min-height: 0; border: 0; }
+.painel-img__cta { display: block; padding: .55rem .8rem; font-family: var(--font-head); font-weight: 700; font-size: .9rem; color: var(--mbe-blue); border-top: 1px solid var(--rule); }
+.painel-img__cta::after { content: " →"; }
+
+/* Fale conosco: formulário em fundo branco com contorno lilás */
+.contato__form-wrap--branco { background: #fff; border: 2px solid var(--acento); border-radius: var(--radius); box-shadow: none; padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); }
+@media (max-width: 899px) { .par-lista { columns: 2; column-gap: 1.25rem; } .par-lista li { break-inside: avoid; } }

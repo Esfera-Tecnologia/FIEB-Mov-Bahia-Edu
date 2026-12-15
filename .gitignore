@@ -1,2 +1,5 @@
 .DS_Store
 __MACOSX/
+__pycache__/
+# PDF da política com manifesto de assinaturas (dados pessoais dos signatários): não versionar
+data/fontes/*.pdf

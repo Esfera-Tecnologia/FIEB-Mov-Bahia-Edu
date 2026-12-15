@@ -1,0 +1,125 @@
+{
+  "_sobre": "Fonte única da navegação da Fase 1 (Documento de Requisitos Fase 1 v1.2, seção 3.1). Gera cabeçalho, menu mobile, rodapé, a resolução de links (rota → arquivo do protótipo) e docs/rotas.md. Itens das Fases 2 e 3 não aparecem (RN15). url = endereço sugerido em produção; arquivo = página do protótipo.",
+  "principal": [
+    {
+      "label": "Home",
+      "url": "/",
+      "status": "home",
+      "arquivo": "index.html"
+    },
+    {
+      "label": "Sobre o Movimento",
+      "descricao": "Quem integra o Movimento, sua visão, a trajetória desde 2025, como atua e o desafio da Bahia.",
+      "filhos": [
+        {
+          "label": "Quem somos",
+          "url": "/sobre/quem-somos",
+          "status": "pagina",
+          "arquivo": "quem-somos.html"
+        },
+        {
+          "label": "Visão e propósito",
+          "url": "/sobre/visao-e-proposito",
+          "status": "pagina",
+          "arquivo": "visao-e-proposito.html"
+        },
+        {
+          "label": "Histórico",
+          "url": "/sobre/historico",
+          "status": "pagina",
+          "arquivo": "historico.html"
+        },
+        {
+          "label": "Como atuamos?",
+          "url": "/sobre/como-atuamos",
+          "status": "pagina",
+          "arquivo": "como-atuamos.html"
+        },
+        {
+          "label": "O Desafio da Bahia",
+          "url": "/sobre/o-desafio-da-bahia",
+          "status": "pagina",
+          "arquivo": "o-desafio-da-bahia.html"
+        }
+      ]
+    },
+    {
+      "label": "Nossas ações",
+      "descricao": "Formações, Painel da Educação dos Municípios, Prêmio Município Alfabetizador e mais.",
+      "filhos": [
+        {
+          "label": "Nossas formações",
+          "url": "/acoes/formacoes",
+          "status": "pagina",
+          "filhos": [
+            {
+              "label": "Encontros territoriais",
+              "url": "/acoes/formacoes/encontros-territoriais",
+              "status": "pagina",
+              "arquivo": "encontros-territoriais.html"
+            },
+            {
+              "label": "Formações para professores",
+              "url": "/acoes/formacoes/par",
+              "status": "pagina",
+              "arquivo": "par.html"
+            },
+            {
+              "label": "Alfabetização Inclusiva",
+              "url": "/acoes/formacoes/alfabetizacao-inclusiva",
+              "status": "pagina",
+              "arquivo": "alfabetizacao-inclusiva.html"
+            },
+            {
+              "label": "Lideranças Transformacionais para a Escola",
+              "url": "/acoes/formacoes/liderancas-transformacionais",
+              "status": "pagina",
+              "arquivo": "liderancas-transformacionais.html"
+            }
+          ],
+          "arquivo": "nossas-formacoes.html"
+        },
+        {
+          "label": "Painel da Educação dos Municípios",
+          "url": "/acoes/painel-da-educacao",
+          "status": "pagina",
+          "arquivo": "painel-da-educacao.html"
+        },
+        {
+          "label": "Prêmio Município Alfabetizador",
+          "url": "/acoes/premio",
+          "status": "pagina",
+          "arquivo": "premio.html"
+        }
+      ]
+    },
+    {
+      "label": "Fale conosco",
+      "url": "/participe/fale-conosco",
+      "status": "pagina",
+      "arquivo": "fale-conosco.html",
+      "menu": false,
+      "_nota": "Fora do menu principal até a Fase 2 (Participe volta com as inscrições). Acesso pelo botão do cabeçalho, pela Lição 5 e pelo rodapé."
+    }
+  ],
+  "rodape": [
+    {
+      "label": "Política de Privacidade",
+      "url": "/privacidade",
+      "status": "pagina",
+      "arquivo": "privacidade.html"
+    },
+    {
+      "label": "Política de Cookies",
+      "url": "/cookies",
+      "status": "pagina",
+      "arquivo": "cookies.html"
+    },
+    {
+      "label": "Termos de Uso",
+      "url": "/termos-de-uso",
+      "status": "pagina",
+      "arquivo": "termos-de-uso.html"
+    }
+  ]
+}

@@ -64,8 +64,10 @@ html.js-anim .album__slide.is-ativo img { animation: sub-in .45s ease both; }
 #mapa-muns path { stroke: #fff; stroke-width: .5; cursor: pointer; }
 #mapa-muns path:hover { stroke: var(--mbe-ink); stroke-width: 1.2; }
 #mapa-muns path.sel { stroke: var(--mbe-orange); stroke-width: 2.4; }
+#mapa-muns path.toque { stroke: var(--mbe-ink); stroke-width: 2.2; }
 .mapa-nivel__contorno { fill: none; stroke: var(--mbe-ink); stroke-width: 1.4; pointer-events: none; }
-.nv0 { --c: #F3E7C9; } .nv1 { --c: #CFE0EF; } .nv2 { --c: #9EC2E3; } .nv3 { --c: #6A9DD0; } .nv4 { --c: #3B6DB7; } .nv5 { --c: #1B3A7F; } .nd { --c: #fff; }
+/* escala lilás → roxo (pedido de 15/12/2026), do nível mais baixo ao mais alto */
+.nv0 { --c: #F4EEF8; } .nv1 { --c: #E0D0EE; } .nv2 { --c: #C5A9DF; } .nv3 { --c: #A57ECB; } .nv4 { --c: #7F52AE; } .nv5 { --c: #55287F; } .nd { --c: #fff; }
 #mapa-muns path { fill: var(--c); }
 #mapa-muns path.nd { fill: url(#nd-hach); fill: #EEE; }
 .mapa-nivel__titulo { font-family: var(--font-head); font-weight: 700; font-size: .85rem; margin: .6rem 0 .4rem; }
@@ -89,7 +91,7 @@ html.js-anim .album__slide.is-ativo img { animation: sub-in .45s ease both; }
 .grafico .rot { font-family: var(--font-head); font-weight: 700; font-size: 13px; }
 .grafico .rot--obs { fill: var(--mbe-blue); }
 .grafico .rot--meta { fill: var(--orange-700); font-size: 12px; }
-.grafico .var { font-family: "Caveat", cursive; font-weight: 600; font-size: 21px; fill: var(--red-600); }
+.grafico .var { font-family: "Caveat", cursive; font-weight: 600; font-size: 21px; fill: var(--acento); }
 .card-mun__leg { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .82rem; color: var(--muted); margin: .25rem 0 .75rem; }
 .card-mun__leg span { display: inline-flex; align-items: center; gap: .45rem; }
 .lg-obs::before { content: ""; width: 22px; height: 4px; border-radius: 2px; background: var(--mbe-blue); }
@@ -116,7 +118,7 @@ html.js-anim .album__slide.is-ativo img { animation: sub-in .45s ease both; }
 /* ---------------- Lição 3 — Como apoiamos os educadores? ---------------- */
 .trilhas__lista { list-style: none; counter-reset: t; margin: .4rem 0; padding: 0; display: grid; }
 .trilhas__lista li { counter-increment: t; display: grid; grid-template-columns: 2.2rem 1fr; column-gap: .5rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
-.trilhas__lista li::before { content: counter(t) "."; grid-row: span 2; font-family: "Caveat", cursive; font-weight: 600; font-size: 1.9rem; line-height: 1; color: var(--red-600); }
+.trilhas__lista li::before { content: counter(t) "."; grid-row: span 2; font-family: "Caveat", cursive; font-weight: 600; font-size: 1.9rem; line-height: 1; color: var(--acento); }
 .trilhas__lista b { font-family: var(--font-head); font-size: 1.02rem; }
 .trilhas__lista span { color: #3A3E49; font-size: .95rem; }
 
@@ -207,7 +209,7 @@ html.js-anim .album__slide.is-ativo img { animation: sub-in .45s ease both; }
 .tl__item--trilhas::before { background: var(--mbe-purple); }
 .trilhas__lista { list-style: none; counter-reset: t; margin: .2rem 0 .4rem; padding: 0; display: grid; width: 100%; }
 .trilhas__lista li { counter-increment: t; display: grid; grid-template-columns: 2.2rem 1fr; column-gap: .5rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
-.trilhas__lista li::before { content: counter(t) "."; grid-row: span 2; font-family: "Caveat", cursive; font-weight: 600; font-size: 1.9rem; line-height: 1; color: var(--red-600); }
+.trilhas__lista li::before { content: counter(t) "."; grid-row: span 2; font-family: "Caveat", cursive; font-weight: 600; font-size: 1.9rem; line-height: 1; color: var(--acento); }
 .trilhas__lista b { font-family: var(--font-head); font-size: 1rem; }
 .trilhas__lista span { color: #3A3E49; font-size: .93rem; }
 
@@ -236,12 +238,12 @@ html.js-anim .album__slide.is-ativo img { animation: sub-in .45s ease both; }
 .pol__sumario ol { list-style: none; margin: 0; padding: 0; }
 .pol__sumario a { display: flex; gap: .5rem; align-items: baseline; padding: .35rem 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--mbe-ink); font-size: .92rem; }
 .pol__sumario a:hover { color: var(--mbe-blue); text-decoration: underline; }
-.pol__sumario .hand { color: var(--red-600); font-size: 1.2rem; min-width: 1.6rem; line-height: 1; }
+.pol__sumario .hand { color: var(--acento); font-size: 1.2rem; min-width: 1.6rem; line-height: 1; }
 .pol__texto { max-width: 72ch; font-size: 1.02rem; line-height: 1.65; }
 .pol__texto p { margin: 0 0 1rem; }
 .pol__h2 { font-family: var(--font-head); font-weight: 800; font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem); line-height: 1.25; margin: 2.5rem 0 1rem; padding-top: .5rem; border-top: 2px solid var(--line); scroll-margin-top: calc(var(--header-h) + 1rem); }
 .pol__h2:first-child { margin-top: 0; }
-.pol__h2 .hand { color: var(--red-600); font-size: 1.5em; font-weight: 600; margin-right: .2rem; }
+.pol__h2 .hand { color: var(--acento); font-size: 1.5em; font-weight: 600; margin-right: .2rem; }
 .pol__h3 { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; margin: 1.75rem 0 .6rem; }
 .pol__lista { margin: 0 0 1.1rem; padding-left: 1.4rem; }
 .pol__lista li { margin-bottom: .45rem; }

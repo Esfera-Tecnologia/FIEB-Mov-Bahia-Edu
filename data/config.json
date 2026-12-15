@@ -1,0 +1,286 @@
+{
+  "_sobre": "Configuração da Fase 1 em um único ponto (RF47: endereço do Painel; dados citados nos blocos da home, todos dos Textos Etapa 1).",
+  "atualizado_em": "2026-11-17",
+  "painel_url": "https://app.powerbi.com/view?r=eyJrIjoiMzAzMDZlNWEtZmUyMi00NTE4LWIzNjYtZjdjZjc3NjA3NTNiIiwidCI6ImQyNjI5ODQyLTU0YzMtNDFlYy1iYWI1LTJhZGVlYmU5MzljMyJ9",
+  "painel_publicado": true,
+  "bahia": {
+    "ica": 55,
+    "ano": 2025,
+    "ranking": 24
+  },
+  "par_municipios": [
+    "Abaré",
+    "Alagoinhas",
+    "Antas",
+    "Aporá",
+    "Aramari",
+    "Arataca",
+    "Casa Nova",
+    "Coração de Maria",
+    "Ibiquera",
+    "Ibirapitanga",
+    "Ilhéus",
+    "Ipirá",
+    "Jeremoabo",
+    "Lajedinho",
+    "Lamarão",
+    "Macururé",
+    "Marcionílio Souza",
+    "Muquém do São Francisco",
+    "Nova Redenção",
+    "Olindina",
+    "Pedrão",
+    "Pedro Alexandre",
+    "Pilão Arcado",
+    "Presidente Dutra",
+    "Rio do Pires",
+    "Santanópolis",
+    "Saúde",
+    "Sento Sé",
+    "Umburanas",
+    "Várzea da Roça",
+    "Várzea Nova"
+  ],
+  "encontros": [
+    {
+      "cidade": "Juazeiro",
+      "data": "2026-03-10",
+      "data_curta": "10/03",
+      "local": "auditório da Universidade do Estado da Bahia (UNEB)",
+      "participantes": 171,
+      "album": "https://www.flickr.com/photos/sistemafieb/albums/72177720332490522/"
+    },
+    {
+      "cidade": "Ilhéus",
+      "data": "2026-03-31",
+      "data_curta": "31/03",
+      "local": "auditório do Hotel Aldeia da Praia",
+      "participantes": 157,
+      "album": "https://www.flickr.com/photos/sistemafieb/albums/72177720332867609"
+    },
+    {
+      "cidade": "Feira de Santana",
+      "data": "2026-04-14",
+      "data_curta": "14/04",
+      "local": "Anfiteatro da Universidade Estadual de Feira de Santana (UEFS)",
+      "participantes": 242,
+      "album": "https://www.flickr.com/photos/sistemafieb/albums/72177720333137150",
+      "foto": {
+        "arquivo": "encontro-territorial-feira-de-santana-2026.jpg",
+        "alt": "Participantes do encontro territorial em Feira de Santana acompanham uma palestra no anfiteatro"
+      }
+    },
+    {
+      "cidade": "Vitória da Conquista",
+      "data": "2026-04-28",
+      "data_curta": "28/04",
+      "local": "Centro de Cultura Camillo de Jesus Lima",
+      "participantes": 211,
+      "album": "https://www.flickr.com/photos/sistemafieb/albums/72177720333375797"
+    },
+    {
+      "cidade": "Barreiras",
+      "data": "2026-05-12",
+      "data_curta": "12/05",
+      "local": "auditório da Universidade do Estado da Bahia (UNEB)",
+      "participantes": 125,
+      "album": "https://www.flickr.com/photos/sistemafieb/albums/72177720333665893/"
+    },
+    {
+      "cidade": "Eunápolis",
+      "data": "2026-05-26",
+      "data_curta": "26/05",
+      "local": "Complexo Integrado de Educação Básica, Tecnológica e Profissional de Eunápolis (CIEBTEC)",
+      "participantes": 120,
+      "album": "https://www.flickr.com/photos/sistemafieb/albums/72177720333914748/"
+    },
+    {
+      "cidade": "Salvador",
+      "data": "2026-06-09",
+      "data_curta": "09/06",
+      "local": "auditório da Federação das Indústrias do Estado da Bahia (FIEB)",
+      "participantes": 130,
+      "album": "https://www.flickr.com/photos/sistemafieb/albums/72177720334189419/"
+    }
+  ],
+  "integrantes": [
+    {
+      "nome": "Federação das Indústrias do Estado da Bahia (FIEB)",
+      "logo": "fieb.png",
+      "papel": "Articuladora"
+    },
+    {
+      "nome": "Serviço Social da Indústria (Sesi)",
+      "logo": "sesi.svg",
+      "papel": "Coordenação executiva"
+    },
+    {
+      "nome": "Governo do Estado da Bahia e Secretaria da Educação do Estado da Bahia",
+      "logo": "secretaria-educacao-ba.png"
+    },
+    {
+      "nome": "Ministério Público do Estado da Bahia (MP-BA)",
+      "logo": "mp-ba.png"
+    },
+    {
+      "nome": "Tribunal de Contas do Estado da Bahia (TCE-BA)",
+      "logo": "tce-ba.png"
+    },
+    {
+      "nome": "Tribunal de Contas dos Municípios do Estado da Bahia (TCM-BA)",
+      "logo": "tcm-ba.png"
+    },
+    {
+      "nome": "União dos Municípios da Bahia (UPB)",
+      "logo": "upb.png"
+    },
+    {
+      "nome": "Serviço Brasileiro de Apoio às Micro e Pequenas Empresas (Sebrae)",
+      "logo": "sebrae.svg"
+    },
+    {
+      "nome": "Federação das Empresas de Transportes dos Estados da Bahia e Sergipe (Fetrabase)",
+      "logo": "fetrabase.png"
+    },
+    {
+      "nome": "União Nacional dos Dirigentes Municipais de Educação (Undime Bahia)",
+      "logo": "undime.png"
+    },
+    {
+      "nome": "Cátedra Sérgio Henrique Ferreira da USP Ribeirão Preto",
+      "logo": "catedra-sergio-henrique-ferreira.png",
+      "alta": true
+    },
+    {
+      "nome": "Fundação Telefônica Vivo",
+      "logo": "fundacao-telefonica-vivo.png"
+    },
+    {
+      "nome": "Instituto Natura",
+      "logo": "instituto-natura.png"
+    }
+  ],
+  "premio": {
+    "2025": {
+      "data": "2025-12-15",
+      "local": "auditório do Ministério Público da Bahia (MP-BA), em Salvador",
+      "total": 11,
+      "categorias": {
+        "Bronze": [
+          "Licínio de Almeida",
+          "Mortugaba"
+        ],
+        "Prata": [
+          "Aratuípe",
+          "Brotas de Macaúbas",
+          "Ibiassucê",
+          "Irajuba",
+          "Sapeaçu",
+          "Tanque Novo"
+        ],
+        "Ouro": [
+          "Malhada de Pedras",
+          "Novo Horizonte",
+          "Quixabeira"
+        ]
+      }
+    },
+    "2026": {
+      "data": "2026-11-27",
+      "local": "auditório da União dos Municípios da Bahia (UPB), em Salvador",
+      "total": 62,
+      "categorias": {
+        "Bronze": [
+          "Andaraí",
+          "Ibicuí",
+          "Banzaê",
+          "Mata de São João",
+          "Dom Basílio",
+          "Medeiros Neto",
+          "Paramirim",
+          "Piripá",
+          "Adustina",
+          "Sebastião Laranjeiras",
+          "Barro Alto",
+          "Caturama",
+          "Cravolândia",
+          "Mirante",
+          "Palmeiras",
+          "Pindaí",
+          "Teolândia",
+          "Quixabeira",
+          "Urandi",
+          "Cocos",
+          "Maragogipe",
+          "Wanderley",
+          "Matina",
+          "Antônio Gonçalves",
+          "Nova Itarana",
+          "Bonito",
+          "Tremedal"
+        ],
+        "Prata": [
+          "Ipupiara",
+          "Brotas de Macaúbas",
+          "Contendas do Sincorá",
+          "Lajedo do Tabocal",
+          "Firmino Alves",
+          "Novo Horizonte",
+          "Feira da Mata",
+          "Sapeaçu",
+          "Conceição do Almeida",
+          "Condeúba",
+          "Cordeiros",
+          "Dom Macedo Costa",
+          "Jiquiriçá",
+          "Ibicoara",
+          "Lajedão",
+          "Ibiassucê",
+          "Botuporã",
+          "Varzedo",
+          "Canápolis",
+          "Governador Mangabeira",
+          "Elísio Medrado",
+          "Itaquara",
+          "Rio de Contas",
+          "Tanque Novo"
+        ],
+        "Ouro": [
+          "Licínio de Almeida",
+          "Malhada de Pedras",
+          "Itatim",
+          "Mortugaba",
+          "Caatiba",
+          "Itiruçu",
+          "Pintadas",
+          "Érico Cardoso",
+          "Jacaraci"
+        ],
+        "Menção honrosa": [
+          "Itiruçu",
+          "Érico Cardoso",
+          "Canápolis",
+          "Rio do Pires",
+          "Antônio Gonçalves",
+          "Governador Mangabeira",
+          "Lajedinho",
+          "Barro Alto",
+          "Elísio Medrado",
+          "Ibicoara"
+        ]
+      }
+    }
+  },
+  "_grafia": "Nomes do Prêmio 2026 com grafia corrigida só para ligar ao município (lbicuí, Conceicão, Lajedāo, Botuporā, Erico): revisão pendente PD16.",
+  "instagram_url": "https://www.instagram.com/bahiapelaeducacao/",
+  "_instagram": "Instagram confirmado pelo cliente (20/11/2026). Preencher instagram_url com o endereço do perfil: o link aparece no rodapé, na Lição 5 e no Fale conosco. Vazio = não aparece (RN15).",
+  "_integrantes": "14 membros e 13 marcas (15/12/2026): Governo do Estado e Secretaria da Educação contam como dois membros e aparecem com uma só marca (a da Secretaria). SEST SENAT retirado. Sesi ao lado da FIEB, como coordenação executiva.",
+  "redes": [
+    {
+      "rede": "instagram",
+      "nome": "Instagram",
+      "url": "https://www.instagram.com/bahiapelaeducacao/"
+    }
+  ],
+  "_redes": "Redes sociais exibidas como ícones (rodapé e Fale conosco). Só aparecem as redes com endereço preenchido (RN15). Ícones disponíveis: instagram, youtube, facebook, linkedin, tiktok, x. Para incluir outra rede, acrescentar {rede, nome, url} com o endereço oficial informado pelo Movimento."
+}

@@ -308,7 +308,7 @@
     const P = CFG0.premio || {};
     Object.entries(P).forEach(([ano, cats]) => Object.entries(cats).forEach(([cat, cods]) => {
       if (!cods.includes(c)) return;
-      it.push(`<li class="ok"><span><strong>${cat === "Menção honrosa" ? `Menção honrosa no Prêmio ${ano}` : `Prêmio Município Alfabetizador ${ano} · ${cat}`}</strong><small>${ano === "2025" ? "1ª edição, 15 dez 2025" : "2ª edição, 27 nov 2026"}</small></span></li>`);
+      it.push(`<li class="ok"><span><strong>${cat === "Menção honrosa" ? `Menção honrosa no Prêmio ${ano}` : `Prêmio Município Alfabetizador ${ano} · ${cat}`}</strong><small>${ano === "2025" ? "1ª edição, 15 dez 2025" : "2ª edição, 27 nov 2026"}${cat === "Menção honrosa" ? " · maiores avanços no ICA entre 2024 e 2025, em pontos percentuais" : ""}</small></span></li>`);
     }));
     if ((CFG0.par || []).includes(c)) it.push(`<li class="ok"><span><strong>Professores no PAR em 2026</strong><small>Programa Alfabetização Responsável</small></span></li>`);
     const sede = (CFG0.encontros || []).find(([k]) => k === c);
@@ -316,7 +316,7 @@
     return it;
   }
   function folhaHTML(x) {
-    const topo = `<div class="folha__topo"><b>Folha do município</b><span class="hand">Atualizado em ${esc(CFG0.atualizado || "")}</span></div>
+    const topo = `<div class="folha__topo"><b>Folha do município</b></div>
       <div class="folha__id"><div><h2 id="folha-nome" class="folha__nome" tabindex="-1"><small>Alfabetização em</small> ${esc(x.n)}</h2>
       <p class="folha__sub">Percentual de estudantes alfabetizados e metas anuais</p></div>${localizador(x.c)}</div>`;
     const pe = `<div class="folha__pe">
@@ -393,7 +393,22 @@
   /* mapa por nível: clique e nome ao passar o mouse */
   const gm = $("#mapa-muns"), tip = $("#mapa-tip"), figM = $(".mapa-nivel");
   if (gm) {
-    gm.addEventListener("click", (ev) => { const c = ev.target.dataset && ev.target.dataset.cod; if (c) escolher(+c); });
+    /* Toque (celular/tablet): o 1º toque destaca e mostra o resultado; "Abrir a folha" confirma.
+       Mouse: clique abre a folha direto. */
+    const esc = $("#mapa-escolha");
+    let toque = false, escolhido = null;
+    gm.addEventListener("pointerdown", (ev) => { toque = ev.pointerType === "touch" || ev.pointerType === "pen"; });
+    gm.addEventListener("click", (ev) => {
+      const c = ev.target.dataset && ev.target.dataset.cod; if (!c) return;
+      if (!toque || !esc) { escolher(+c); return; }
+      const x = BYC[c]; escolhido = +c;
+      $$("#mapa-muns path.toque").forEach((p) => p.classList.remove("toque"));
+      ev.target.classList.add("toque"); ev.target.parentNode.append(ev.target);
+      $("#mapa-escolha-nome").textContent = x ? x.n : "";
+      $("#mapa-escolha-dado").textContent = !x || x.sem ? " · sem resultado na avaliação" : ` · ${x.r[2]}% em 2025 · ${x.f}`;
+      esc.hidden = false; tip.hidden = true;
+    });
+    if (esc) $("#mapa-escolha-abrir").addEventListener("click", () => { if (escolhido) { esc.hidden = true; $$("#mapa-muns path.toque").forEach((p) => p.classList.remove("toque")); escolher(escolhido); } });
     gm.addEventListener("mousemove", (ev) => {
       const c = ev.target.dataset && ev.target.dataset.cod; const x = c && BYC[c];
       if (!x) { tip.hidden = true; return; }
@@ -415,22 +430,6 @@
   if (location.hash === "#municipio" && !q0) setTimeout(() => campoM.focus({ preventScroll: true }), 60);
 
   }
-
-  /* ---------- Versão da home: ?home=v2 (ou #home-v2) mostra o destaque do Painel na capa ----------
-     A escolha fica guardada durante a visita (sessionStorage); ?home=v1 ou #home-v1 volta à home padrão.
-     O hash existe porque a prévia hospedada no Claude não repassa parâmetros de URL. */
-  const capaPainel = $("#capa-painel");
-  const aplicarHome = () => {
-    const q = new URLSearchParams(location.search).get("home"), h = (location.hash.match(/^#home-(v[12])$/) || [])[1];
-    const pedido = h || q;
-    try { if (pedido === "v2" || pedido === "v1") sessionStorage.setItem("mbe-home", pedido); } catch {}
-    let v = pedido; if (!v) { try { v = sessionStorage.getItem("mbe-home"); } catch {} }
-    document.body.classList.toggle("home-v2", v === "v2");
-    if (capaPainel) capaPainel.hidden = v !== "v2";
-    if (h) { try { history.replaceState(null, "", location.pathname + location.search); } catch {} }
-  };
-  aplicarHome();
-  window.addEventListener("hashchange", () => { if (/^#home-v[12]$/.test(location.hash)) aplicarHome(); });
 
   /* ---------- Janela de conteúdo incorporado (RF47 Painel · RF20 álbuns do Flickr) ----------
      Uma única janela modal. Cada gatilho informa o que carregar: [data-painel] abre o Power BI;
@@ -655,23 +654,53 @@
     }));
   }
 
-  /* ---------- PAR: nome do município no mapa e na lista (RF19) ---------- */
+  /* ---------- PAR: mapa e lista ligados (RF19) ----------
+     Passar o mouse, tocar ou focar um município no mapa destaca o nome na lista; passar o mouse, focar ou tocar
+     um nome da lista pinta o município no mapa (pedido de 15/12/2026). */
   const parMapa = $(".mapa-par--grande");
   if (parMapa) {
-    const nomeEl = $("#par-nome"), itens = $$("#par-lista li");
-    const marcar = (p) => {
-      const n = p ? p.querySelector("title").textContent : "";
+    const nomeEl = $("#par-nome"), bts = $$("#par-lista [data-par]");
+    const marcar = (cod, rolar) => {
+      const p = cod ? $(`path[data-cod="${cod}"]`, parMapa) : null;
       $$("path.is-ativo", parMapa).forEach((x) => x.classList.remove("is-ativo"));
-      itens.forEach((li) => li.classList.toggle("is-ativo", !!n && normz(li.textContent) === normz(n)));
-      if (p) p.classList.add("is-ativo");
-      nomeEl.textContent = n;
+      bts.forEach((b) => { const on = !!cod && b.dataset.par === String(cod); b.classList.toggle("is-ativo", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+      if (p) { p.classList.add("is-ativo"); p.parentNode.appendChild(p); }
+      nomeEl.textContent = p ? p.querySelector("title").textContent : "";
+      if (p && rolar && parMapa.getBoundingClientRect().top < 0) parMapa.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
     };
     $$("path.par", parMapa).forEach((p) => {
       p.setAttribute("role", "img"); p.setAttribute("aria-label", p.querySelector("title").textContent);
-      ["mouseenter", "focus"].forEach((t) => p.addEventListener(t, () => marcar(p)));
-      p.addEventListener("click", () => marcar(p));
+      ["mouseenter", "focus"].forEach((t) => p.addEventListener(t, () => marcar(p.dataset.cod)));
+      p.addEventListener("click", () => marcar(p.dataset.cod));
     });
-    parMapa.addEventListener("mouseleave", () => { if (!parMapa.contains(document.activeElement)) marcar(null); });
+    bts.forEach((b) => {
+      ["mouseenter", "focus"].forEach((t) => b.addEventListener(t, () => marcar(b.dataset.par)));
+      b.addEventListener("click", () => marcar(b.dataset.par, true));
+    });
+  }
+
+  /* ---------- Prêmio: busca nas listas de premiados (15/12/2026) ----------
+     Mostra em que edição e categoria o município aparece e destaca o nome nas listas. */
+  const pq = $("#premio-q");
+  if (pq) {
+    const nz = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    const res = $("#premio-res");
+    const itens = $$(".cat__lista li").map((li) => {
+      const sec = li.closest("section.pg-bloco"), cat = li.closest(".cat");
+      return { li, n: nz(li.textContent), nome: li.textContent.trim(), ano: sec ? sec.querySelector(".pg-h2").textContent.trim() : "", cat: cat ? cat.querySelector(".cat__t").textContent.trim() : "" };
+    });
+    const buscar = () => {
+      const q = nz(pq.value);
+      itens.forEach((x) => x.li.classList.remove("is-achado"));
+      if (q.length < 2) { res.textContent = ""; return; }
+      const ach = itens.filter((x) => x.n.includes(q));
+      ach.forEach((x) => x.li.classList.add("is-achado"));
+      if (!ach.length) { res.textContent = "Nenhum município com esse nome nas listas do Prêmio."; return; }
+      const por = {};
+      ach.forEach((x) => { (por[x.nome] = por[x.nome] || []).push(`${x.ano} · ${x.cat}`); });
+      res.innerHTML = Object.entries(por).slice(0, 6).map(([n, l]) => `<b>${n}</b>: ${l.join("; ")}`).join("<br>") + (Object.keys(por).length > 6 ? "<br>…" : "");
+    };
+    pq.addEventListener("input", buscar);
   }
 
   /* ---------- Fale conosco: validação e envio simulado (RF40) ---------- */

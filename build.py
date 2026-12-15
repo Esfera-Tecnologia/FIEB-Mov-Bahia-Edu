@@ -270,6 +270,23 @@ COMP = {
     "POL_APROVADO_POR": e(POL["aprovado_por"]),
 }
 COMP.update(COMP_INSTA)
+
+# Redes sociais como ícones (15/12/2026): só as que têm endereço em config.json → redes
+ICO_REDE = {
+    "instagram": '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/>',
+    "youtube": '<rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/>',
+    "facebook": '<path d="M14 8h2.5V4.5H14c-2.5 0-4 1.6-4 4V11H7.5v3.5H10V21h3.5v-6.5H16l.5-3.5h-3V8.8c0-.5.3-.8.5-.8z" fill="currentColor"/>',
+    "linkedin": '<rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 10.5v6M7.5 7.6v.1M11 16.5v-6M11 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    "tiktok": '<path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.4 2.6 2.2 4.3 5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    "x": '<path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+}
+REDES = [r for r in CONFIG.get("redes", []) if r.get("url") and r.get("rede") in ICO_REDE]
+def redes_html(cls):
+    if not REDES: return ""
+    li = "".join(f'<li><a href="{e(r["url"])}" target="_blank" rel="noopener" aria-label="{e(r["nome"])} do Movimento (abre em nova aba)" title="{e(r["nome"])}"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">{ICO_REDE[r["rede"]]}</svg></a></li>' for r in REDES)
+    return f'<ul class="redes {cls}" aria-label="Redes sociais do Movimento">{li}</ul>'
+COMP["REDES_FOOTER"] = redes_html("redes--footer")
+COMP["REDES"] = redes_html("redes--claro")
 for ano, ed in CONFIG["premio"].items():
     for cat, nomes in ed["categorias"].items():
         COMP[f"PREMIO_{ano}_{geo.norm(cat).replace(' ', '_').upper()}"] = premio_lista(nomes)

@@ -169,7 +169,7 @@ th[aria-sort="ascending"] button, th[aria-sort="descending"] button { color: var
 /* ---------- Fale conosco ---------- */
 .contato__grid { display: grid; gap: 2.5rem 4rem; }
 @media (min-width: 960px) { .contato__grid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; } }
-.arte-pend { margin: 0 0 1.5rem; min-height: 220px; display: grid; place-items: center; border: 2px dashed #C9C3B3; background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(0,0,0,.025) 10px 20px), #fff; }
+.arte-pend { margin: 0 0 1.5rem; min-height: 220px; display: grid; place-items: center; border: 1px dashed #C9C3B3; border-radius: 8px; background: repeating-linear-gradient(-45deg, transparent 0 10px, rgba(0,0,0,.025) 10px 20px), #fff; }
 .arte-pend figcaption { font-size: 1.6rem; color: var(--muted); }
 .contact-list--pg li { grid-template-columns: 1fr; gap: .1rem; }
 .contact-list--pg li > span:first-child { font-size: .78rem; font-family: var(--font-head); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
@@ -480,7 +480,18 @@ button.link-arrow { text-align: left; border: 0; background-color: transparent; 
 .painel-img__cta::after { content: " →"; }
 
 /* Fale conosco: formulário em fundo branco com contorno lilás */
-.contato__form-wrap--branco { background: #fff; border: 2px solid var(--acento); border-radius: var(--radius); box-shadow: none; padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem); }
+/* Fale conosco: cartão leve (15/12/2026 — o contorno grosso pesava). Fundo branco, borda fina
+   e o fio colorido da marca no topo, o mesmo do cabeçalho do menu. */
+.contato__form-wrap--branco { position: relative; background: #fff; border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 10px 30px -24px rgba(22,23,29,.35); padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); overflow: hidden; }
+.contato__form-wrap--branco::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--grad-brand); }
+.contato__form-wrap--branco .pg-h2 { margin-top: 0; }
+.contato__form-wrap--branco .campo label { font-family: var(--font-body); font-weight: 700; font-size: 1rem; color: var(--mbe-ink); }
+.contato__form-wrap--branco .campo input[type="text"], .contato__form-wrap--branco .campo input[type="email"], .contato__form-wrap--branco .campo textarea { border: 1px solid #8E929C; border-radius: 6px; background: #fff; transition: border-color .15s, box-shadow .15s; }
+.contato__form-wrap--branco .campo input:hover, .contato__form-wrap--branco .campo textarea:hover { border-color: #5E6370; }
+.contato__form-wrap--branco .campo input:focus, .contato__form-wrap--branco .campo textarea:focus { outline: none; border-color: var(--mbe-blue); box-shadow: 0 0 0 3px rgba(42,76,165,.22); }
+.contato__form-wrap--branco .campo [aria-invalid="true"] { border-color: var(--red-600); }
+.contato__form-wrap--branco .captcha-pend { border-radius: 6px; border-color: #DAD6CB; }
+@media (min-width: 720px) { .contato__form-wrap--branco .form-contato { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; } .contato__form-wrap--branco .form-contato > * { grid-column: 1 / -1; } .contato__form-wrap--branco .form-contato > .campo:has(#fc-nome), .contato__form-wrap--branco .form-contato > .campo:has(#fc-email) { grid-column: auto; } .contato__form-wrap--branco .btn { justify-self: start; } }
 @media (max-width: 899px) { .par-lista { columns: 2; column-gap: 1.25rem; } .par-lista li { break-inside: avoid; } }
 
 /* =========================================================
@@ -548,3 +559,14 @@ button.link-arrow { text-align: left; border: 0; background-color: transparent; 
 .cat__lista li.is-achado { background: #F6E9F1; color: var(--acento); font-weight: 700; box-shadow: -6px 0 0 #F6E9F1, 6px 0 0 #F6E9F1; }
 .ind-meta__links button.link-arrow { display: inline; text-align: left; line-height: 1.35; }
 .ind-meta__links button.link-arrow::after { margin-left: .35rem; display: inline-block; }
+
+/* Redes sociais em ícones (rodapé e Fale conosco) */
+.redes { list-style: none; margin: .9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.redes a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; text-decoration: none; transition: background-color .15s, color .15s, transform .15s; }
+.redes--footer a { color: #fff; background: rgba(255,255,255,.1); }
+.redes--footer a:hover, .redes--footer a:focus-visible { background: #fff; color: var(--mbe-ink); }
+.redes--claro a { color: var(--acento); background: #F6E9F1; }
+.redes--claro a:hover, .redes--claro a:focus-visible { background: var(--acento); color: #fff; }
+.redes a:focus-visible { outline: 3px solid var(--mbe-orange); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .redes a:hover { transform: translateY(-2px); } }
+.contato__form-wrap--branco .campo--check label { font-weight: 400; }

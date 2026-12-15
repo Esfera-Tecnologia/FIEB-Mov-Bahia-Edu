@@ -274,5 +274,13 @@
   "_grafia": "Nomes do Prêmio 2026 com grafia corrigida só para ligar ao município (lbicuí, Conceicão, Lajedāo, Botuporā, Erico): revisão pendente PD16.",
   "instagram_url": "https://www.instagram.com/bahiapelaeducacao/",
   "_instagram": "Instagram confirmado pelo cliente (20/11/2026). Preencher instagram_url com o endereço do perfil: o link aparece no rodapé, na Lição 5 e no Fale conosco. Vazio = não aparece (RN15).",
-  "_integrantes": "14 membros e 13 marcas (15/12/2026): Governo do Estado e Secretaria da Educação contam como dois membros e aparecem com uma só marca (a da Secretaria). SEST SENAT retirado. Sesi ao lado da FIEB, como coordenação executiva."
+  "_integrantes": "14 membros e 13 marcas (15/12/2026): Governo do Estado e Secretaria da Educação contam como dois membros e aparecem com uma só marca (a da Secretaria). SEST SENAT retirado. Sesi ao lado da FIEB, como coordenação executiva.",
+  "redes": [
+    {
+      "rede": "instagram",
+      "nome": "Instagram",
+      "url": "https://www.instagram.com/bahiapelaeducacao/"
+    }
+  ],
+  "_redes": "Redes sociais exibidas como ícones (rodapé e Fale conosco). Só aparecem as redes com endereço preenchido (RN15). Ícones disponíveis: instagram, youtube, facebook, linkedin, tiktok, x. Para incluir outra rede, acrescentar {rede, nome, url} com o endereço oficial informado pelo Movimento."
 }

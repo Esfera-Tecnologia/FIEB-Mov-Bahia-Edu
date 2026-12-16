@@ -24,7 +24,7 @@
       </form>
       <p class="capa__links"><button type="button" class="link-arrow capa__link-painel" data-painel>Painel da Educação dos Municípios</button></p>
     </div>
-    <figure class="capa__mapa mapa-nivel" data-note="Malha municipal do IBGE (CC0) colorida pelo nível de cada município no ICA 2025 (planilha CNCA_2025), em tons de lilás a roxo (15/12/2026). Quanto mais escuro, mais crianças alfabetizadas. No celular e em telas de toque, o primeiro toque destaca o município e mostra o resultado; o botão &quot;Abrir a folha&quot; confirma (evita abrir o município errado ao tocar áreas pequenas). No celular o mapa aparece logo depois do título, antes da busca." data-note-type="confirmado">
+    <figure class="capa__mapa mapa-nivel" data-note="Malha municipal do IBGE (CC0) colorida pelo nível de cada município no ICA 2025 (planilha CNCA_2025), em tons de lilás a roxo (15/12/2026). Quanto mais escuro, mais crianças alfabetizadas. Clicar ou tocar num município abre a folha direto (15/12/2026); municípios pequenos também podem ser encontrados pela busca. No celular o mapa aparece logo depois do título, antes da busca." data-note-type="confirmado">
       <p class="capa__dica hand" aria-hidden="true">toque no seu<br>município<svg viewBox="0 0 70 40"><path d="M6 4 C 20 30, 45 34, 64 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M54 22 L65 30 L53 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
       {{MAPA_NIVEIS}}
       <figcaption>
@@ -32,10 +32,6 @@
         <ul class="mapa-nivel__leg">{{LEGENDA_NIVEIS}}</ul>
       </figcaption>
       <div class="mapa-nivel__tip capa__tip" id="mapa-tip" hidden></div>
-      <div class="mapa-escolha" id="mapa-escolha" hidden aria-live="polite">
-        <p class="mapa-escolha__txt"><b id="mapa-escolha-nome"></b><span id="mapa-escolha-dado"></span></p>
-        <button type="button" class="btn btn--primary btn--sm" id="mapa-escolha-abrir">Abrir a folha</button>
-      </div>
     </figure>
   </div>
   <svg class="arc-divider draw-line" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M0 40 C 360 0, 1080 0, 1440 40" fill="none" stroke="url(#gArc)" stroke-width="3"/><defs><linearGradient id="gArc" x1="0" x2="1"><stop offset="0" stop-color="#ED2734"/><stop offset=".33" stop-color="#F2992D"/><stop offset=".66" stop-color="#6E44A5"/><stop offset="1" stop-color="#48B9D6"/></linearGradient></defs></svg>

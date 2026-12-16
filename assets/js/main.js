@@ -393,22 +393,8 @@
   /* mapa por nível: clique e nome ao passar o mouse */
   const gm = $("#mapa-muns"), tip = $("#mapa-tip"), figM = $(".mapa-nivel");
   if (gm) {
-    /* Toque (celular/tablet): o 1º toque destaca e mostra o resultado; "Abrir a folha" confirma.
-       Mouse: clique abre a folha direto. */
-    const esc = $("#mapa-escolha");
-    let toque = false, escolhido = null;
-    gm.addEventListener("pointerdown", (ev) => { toque = ev.pointerType === "touch" || ev.pointerType === "pen"; });
-    gm.addEventListener("click", (ev) => {
-      const c = ev.target.dataset && ev.target.dataset.cod; if (!c) return;
-      if (!toque || !esc) { escolher(+c); return; }
-      const x = BYC[c]; escolhido = +c;
-      $$("#mapa-muns path.toque").forEach((p) => p.classList.remove("toque"));
-      ev.target.classList.add("toque"); ev.target.parentNode.append(ev.target);
-      $("#mapa-escolha-nome").textContent = x ? x.n : "";
-      $("#mapa-escolha-dado").textContent = !x || x.sem ? " · sem resultado na avaliação" : ` · ${x.r[2]}% em 2025 · ${x.f}`;
-      esc.hidden = false; tip.hidden = true;
-    });
-    if (esc) $("#mapa-escolha-abrir").addEventListener("click", () => { if (escolhido) { esc.hidden = true; $$("#mapa-muns path.toque").forEach((p) => p.classList.remove("toque")); escolher(escolhido); } });
+    /* Clique ou toque no município abre a folha direto (decisão de 15/12/2026: sem a etapa de confirmação). */
+    gm.addEventListener("click", (ev) => { const c = ev.target.dataset && ev.target.dataset.cod; if (c) escolher(+c); });
     gm.addEventListener("mousemove", (ev) => {
       const c = ev.target.dataset && ev.target.dataset.cod; const x = c && BYC[c];
       if (!x) { tip.hidden = true; return; }

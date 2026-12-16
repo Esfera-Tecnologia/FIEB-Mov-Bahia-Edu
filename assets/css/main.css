@@ -1063,7 +1063,7 @@ html.js-anim .notebook--mini .hw--3 span { animation-delay: 2.5s; }
 .logos__btn:hover { border-color: var(--mbe-blue); color: var(--mbe-blue); }
 .logos__pause-ico { width: 10px; height: 12px; border-inline: 3px solid currentColor; box-sizing: border-box; }
 .logos__btn.is-paused .logos__pause-ico { border: 0; width: 0; height: 0; border-left: 10px solid currentColor; border-block: 6px solid transparent; }
-@media (max-width: 520px) { .logos__item { width: 62vw; height: 112px; } }
+@media (max-width: 520px) { .logos__item { width: 40vw; height: 92px; padding: 1rem .9rem; } .logos__item img { max-height: 36px; max-width: 82%; } .logos__item--tall img { max-height: 46px; } .logos__item:has(.logos__papel) { padding-top: 1.7rem; } }
 
 /* =========================================================
    v3 — "O caderno de cada município"

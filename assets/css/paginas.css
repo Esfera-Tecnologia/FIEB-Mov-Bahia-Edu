@@ -71,7 +71,8 @@
 .pg-seq b { font-family: var(--font-head); font-size: 1.05rem; }
 .pg-seq small { color: var(--muted); }
 .pg-seq__ant .hand::before { content: "← "; }
-.pg-seq__prox { text-align: right; grid-column: -2; }
+.pg-seq__prox { text-align: right; }
+@media (min-width: 720px) { .pg-seq__prox { grid-column: 2; } }
 .pg-seq__prox .hand::after { content: " →"; }
 
 /* ---------- Quem somos: grade das instituições ---------- */
@@ -350,6 +351,7 @@ body:not([data-pagina="index"]) .members { background: var(--paper); }
   .site-footer__map ul ul a::before { content: ""; }
   .site-footer__bottom { flex-direction: column; align-items: center; }
   .site-footer__legal { justify-content: center; }
+  .redes--footer { justify-content: center; }
 }
 
 /* ---------- Componente: tabela de texto (Política de Cookies) ---------- */
@@ -401,10 +403,6 @@ button.link-arrow { text-align: left; border: 0; background-color: transparent; 
   .capa__mapa { order: 5; } .capa__texto > form { order: 6; } .capa__texto > .capa__links { order: 7; }
   .capa__mapa .capa__dica { display: none; }
 }
-.mapa-escolha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin: .5rem 0 0; padding: .7rem .9rem; background: #fff; border: 2px solid var(--acento); border-radius: var(--radius); }
-.mapa-escolha[hidden] { display: none; }
-.mapa-escolha__txt { margin: 0; font-size: .95rem; }
-.mapa-escolha__txt b { font-family: var(--font-head); }
 
 /* Lição 2: insight e links "Saiba mais" na faixa da régua */
 .ind-meta--insight .ind-meta__insight { grid-column: span 2; }
@@ -572,3 +570,15 @@ button.link-arrow { text-align: left; border: 0; background-color: transparent; 
 
 /* Capa no celular: mapa um pouco menor (pedido de 07/12, aprovado em 15/12/2026) */
 @media (max-width: 959px) { .capa__mapa .mapa-nivel__svg { max-width: 84%; margin-inline: auto; } }
+
+/* Responsivo (revisão de 15/12/2026) */
+@media (max-width: 600px) {
+  .integ-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .integ { grid-template-rows: 60px auto 1fr; padding: 1rem .8rem .9rem; }
+  .integ__logo img { max-height: 48px; max-width: 88%; }
+  .integ__nome { font-size: .85rem; }
+  .pg-seq a { padding: .85rem 1rem; }
+  .pg-seq b { font-size: 1rem; line-height: 1.25; }
+}
+.pg-titulo, .h2 { overflow-wrap: break-word; hyphens: auto; }
+@media (max-width: 380px) { .pg-titulo { font-size: 1.7rem; } }

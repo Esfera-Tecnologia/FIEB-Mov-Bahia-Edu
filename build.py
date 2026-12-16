@@ -346,7 +346,7 @@ for f in sorted((ROOT / "src/pages").glob("*.html")):
 js_data("busca.js", "MBE_BUSCA", indice)
 
 ROTAS_JS = {r: {"nome": " › ".join(l for l, _ in ARQ2CRUMB.get(a, [("Home", None)])), "arquivo": a} for r, a in ROTA2ARQ.items()}
-for meta, main in paginas:
+def render(meta, main):
     arq = meta["arquivo"]
     out = LAYOUT
     out = out.replace("{{NAV_DESKTOP}}", nav_desktop(arq)).replace("{{NAV_MOBILE}}", nav_mobile(arq))
@@ -363,7 +363,56 @@ for meta, main in paginas:
     out = out.replace("{{MAIN}}", main)
     out = out.replace('<body>', f'<body data-pagina="{arq[:-5]}">', 1)
     assert "{{" not in out, (arq, re.findall(r"\{\{[^}]+\}\}", out)[:3])
-    (ROOT / arq).write_text(out, encoding="utf-8")
+    return out
+for meta, main in paginas:
+    (ROOT / meta["arquivo"]).write_text(render(meta, main), encoding="utf-8")
+
+# ------------------------------------------------------------------ v3: nova página inicial (alinhamento de 15/12/2026)
+# Gera o site inteiro em v3/: as páginas internas são as mesmas da raiz; muda só a home (src/v3/home.html).
+# A home v3 reaproveita da home atual: a Lição do Desafio, a folha do município, a busca e o Fale conosco.
+import shutil
+IDX = (ROOT / "src/pages/index.html").read_text(encoding="utf-8")
+def _entre(txt, ini, fim, incl_fim=True):
+    i = txt.index(ini); j = txt.index(fim, i)
+    return txt[i:j + (len(fim) if incl_fim else 0)]
+def _secao(rot):
+    return re.search(r"<!-- @section: " + re.escape(rot) + r".*?(?=\n<!-- @section:|\n</main>)", IDX, re.S).group(0)
+VIT = [  # fotos da capa v3 (provisórias: as autorizadas que já temos; a FIEB define as finais)
+    {"arq": "reuniao-balanco-2026-07.jpg", "alt": "Representantes dos membros do Movimento reunidos", "foto": "Reunião dos membros do Movimento", "cred": "Sistema FIEB", "link": ("/sobre/quem-somos", "Conheça quem faz parte")},
+    {"arq": "encontro-territorial-juazeiro-2026.jpg", "alt": "Auditório com gestores e profissionais da educação durante o encontro territorial em Juazeiro", "foto": "Encontro territorial em Juazeiro, 10 de março de 2026", "cred": "Ivan Cruz/Coperphoto/Sistema FIEB", "link": ("/acoes/formacoes/encontros-territoriais", "Veja os encontros")},
+    {"arq": "cafe-com-a-imprensa-2025.jpg", "alt": "Convidados em mesas redondas durante o Café com a Imprensa na FIEB", "foto": "Café com a Imprensa, 2 de outubro de 2025", "cred": "Valter Pontes/Coperphoto/Sistema FIEB", "link": ("/sobre/historico", "Veja o histórico")},
+    {"arq": "encontro-territorial-feira-de-santana-2026.jpg", "alt": "Participantes do encontro territorial em Feira de Santana acompanham uma palestra", "foto": "Encontro territorial em Feira de Santana, 14 de abril de 2026", "cred": "Sergio Pedreira/Coperphoto/Sistema FIEB", "link": ("/acoes/formacoes", "Conheça as formações")},
+]
+def _vit():
+    n = len(VIT)
+    fotos = "".join(f'<figure class="vit__foto{" is-ativo" if k == 0 else ""}" data-i="{k}"{"" if k == 0 else " aria-hidden=\"true\""}><img src="assets/img/fotos/{v["arq"]}" alt="{e(v["alt"])}" width="1200" height="800"{"" if k == 0 else " loading=\"lazy\""}></figure>' for k, v in enumerate(VIT))
+    etq = "".join(f'<div class="vit__etq-i{" is-ativo" if k == 0 else ""}" data-i="{k}"{"" if k == 0 else " hidden"}>'
+                  f'<p class="vit__l"><span class="vit__r">Foto</span><span class="vit__v">{e(v["foto"])}</span></p>'
+                  f'<p class="vit__l"><span class="vit__r">Crédito</span><span class="vit__v vit__v--c">{e(v["cred"])}</span></p>'
+                  f'<p class="vit__l"><span class="vit__r">Mais</span><span class="vit__v"><a href="{v["link"][0]}">{e(v["link"][1])} <span aria-hidden="true">→</span></a></span></p></div>' for k, v in enumerate(VIT))
+    prog = "".join(f'<button type="button" class="vit__seg" data-i="{k}" aria-label="Foto {k + 1} de {n}: {e(v["foto"])}"{" aria-current=\"true\"" if k == 0 else ""}><i></i></button>' for k, v in enumerate(VIT))
+    return fotos, etq, prog
+_f, _e, _p = _vit()
+PARTES = {
+    "VIT_FOTOS": _f, "VIT_ETQ": _e, "VIT_PROG": _p,
+    "FORM_MUNICIPIO": _entre(IDX, '<form class="pergunta"', "</form>"),
+    "MAPA_TIP": _entre(IDX, '<div class="mapa-nivel__tip capa__tip"', "\n    </figure>", False),
+    "FOLHA": _secao("folha do município"),
+    "LICAO_DESAFIO": _secao("Lição 2"),
+    "LICAO_CONTATO": _secao("Lição 5").replace('id="licao-5"', 'id="licao-4"').replace(">Lição 5<", ">Lição 4<"),
+}
+def home_v3():
+    txt = (ROOT / "src/v3/home.html").read_text(encoding="utf-8")
+    for k, v in PARTES.items(): txt = txt.replace("{{" + k + "}}", v)
+    main = '<main id="conteudo" tabindex="-1">\n\n' + txt + "\n</main>"
+    return resolve_links(fill(main, "index.html"), "index.html")
+V3 = ROOT / "v3"
+if V3.exists(): shutil.rmtree(V3)
+V3.mkdir(); shutil.copytree(ROOT / "assets", V3 / "assets")
+V3CSS = '<link rel="stylesheet" href="assets/css/v3.css">\n</head>'
+for meta, main in paginas:
+    corpo = home_v3() if meta["arquivo"] == "index.html" else main
+    (V3 / meta["arquivo"]).write_text(render(meta, corpo).replace("</head>", V3CSS, 1), encoding="utf-8")
 
 # ------------------------------------------------------------------ docs/rotas.md
 md = ["# Rotas da Fase 1 — gerado por build.py a partir de data/navegacao.json", "",

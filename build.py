@@ -377,11 +377,11 @@ def _entre(txt, ini, fim, incl_fim=True):
     return txt[i:j + (len(fim) if incl_fim else 0)]
 def _secao(rot):
     return re.search(r"<!-- @section: " + re.escape(rot) + r".*?(?=\n<!-- @section:|\n</main>)", IDX, re.S).group(0)
-VIT = [  # fotos da capa v3 (provisórias: as autorizadas que já temos; a FIEB define as finais)
-    {"arq": "reuniao-balanco-2026-07.jpg", "alt": "Representantes dos membros do Movimento reunidos", "foto": "Reunião dos membros do Movimento", "cred": "Sistema FIEB", "link": ("/sobre/quem-somos", "Conheça quem faz parte")},
-    {"arq": "encontro-territorial-juazeiro-2026.jpg", "alt": "Auditório com gestores e profissionais da educação durante o encontro territorial em Juazeiro", "foto": "Encontro territorial em Juazeiro, 10 de março de 2026", "cred": "Ivan Cruz/Coperphoto/Sistema FIEB", "link": ("/acoes/formacoes/encontros-territoriais", "Veja os encontros")},
-    {"arq": "cafe-com-a-imprensa-2025.jpg", "alt": "Convidados em mesas redondas durante o Café com a Imprensa na FIEB", "foto": "Café com a Imprensa, 2 de outubro de 2025", "cred": "Valter Pontes/Coperphoto/Sistema FIEB", "link": ("/sobre/historico", "Veja o histórico")},
-    {"arq": "encontro-territorial-feira-de-santana-2026.jpg", "alt": "Participantes do encontro territorial em Feira de Santana acompanham uma palestra", "foto": "Encontro territorial em Feira de Santana, 14 de abril de 2026", "cred": "Sergio Pedreira/Coperphoto/Sistema FIEB", "link": ("/acoes/formacoes", "Conheça as formações")},
+VIT = [  # fotos da capa v3: ilustrativas do Pexels (aprovadas por Denys em 16/12/2026), no tema de cada ação; serão trocadas pelas fotos reais escolhidas pela FIEB
+    {"arq": "ilustrativas/reuniao-instituicoes.jpg", "alt": "Foto ilustrativa: mulheres conversam numa reunião de trabalho em volta de uma mesa com notebooks", "foto": "Reunião de trabalho entre instituições", "cred": "Foto ilustrativa · Pexels", "link": ("/sobre/quem-somos", "Conheça quem faz parte")},
+    {"arq": "ilustrativas/encontro-auditorio.jpg", "alt": "Foto ilustrativa: palestrante fala para um auditório cheio", "foto": "Encontro com gestores e educadores", "cred": "Foto ilustrativa · Pexels", "link": ("/acoes/formacoes/encontros-territoriais", "Veja os encontros")},
+    {"arq": "ilustrativas/formacao-em-grupo.jpg", "alt": "Foto ilustrativa: grupos de pessoas trabalham em mesas numa sala ampla", "foto": "Formação em grupo com educadores", "cred": "Foto ilustrativa · Pexels", "link": ("/acoes/formacoes", "Conheça as formações")},
+    {"arq": "ilustrativas/roda-de-leitura.jpg", "alt": "Foto ilustrativa: professora mostra um livro para crianças sentadas de costas", "foto": "Roda de leitura na sala de aula", "cred": "Foto ilustrativa · Pexels", "link": ("/sobre/o-desafio-da-bahia", "Veja o Desafio da Bahia")},
 ]
 def _vit():
     n = len(VIT)
@@ -409,6 +409,7 @@ def home_v3():
 V3 = ROOT / "v3"
 if V3.exists(): shutil.rmtree(V3)
 V3.mkdir(); shutil.copytree(ROOT / "assets", V3 / "assets")
+shutil.copytree(ROOT / "src" / "v3" / "img", V3 / "assets" / "img" / "fotos" / "ilustrativas")  # fotos ilustrativas só da v3
 V3CSS = '<link rel="stylesheet" href="assets/css/v3.css">\n</head>'
 for meta, main in paginas:
     corpo = home_v3() if meta["arquivo"] == "index.html" else main

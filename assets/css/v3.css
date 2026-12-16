@@ -107,3 +107,4 @@
   .sum__d { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .vit__foto, .sum a, .sum a::before, .sum__n { transition: none; } }
+

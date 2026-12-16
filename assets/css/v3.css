@@ -108,5 +108,3 @@
 }
 @media (prefers-reduced-motion: reduce) { .vit__foto, .sum a, .sum a::before, .sum__n { transition: none; } }
 
-/* Linha da margem do caderno: o conteúdo começa depois dela (revisão de 15/12/2026) */
-@media (max-width: 1340px) { .acoes > .wrap, .mun > .wrap { padding-left: max(clamp(1.15rem, .6rem + 2.5vw, 2.5rem), calc(var(--margem) + 1rem)); } }

@@ -679,23 +679,40 @@
     });
   }
 
-  /* ---------- v3, capa A: marcadores dos encontros no mapa ligados à faixa de fotos ----------
-     Passar o mouse, focar ou tocar num marcador destaca a foto (e rola a faixa até ela); passar ou focar
-     uma foto acende o marcador. Clicar na foto abre o álbum (janela da página). */
-  const pins = $$("#mapa-encontros .enc-pin"), polas = $$("#enc-faixa .pola");
-  if (pins.length && polas.length) {
-    const ativar = (k, rolar) => {
-      pins.forEach((p) => p.classList.toggle("is-ativo", p.dataset.enc === k));
-      polas.forEach((li) => li.classList.toggle("is-ativo", li.dataset.enc === k));
-      const li = k && polas.find((x) => x.dataset.enc === k);
-      if (li && rolar) { const f = li.parentElement; f.scrollTo({ left: li.offsetLeft - f.offsetLeft - 8, behavior: reduceMotion ? "auto" : "smooth" }); }
+  /* ---------- v3: vitrine de fotos da capa ----------
+     Troca a cada 4 s (transição de 0,5 s). Para com o mouse em cima, com o foco do teclado dentro, com a aba
+     escondida, pelo botão de pausar e para quem pede menos movimento no sistema. Cada segmento da linha é uma
+     foto: o da foto atual se preenche enquanto ela está na tela; clicar num segmento troca a foto. */
+  const vit = $("#vitrine");
+  if (vit) {
+    const fotos = $$(".vit__foto", vit), etqs = $$(".vit__etq-i", vit), segs = $$(".vit__seg", vit), pausa = $(".vit__pausa", vit);
+    const T = 4000; let i = 0, timer = null, pausado = reduceMotion, sobre = false;
+    vit.style.setProperty("--vit-t", T / 1000 + "s");
+    const mostrar = (k) => {
+      i = (k + fotos.length) % fotos.length;
+      fotos.forEach((f, n) => { f.classList.toggle("is-ativo", n === i); f.toggleAttribute("aria-hidden", n !== i); });
+      etqs.forEach((x, n) => { x.hidden = n !== i; });
+      segs.forEach((b, n) => { b.toggleAttribute("aria-current", n === i); if (n === i) b.setAttribute("aria-current", "true"); b.classList.toggle("is-feito", n < i); });
+      // reinicia a animação do preenchimento
+      const bar = segs[i] && segs[i].querySelector("i"); if (bar) { bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; }
+      agendar();
     };
-    pins.forEach((p) => {
-      ["mouseenter", "focus"].forEach((t) => p.addEventListener(t, () => ativar(p.dataset.enc, true)));
-      p.addEventListener("click", (ev) => { ev.stopPropagation(); ativar(p.dataset.enc, true); });
-      p.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); const a = polas.find((x) => x.dataset.enc === p.dataset.enc); if (a) a.querySelector("a").click(); } });
-    });
-    polas.forEach((li) => ["mouseenter", "focusin"].forEach((t) => li.addEventListener(t, () => ativar(li.dataset.enc, false))));
+    const parado = () => pausado || sobre || document.hidden;
+    const agendar = () => {
+      clearTimeout(timer);
+      vit.classList.toggle("is-tocando", !reduceMotion && !pausado);
+      vit.classList.toggle("is-parado", parado());
+      if (!parado()) timer = setTimeout(() => mostrar(i + 1), T);
+    };
+    segs.forEach((b, n) => b.addEventListener("click", () => mostrar(n)));
+    pausa.addEventListener("click", () => { pausado = !pausado; pausa.setAttribute("aria-pressed", pausado ? "true" : "false"); pausa.querySelector(".visually-hidden").textContent = pausado ? "Continuar as fotos" : "Pausar as fotos"; agendar(); });
+    if (reduceMotion) pausa.setAttribute("aria-pressed", "true");
+    vit.addEventListener("mouseenter", () => { sobre = true; agendar(); });
+    vit.addEventListener("mouseleave", () => { sobre = false; mostrar(i); });
+    vit.addEventListener("focusin", () => { sobre = true; agendar(); });
+    vit.addEventListener("focusout", (ev) => { if (!vit.contains(ev.relatedTarget)) { sobre = false; agendar(); } });
+    document.addEventListener("visibilitychange", agendar);
+    agendar();
   }
 
   /* ---------- Prêmio: busca nas listas de premiados (15/12/2026) ----------

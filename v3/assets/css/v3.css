@@ -16,8 +16,8 @@
 .capa4__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.5rem; margin: 0; }
 /* preenchimento do degradê do 417, uma vez */
 @media (prefers-reduced-motion: no-preference) {
-  html.js-anim .capa4 .capa__n { background-size: 220% 100%; animation: n417 1.4s ease-out .2s both; }
-  @keyframes n417 { from { background-position: 100% 0; opacity: .35; } to { background-position: 0 0; opacity: 1; } }
+  html.js-anim .capa4 .capa__n { animation: n417 1.4s ease-out .2s both; }
+  @keyframes n417 { from { background-size: 220% 100%; background-position: 100% 0; opacity: .35; } to { background-size: 100% 100%; background-position: 0 0; opacity: 1; } }  /* termina no degradê completo da marca, como no 417 original */
 }
 
 /* vitrine de fotos: foto reta, etiqueta colada no canto de baixo, linha de progresso */

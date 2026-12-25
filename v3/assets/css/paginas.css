@@ -89,19 +89,14 @@
 .hist { padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem) clamp(2.5rem, 2rem + 3vw, 4.5rem); background: var(--paper-2); }
 .hist__nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1.25rem; }
 .hist__nav[hidden] { display: none; }
-.hist__seta { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: 0 1rem; border: 2px solid var(--mbe-ink); border-radius: var(--radius); background: #fff; font-family: var(--font-head); font-weight: 700; font-size: .9rem; cursor: pointer; color: var(--mbe-ink); }
-.hist__seta:hover:not(:disabled) { background: var(--mbe-ink); color: #fff; }
-.hist__seta:disabled { opacity: .35; cursor: default; }
 .hist__anos { display: flex; gap: .4rem; list-style: none; margin: 0; padding: 0; }
 .hist__anos button { min-width: 64px; min-height: 44px; border: 0; background: transparent; cursor: pointer; font-family: "Caveat", cursive; font-weight: 600; font-size: 1.7rem; line-height: 1; color: var(--muted); border-bottom: 3px solid transparent; }
 .hist__anos button[aria-current="true"] { color: var(--acento); border-color: var(--acento); }
-@media (max-width: 520px) { .hist__seta-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 .hist__paginas { position: relative; perspective: 2200px; }
 .hist__pag { padding: clamp(1.5rem, 1rem + 2vw, 2.75rem) clamp(1.25rem, 1rem + 2vw, 3rem) clamp(1.5rem, 1rem + 2vw, 2.75rem) calc(var(--margem) + clamp(1rem, .6rem + 1.5vw, 2rem)); box-shadow: 0 18px 40px -22px rgba(22,23,29,.45); outline: none; transform-origin: left center; }
 .hist__pag + .hist__pag { margin-top: 2rem; }
 .js .hist__pag + .hist__pag { margin-top: 0; }
 .hist__pag:focus-visible { outline: 3px solid var(--mbe-orange); outline-offset: 4px; }
-.hist__cab { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
 .hist__ano { font-family: var(--font-head); font-weight: 800; font-size: clamp(3rem, 2rem + 4vw, 5.5rem); line-height: .9; letter-spacing: -.04em; margin: 0; background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hist__marcos { display: grid; }
 .marco { display: grid; gap: .5rem 1.75rem; padding: 1.25rem 0; border-top: 1px dashed #CFCABB; }
@@ -448,8 +443,6 @@ button.link-arrow { text-align: left; border: 0; background-color: transparent; 
 .item__midia--trilhas li { padding: .15rem 0; }
 
 /* PAR: logo ao lado do título; lista clicável; trilhas + carrossel */
-.pg-capa__marca { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
-.pg-capa__marca .pg-titulo { margin-bottom: 0; }
 .logo-pend { margin: 0; display: grid; place-items: center; width: 180px; height: 90px; border: 2px dashed #C9C3B3; background: #fff; color: var(--muted); font-size: .85rem; }
 .par-lista li { padding: 0 !important; }
 .par-lista li::before { top: .95em; }

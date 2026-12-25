@@ -1,0 +1,53 @@
+{
+  "_sobre": "Diferenças de dados da v3 em relação à raiz (config.json e navegacao.json). Lido pelo build.py ao gerar v3/.",
+  "config": {
+    "painel_url": "https://app.powerbi.com/view?r=eyJrIjoiNmRlZGZlNDYtMGVkMi00NWY3LTg4MWMtNzE1MDVjZDFkNDkxIiwidCI6ImQyNjI5ODQyLTU0YzMtNDFlYy1iYWI1LTJhZGVlYmU5MzljMyJ9"
+  },
+  "rotulos_menu": {
+    "Encontros territoriais": "Encontros Territoriais"
+  },
+  "fotos_encontros": {
+    "Juazeiro": {
+      "arquivo": "encontros/juazeiro-2026.jpg",
+      "alt": "Participantes do encontro reunidos ao ar livre em Juazeiro",
+      "largura": 640,
+      "altura": 427
+    },
+    "Ilhéus": {
+      "arquivo": "encontros/ilheus-2026.jpg",
+      "alt": "Público sorri e aplaude no encontro em Ilhéus",
+      "largura": 640,
+      "altura": 427
+    },
+    "Feira de Santana": {
+      "arquivo": "encontros/feira-de-santana-2026.jpg",
+      "alt": "Participantes aplaudem no anfiteatro da UEFS, em Feira de Santana",
+      "largura": 640,
+      "altura": 515
+    },
+    "Vitória da Conquista": {
+      "arquivo": "encontros/vitoria-da-conquista-2026.jpg",
+      "alt": "Participantes mostram as pastas do encontro em Vitória da Conquista",
+      "largura": 640,
+      "altura": 427
+    },
+    "Barreiras": {
+      "arquivo": "encontros/barreiras-2026.jpg",
+      "alt": "Representantes no palco do encontro em Barreiras",
+      "largura": 640,
+      "altura": 427
+    },
+    "Eunápolis": {
+      "arquivo": "encontros/eunapolis-2026.jpg",
+      "alt": "Público acompanha a palestra no encontro em Eunápolis",
+      "largura": 640,
+      "altura": 391
+    },
+    "Salvador": {
+      "arquivo": "encontros/salvador-2026.jpg",
+      "alt": "Auditório da FIEB durante o encontro em Salvador",
+      "largura": 640,
+      "altura": 426
+    }
+  }
+}

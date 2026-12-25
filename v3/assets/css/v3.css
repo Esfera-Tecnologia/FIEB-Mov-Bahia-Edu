@@ -61,8 +61,6 @@
 .sum li:last-child { border-right: 0; }
 .sum a { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .1rem .9rem; height: 100%; padding: 1.35rem 1.4rem; text-decoration: none; color: var(--mbe-ink); transition: background-color .15s; }
 .sum a::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--c); transition: height .15s; }
-.sum a:hover, .sum a:focus-visible { background: #FAF8F3; }
-.sum a:hover::before, .sum a:focus-visible::before { height: 7px; }
 .sum a:focus-visible { outline: 3px solid var(--mbe-orange); outline-offset: -3px; }
 .sum__n { grid-row: span 2; font-family: var(--font-head); font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--c); transition: transform .15s; }
 .sum a:hover .sum__n { transform: translateY(-2px); }
@@ -402,3 +400,10 @@ input::placeholder, textarea::placeholder { color: #5E6370; opacity: 1; }
 @media (min-width: 960px) and (max-width: 1240px) { .pg-capa__fundo { aspect-ratio: auto; width: 54%; } }
 /* Celular: a migalha pode ocupar duas linhas */
 @media (max-width: 560px) { .pg-capa, .pol-capa { --faixa: 54px; } }
+
+/* "Veja mais no caderno": degradê contínuo do lilás ao ciano, visível na barra, no número e no fundo de cada item (25/12/2026) */
+.sum a, .sum-m a { background: linear-gradient(90deg, color-mix(in srgb, var(--c) var(--tom, 9%), #fff), color-mix(in srgb, var(--c2) var(--tom, 9%), #fff)); }
+.sum a:hover, .sum a:focus-visible, .sum-m a:active { --tom: 20%; }
+.sum a:hover::before, .sum a:focus-visible::before { height: 7px; }
+.sum__n, .sum-m__n { width: fit-content; background: linear-gradient(120deg, var(--c) 15%, color-mix(in srgb, var(--c2) 75%, var(--c)) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (forced-colors: active) { .sum__n, .sum-m__n { color: CanvasText; background: none; } }

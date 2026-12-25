@@ -28,7 +28,9 @@ Cada versão fica numa pasta própria e abre como um site completo, para compara
 | raiz (`index.html` …) | Versão vigente (hoje a v2) | Gerada pelo `build.py` |
 | `v1/` | Antes dos ajustes de dezembro de 2026 (commit `34ac9c1`) | Cópia congelada; **não editar** |
 | `v2/` | Ajustes de dezembro de 2026 (rodadas 1 a 3, PR #3) | Cópia congelada da raiz em 15/12/2026; **não editar** |
-| `v3/` | Nova página inicial (em preparação) | Será gerada pelo `build.py` |
+| `v3/` | Nova página inicial e páginas internas revistas (ajustes até 25/12/2026, em aprovação) | Gerada pelo `build.py` a partir de `src/v3/`; **não editar à mão** |
+
+A v3 tem fontes próprias: `src/v3/pages/`, `src/v3/layout.html` e `src/v3/assets/` (só o que difere de `assets/`). Os demais dados são os de `data/`, com as diferenças em `data/v3.json`. Mudar `src/pages/` não altera a v3, e mudar `src/v3/` não altera a raiz.
 
 O build não toca em `v1/` e `v2/`. Os links das páginas são relativos, então a navegação funciona inteira dentro de cada pasta.
 

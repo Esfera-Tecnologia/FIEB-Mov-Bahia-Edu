@@ -315,11 +315,14 @@
     if (sede) it.push(`<li class="ok"><span><strong>Sediou um encontro territorial</strong><small>${dataBr(sede[2])}</small></span></li>`);
     return it;
   }
+  const CFG_PAINEL = (window.MBE_CONFIG || {}).painelPublicado && (window.MBE_CONFIG || {}).painelUrl;
   function folhaHTML(x) {
     const topo = `<div class="folha__topo"><b>Folha do município</b></div>
       <div class="folha__id"><div><h2 id="folha-nome" class="folha__nome" tabindex="-1"><small>Alfabetização em</small> ${esc(x.n)}</h2>
       <p class="folha__sub">Percentual de estudantes alfabetizados e metas anuais</p></div>${localizador(x.c)}</div>`;
     const pe = `<div class="folha__pe">
+      <p class="folha__painel">Quer comparar municípios e ver mais indicadores?</p>
+      <button type="button" class="btn btn--laranja" data-painel${CFG_PAINEL ? "" : " hidden"}>Abrir o Painel</button>
       <p class="folha__fontes">Fonte: Indicador Criança Alfabetizada (ICA) — MEC; dados organizados pelo Movimento Bahia pela Educação · Ano de referência: ${ICA.ano} · Atualização anual. “O que já fizemos juntos”: Textos do Movimento (Etapa 1).</p></div>`;
     const lista = juntos(x.c);
     const ladoJuntos = `<section class="licao"><h3><span class="hand">2.</span> O que já fizemos juntos</h3>${lista.length ? `<ul class="check">${lista.join("")}</ul>` : `<p class="nota">Ainda não há ações do Movimento registradas para ${esc(x.n)} nos textos publicados.</p>`}
@@ -427,12 +430,18 @@
   if (!CFG.painelPublicado || !CFG.painelUrl) $$("[data-painel]").forEach((b) => { b.hidden = true; });
   const consent = () => { try { return JSON.parse(localStorage.getItem("mbe-consent") || "null"); } catch { return null; } };
   /* Dentro de outro site (ex.: prévia hospedada em quadro protegido), a incorporação é bloqueada
-     pelo navegador sem aviso: nesse caso a janela oferece o link direto. */
+     pelo navegador sem aviso: nesse caso a janela explica e, nos álbuns, oferece o link direto.
+     O Painel abre sempre dentro da janela: sem link (link: ""), os atalhos para nova aba ficam ocultos. */
   const emQuadro = (() => { try { return window.top !== window.self; } catch { return true; } })();
   const PAINEL = { chave: "painel", titulo: "Painel da Educação dos Municípios", nome: "o painel", servico: "Power BI (Microsoft)",
-    src: CFG.painelUrl, url: CFG.painelUrl, link: "Abrir no Power BI", frame: "Painel da Educação dos Municípios (Power BI)" };
-  const ALBUM = (a) => ({ chave: "album-" + a.dataset.album, titulo: a.dataset.albumTitulo || "Fotos do encontro", nome: "o álbum de fotos", servico: "Flickr",
-    src: "https://embedr.flickr.com/photosets/" + a.dataset.album, url: a.href, link: "Ver o álbum completo no Flickr", frame: (a.dataset.albumTitulo || "Álbum de fotos") + " (Flickr)" });
+    src: CFG.painelUrl, url: CFG.painelUrl, link: "", frame: "Painel da Educação dos Municípios (Power BI)" };
+  /* data-album-tipo="foto": o endereço é de uma foto do Flickr, não de um álbum */
+  const ALBUM = (a) => {
+    const foto = a.dataset.albumTipo === "foto", titulo = a.dataset.albumTitulo || "Fotos do encontro";
+    return { chave: "album-" + a.dataset.album, titulo, nome: foto ? "a foto" : "o álbum de fotos", servico: "Flickr",
+      src: `https://embedr.flickr.com/${foto ? "photos" : "photosets"}/${a.dataset.album}`, url: a.href,
+      link: foto ? "Ver no Flickr" : "Ver o álbum completo no Flickr", frame: titulo + " (Flickr)" };
+  };
   function preparar(m) {
     atual = m;
     $("#painel-titulo").textContent = m.titulo;
@@ -440,8 +449,10 @@
     $$("[data-m=Nome]", dlg).forEach((x) => { x.textContent = m.nome.charAt(0).toUpperCase() + m.nome.slice(1); });
     $$("[data-m=servico]", dlg).forEach((x) => { x.textContent = m.servico; });
     $$("[data-m=link]", dlg).forEach((x) => { x.textContent = m.link; });
-    $$("[data-painel-link]", dlg).forEach((a) => { a.href = m.url || "#"; });
+    $$("[data-painel-link]", dlg).forEach((a) => { a.href = m.url || "#"; a.hidden = !m.link; });
     dlg.classList.toggle("painel-modal--album", m.chave !== "painel");
+    // o aviso do cadastro só aparece ao abrir o Painel (não vale para os álbuns)
+    const aviso = $("#painel-aviso"); if (aviso) aviso.hidden = m.chave !== "painel";
   }
   function estado(id) { ["painel-carregando", "painel-consent", "painel-erro", "painel-externo"].forEach((k) => { $("#" + k).hidden = k !== id; }); if (ifr) ifr.hidden = id !== null; }
   function carregar() {
@@ -594,17 +605,13 @@
   if (hist) {
     root.classList.add("js");
     const pags = $$(".hist__pag", hist), anos = pags.map((p) => p.dataset.ano).sort();
-    const btAno = $$("[data-hist-ano]", hist), ant = $('[data-hist="ant"]', hist), prox = $('[data-hist="prox"]', hist), st = $("#hist-status");
+    const btAno = $$("[data-hist-ano]", hist), st = $("#hist-status");
     $(".hist__nav", hist).hidden = false;
     let atual = null;
     const mostrar = (ano, foco) => {
       if (!anos.includes(ano) || ano === atual) return;
-      const k = anos.indexOf(ano);
       pags.forEach((p) => { const on = p.dataset.ano === ano; p.hidden = !on; p.classList.toggle("vira-in", on && atual !== null && !reduceMotion); });
       btAno.forEach((b) => { if (b.dataset.histAno === ano) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current"); });
-      ant.disabled = k === 0; prox.disabled = k === anos.length - 1;
-      ant.querySelector(".hist__seta-t").textContent = k > 0 ? `Ano anterior (${anos[k - 1]})` : "Ano anterior";
-      prox.querySelector(".hist__seta-t").textContent = k < anos.length - 1 ? `Próximo ano (${anos[k + 1]})` : "Próximo ano";
       if (atual !== null) st.textContent = `Página de ${ano}`;
       const inicial = atual === null;
       atual = ano;
@@ -618,8 +625,6 @@
       const k = anos.indexOf(atual) + (ev.key === "ArrowRight" ? 1 : -1);
       if (anos[k]) { mostrar(anos[k]); btAno.find((b) => b.dataset.histAno === anos[k]).focus(); }
     });
-    ant.addEventListener("click", () => mostrar(anos[anos.indexOf(atual) - 1], true));
-    prox.addEventListener("click", () => mostrar(anos[anos.indexOf(atual) + 1], true));
     const h0 = (location.hash.match(/^#ano-(\d{4})$/) || [])[1];
     mostrar(h0 && anos.includes(h0) ? h0 : anos[anos.length - 1]);
   }
@@ -669,8 +674,7 @@
      Troca a cada 4 s (transição de 0,5 s). Para com o mouse em cima, com o foco do teclado dentro, com a aba
      escondida, pelo botão de pausar e para quem pede menos movimento no sistema. Cada segmento da linha é uma
      foto: o da foto atual se preenche enquanto ela está na tela; clicar num segmento troca a foto. */
-  const vit = $("#vitrine");
-  if (vit) {
+  $$(".vit").forEach((vit) => {
     const fotos = $$(".vit__foto", vit), etqs = $$(".vit__etq-i", vit), segs = $$(".vit__seg", vit), pausa = $(".vit__pausa", vit);
     const T = 4000; let i = 0, timer = null, pausado = reduceMotion, sobre = false;
     vit.style.setProperty("--vit-t", T / 1000 + "s");
@@ -699,7 +703,7 @@
     vit.addEventListener("focusout", (ev) => { if (!vit.contains(ev.relatedTarget)) { sobre = false; agendar(); } });
     document.addEventListener("visibilitychange", agendar);
     agendar();
-  }
+  });
 
   /* ---------- Prêmio: busca nas listas de premiados (15/12/2026) ----------
      Mostra em que edição e categoria o município aparece e destaca o nome nas listas. */
@@ -709,7 +713,7 @@
     const res = $("#premio-res");
     const itens = $$(".cat__lista li").map((li) => {
       const sec = li.closest("section.pg-bloco"), cat = li.closest(".cat");
-      return { li, n: nz(li.textContent), nome: li.textContent.trim(), ano: sec ? sec.querySelector(".pg-h2").textContent.trim() : "", cat: cat ? cat.querySelector(".cat__t").textContent.trim() : "" };
+      return { li, id: sec ? sec.id : "", tipo: cat ? cat.className.replace(/^cat cat--/, "") : "", n: nz(li.textContent), nome: li.textContent.trim(), ano: sec ? sec.querySelector(".pg-h2").textContent.trim() : "", cat: cat ? cat.querySelector(".cat__t").textContent.trim() : "" };
     });
     const buscar = () => {
       const q = nz(pq.value);
@@ -717,10 +721,14 @@
       if (q.length < 2) { res.textContent = ""; return; }
       const ach = itens.filter((x) => x.n.includes(q));
       ach.forEach((x) => x.li.classList.add("is-achado"));
-      if (!ach.length) { res.textContent = "Nenhum município com esse nome nas listas do Prêmio."; return; }
-      const por = {};
-      ach.forEach((x) => { (por[x.nome] = por[x.nome] || []).push(`${x.ano} · ${x.cat}`); });
-      res.innerHTML = Object.entries(por).slice(0, 6).map(([n, l]) => `<b>${n}</b>: ${l.join("; ")}`).join("<br>") + (Object.keys(por).length > 6 ? "<br>…" : "");
+      if (!ach.length) { res.innerHTML = '<p class="premio-busca__nada">Nenhum município com esse nome nas listas do Prêmio.</p>'; return; }
+      const por = new Map();
+      ach.forEach((x) => { if (!por.has(x.nome)) por.set(x.nome, []); por.get(x.nome).push(x); });
+      // primeiro os nomes que começam com o que foi digitado
+      const nomes = [...por.keys()].sort((a, b) => (nz(b).startsWith(q) - nz(a).startsWith(q)) || a.localeCompare(b, "pt-BR"));
+      const max = 5, resto = nomes.length - max;
+      res.innerHTML = "<ul>" + nomes.slice(0, max).map((n) => `<li><b>${n}</b><span class="premio-busca__selos">${por.get(n).map((x) => `<a class="selo-cat selo-cat--${x.tipo}" href="#${x.id}">${x.ano} · ${x.cat}</a>`).join("")}</span></li>`).join("") + "</ul>"
+        + (resto > 0 ? `<p class="premio-busca__nada">E mais ${resto} ${resto === 1 ? "município" : "municípios"}. Continue digitando para refinar.</p>` : "");
     };
     pq.addEventListener("input", buscar);
   }

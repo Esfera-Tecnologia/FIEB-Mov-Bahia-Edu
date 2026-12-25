@@ -10,14 +10,19 @@ Entrada
   data/politica-privacidade.json  PL-CORP.001 v02 (tools/importar_politica.py)
 Saída
   *.html na raiz, assets/data/*.js (dados), docs/rotas.md
+  v3/ (site completo), com as fontes próprias de src/v3/ e as diferenças de dados de data/v3.json
 Links: nas páginas, escreva a rota de produção (href="/acoes/premio"); o build troca pelo
 arquivo do protótipo e falha se a rota não existir na Fase 1 (RN15).
 Uso: python3 build.py
 """
-import json, html, pathlib, re, sys, datetime
+import json, html, pathlib, re, shutil, subprocess, sys, datetime
 from collections import Counter
 
-ROOT = pathlib.Path(__file__).parent
+ROOT = pathlib.Path(__file__).resolve().parent
+# O build roda duas vezes: a raiz e, com --v3, a pasta v3/. A v3 tem páginas, layout e assets próprios em src/v3/.
+V3 = "--v3" in sys.argv
+SRC = ROOT / "src/v3" if V3 else ROOT / "src"
+OUT = ROOT / "v3" if V3 else ROOT
 sys.path.insert(0, str(ROOT / "tools"))
 import geo
 
@@ -25,6 +30,19 @@ e = html.escape
 nav = json.loads((ROOT / "data/navegacao.json").read_text(encoding="utf-8"))
 CONFIG = json.loads((ROOT / "data/config.json").read_text(encoding="utf-8"))
 ICA = json.loads((ROOT / "data/municipios-ica.json").read_text(encoding="utf-8"))
+if V3:  # a v3 usa os mesmos dados da raiz, menos o que data/v3.json substitui
+    D3 = json.loads((ROOT / "data/v3.json").read_text(encoding="utf-8"))
+    CONFIG.update(D3["config"])
+    for x in CONFIG["encontros"]: x["foto"] = D3["fotos_encontros"][x["cidade"]]
+    def _rotulos(items):
+        for it in items:
+            it["label"] = D3["rotulos_menu"].get(it["label"], it["label"]); _rotulos(it.get("filhos", []))
+    _rotulos(nav["principal"]); _rotulos(nav["rodape"])
+    # v3/ é refeita do zero: assets comuns, depois os da v3 por cima
+    if OUT.exists(): shutil.rmtree(OUT)
+    shutil.copytree(ROOT / "assets", OUT / "assets")
+    shutil.copytree(SRC / "assets", OUT / "assets", dirs_exist_ok=True)
+    shutil.copy(SRC / "favicon.ico", OUT / "favicon.ico")
 POL = json.loads((ROOT / "data/politica-privacidade.json").read_text(encoding="utf-8"))
 MUNS = ICA["municipios"]
 BY_COD = {m["c"]: m for m in MUNS}
@@ -191,7 +209,7 @@ def encontros_tabela():
     for x in CONFIG["encontros"]:
         d = datetime.date.fromisoformat(x["data"])
         foto = x.get("foto")
-        fig = (f'<img src="assets/img/fotos/{foto["arquivo"]}" alt="{e(foto["alt"])}" width="320" height="213" loading="lazy">' if foto
+        fig = (f'<img src="assets/img/fotos/{foto["arquivo"]}" alt="{e(foto["alt"])}" width="{foto.get("largura", 320)}" height="{foto.get("altura", 213)}" loading="lazy">' if foto
                else f'<span class="foto-pend" data-note="Foto de destaque do encontro de {e(x["cidade"])} a selecionar no álbum do Flickr (RN04)." data-note-type="provisorio">Foto a selecionar no álbum</span>')
         rows.append(
             f'<tr data-data="{x["data"]}" data-municipio="{e(geo.norm(x["cidade"]))}" data-participantes="{x["participantes"]}">'
@@ -293,8 +311,8 @@ for ano, ed in CONFIG["premio"].items():
 
 # ------------------------------------------------------------------ dados para o navegador (assets/data)
 def js_data(nome, var, valor):
-    (ROOT / "assets/data" / nome).write_text(f"window.{var} = " + json.dumps(valor, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
-(ROOT / "assets/data").mkdir(parents=True, exist_ok=True)
+    (OUT / "assets/data" / nome).write_text(f"window.{var} = " + json.dumps(valor, ensure_ascii=False, separators=(",", ":")) + ";\n", encoding="utf-8")
+(OUT / "assets/data").mkdir(parents=True, exist_ok=True)
 js_data("centros.js", "MBE_CENTROS", [[int(g["cod"]), g["nome"], round(g["lonlat"][0], 3), round(g["lonlat"][1], 3)] for g in geo_muns])
 js_data("ica.js", "MBE_ICA", {"fonte": ICA["fonte"], "ano": ICA["ano"], "m": MUNS + [{"c": c, "n": n, "sem": True} for c, n in COD2NOME.items() if c not in BY_COD]})
 CONFIG_JS = {"painelUrl": CONFIG["painel_url"], "painelPublicado": CONFIG["painel_publicado"], "atualizado": ctx["atualizado_br"],
@@ -302,7 +320,7 @@ CONFIG_JS = {"painelUrl": CONFIG["painel_url"], "painelPublicado": CONFIG["paine
              "premio": {ano: {cat: [geo_cod(n) for n in lst] for cat, lst in ed["categorias"].items()} for ano, ed in CONFIG["premio"].items()}}
 
 # ------------------------------------------------------------------ páginas
-LAYOUT = (ROOT / "src/layout.html").read_text(encoding="utf-8")
+LAYOUT = (SRC / "layout.html").read_text(encoding="utf-8")
 SCRIPTS = {"ica": '<script src="assets/data/ica.js" defer></script>\n'}
 META = re.compile(r"<!--\s*@pagina\s*(\{.*?\})\s*-->", re.S)
 
@@ -329,7 +347,7 @@ def texto_busca(main):
     return re.sub(r"\s+", " ", html.unescape(t)).strip()
 
 paginas, indice = [], []
-for f in sorted((ROOT / "src/pages").glob("*.html")):
+for f in sorted((SRC / "pages").glob("*.html")):
     src = f.read_text(encoding="utf-8")
     meta = json.loads(META.search(src).group(1))
     main = META.sub("", src, count=1).strip()
@@ -365,55 +383,10 @@ def render(meta, main):
     assert "{{" not in out, (arq, re.findall(r"\{\{[^}]+\}\}", out)[:3])
     return out
 for meta, main in paginas:
-    (ROOT / meta["arquivo"]).write_text(render(meta, main), encoding="utf-8")
+    (OUT / meta["arquivo"]).write_text(render(meta, main), encoding="utf-8")
 
-# ------------------------------------------------------------------ v3: nova página inicial (alinhamento de 15/12/2026)
-# Gera o site inteiro em v3/: as páginas internas são as mesmas da raiz; muda só a home (src/v3/home.html).
-# A home v3 reaproveita da home atual: a Lição do Desafio, a folha do município, a busca e o Fale conosco.
-import shutil
-IDX = (ROOT / "src/pages/index.html").read_text(encoding="utf-8")
-def _entre(txt, ini, fim, incl_fim=True):
-    i = txt.index(ini); j = txt.index(fim, i)
-    return txt[i:j + (len(fim) if incl_fim else 0)]
-def _secao(rot):
-    return re.search(r"<!-- @section: " + re.escape(rot) + r".*?(?=\n<!-- @section:|\n</main>)", IDX, re.S).group(0)
-VIT = [  # fotos da capa v3: ilustrativas do Pexels (aprovadas por Denys em 16/12/2026), no tema de cada ação; serão trocadas pelas fotos reais escolhidas pela FIEB
-    {"arq": "ilustrativas/reuniao-instituicoes.jpg", "alt": "Foto ilustrativa: mulheres conversam numa reunião de trabalho em volta de uma mesa com notebooks", "foto": "Reunião de trabalho entre instituições", "cred": "Foto ilustrativa · Pexels", "link": ("/sobre/quem-somos", "Conheça quem faz parte")},
-    {"arq": "ilustrativas/encontro-auditorio.jpg", "alt": "Foto ilustrativa: palestrante fala para um auditório cheio", "foto": "Encontro com gestores e educadores", "cred": "Foto ilustrativa · Pexels", "link": ("/acoes/formacoes/encontros-territoriais", "Veja os encontros")},
-    {"arq": "ilustrativas/formacao-em-grupo.jpg", "alt": "Foto ilustrativa: grupos de pessoas trabalham em mesas numa sala ampla", "foto": "Formação em grupo com educadores", "cred": "Foto ilustrativa · Pexels", "link": ("/acoes/formacoes", "Conheça as formações")},
-    {"arq": "ilustrativas/roda-de-leitura.jpg", "alt": "Foto ilustrativa: professora mostra um livro para crianças sentadas de costas", "foto": "Roda de leitura na sala de aula", "cred": "Foto ilustrativa · Pexels", "link": ("/sobre/o-desafio-da-bahia", "Veja o Desafio da Bahia")},
-]
-def _vit():
-    n = len(VIT)
-    fotos = "".join(f'<figure class="vit__foto{" is-ativo" if k == 0 else ""}" data-i="{k}"{"" if k == 0 else " aria-hidden=\"true\""}><img src="assets/img/fotos/{v["arq"]}" alt="{e(v["alt"])}" width="1200" height="800"{"" if k == 0 else " loading=\"lazy\""}></figure>' for k, v in enumerate(VIT))
-    etq = "".join(f'<div class="vit__etq-i{" is-ativo" if k == 0 else ""}" data-i="{k}"{"" if k == 0 else " hidden"}>'
-                  f'<p class="vit__l"><span class="vit__r">Foto</span><span class="vit__v">{e(v["foto"])}</span></p>'
-                  f'<p class="vit__l"><span class="vit__r">Crédito</span><span class="vit__v vit__v--c">{e(v["cred"])}</span></p>'
-                  f'<p class="vit__l"><span class="vit__r">Mais</span><span class="vit__v"><a href="{v["link"][0]}">{e(v["link"][1])} <span aria-hidden="true">→</span></a></span></p></div>' for k, v in enumerate(VIT))
-    prog = "".join(f'<button type="button" class="vit__seg" data-i="{k}" aria-label="Foto {k + 1} de {n}: {e(v["foto"])}"{" aria-current=\"true\"" if k == 0 else ""}><i></i></button>' for k, v in enumerate(VIT))
-    return fotos, etq, prog
-_f, _e, _p = _vit()
-PARTES = {
-    "VIT_FOTOS": _f, "VIT_ETQ": _e, "VIT_PROG": _p,
-    "FORM_MUNICIPIO": _entre(IDX, '<form class="pergunta"', "</form>"),
-    "MAPA_TIP": _entre(IDX, '<div class="mapa-nivel__tip capa__tip"', "\n    </figure>", False),
-    "FOLHA": _secao("folha do município"),
-    "LICAO_DESAFIO": _secao("Lição 2"),
-    "LICAO_CONTATO": _secao("Lição 5").replace('id="licao-5"', 'id="licao-4"').replace(">Lição 5<", ">Lição 4<"),
-}
-def home_v3():
-    txt = (ROOT / "src/v3/home.html").read_text(encoding="utf-8")
-    for k, v in PARTES.items(): txt = txt.replace("{{" + k + "}}", v)
-    main = '<main id="conteudo" tabindex="-1">\n\n' + txt + "\n</main>"
-    return resolve_links(fill(main, "index.html"), "index.html")
-V3 = ROOT / "v3"
-if V3.exists(): shutil.rmtree(V3)
-V3.mkdir(); shutil.copytree(ROOT / "assets", V3 / "assets")
-shutil.copytree(ROOT / "src" / "v3" / "img", V3 / "assets" / "img" / "fotos" / "ilustrativas")  # fotos ilustrativas só da v3
-V3CSS = '<link rel="stylesheet" href="assets/css/v3.css">\n</head>'
-for meta, main in paginas:
-    corpo = home_v3() if meta["arquivo"] == "index.html" else main
-    (V3 / meta["arquivo"]).write_text(render(meta, corpo).replace("</head>", V3CSS, 1), encoding="utf-8")
+if V3:
+    print("ok: v3/ ·", len(paginas), "páginas ·", len(indice), "no índice da busca"); sys.exit()
 
 # ------------------------------------------------------------------ docs/rotas.md
 md = ["# Rotas da Fase 1 — gerado por build.py a partir de data/navegacao.json", "",
@@ -426,3 +399,4 @@ def walk(items, depth):
 walk(nav["principal"], 0); walk(nav["rodape"], 0)
 (ROOT / "docs/rotas.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 print("ok:", len(paginas), "páginas ·", len(indice), "no índice da busca ·", len(MUNS), "municípios no ICA")
+subprocess.run([sys.executable, __file__, "--v3"], check=True)

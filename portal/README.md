@@ -80,6 +80,11 @@ O formulário está pronto e **desligado em produção** (`"ativo": false`): a p
 
 O serviço valida os campos de novo, limita os envios por endereço IP (5 a cada 10 minutos), tem campo oculto contra robôs, não guarda mensagens e não registra dados pessoais no log.
 
+## A confirmar com o Sistema FIEB
+
+- **Termos de Uso fora do portal.** Retirados em 27/12/2026: o texto não foi fornecido e o portal mantém a Política de Privacidade completa. O documento de requisitos (RF42 e RF44) prevê a página, então a retirada precisa do aceite do Sistema FIEB. Para recolocar: crie `conteudo/paginas/termos-de-uso.html` com a rota `/termos-de-uso`, acrescente o item em `rodape` no `navegacao.json` e rode o build. Rodapé, busca e sitemap se atualizam sozinhos.
+- **Política de Cookies sem localização.** Retirado o trecho em 27/12/2026, porque o portal não pede mais a localização.
+
 ## Conferir
 
 ```

@@ -183,9 +183,6 @@ th[aria-sort="ascending"] button, th[aria-sort="descending"] button { color: var
 .form-contato__ok .hand { color: var(--acento); margin: 0; }
 button[aria-busy="true"] { opacity: .7; cursor: progress; }
 
-/* ---------- Termos de Uso (aviso) ---------- */
-.aviso-pend { max-width: 60ch; padding: 1.1rem 1.25rem; background: #FFF6D8; font-size: 1.05rem; transform: rotate(-.3deg); }
-.aviso-pend p { margin: 0 0 .6rem; } .aviso-pend p:last-child { margin: 0; }
 
 /* Faixa de logos em páginas internas */
 body:not([data-pagina="index"]) .members { background: var(--paper); }

@@ -25,6 +25,7 @@ if (fc) {
     el.addEventListener("input", () => { if (marcado() && !regras.find((r) => r[0] === id)[1](el.value, el)) validar(id); });
     el.addEventListener("blur", () => { if (marcado()) setTimeout(() => validar(id), 250); });
   });
+  /* captcha:inicio */
   /* CAPTCHA: Turnstile, reCAPTCHA v2 e hCaptcha têm a mesma forma de uso. O script do serviço só é carregado
      quando alguém começa a usar o formulário. Sem provedor configurado, nada é carregado. */
   const captcha = (() => {
@@ -39,10 +40,11 @@ if (fc) {
     });
     return { token: () => (id !== null ? api().getResponse(id) : "") || "", renovar: () => { if (id !== null) api().reset(id); } };
   })();
+  /* captcha:fim */
   const NAO_FOI = "Não foi possível enviar a mensagem agora.", MANTIDO = "O que você escreveu foi mantido. Tente novamente em instantes";
   const falha = (titulo, itens, comEmail) => {
     erros.className = "form-contato__erros form-contato__erros--falha";
-    erros.innerHTML = `<p>${esc(titulo)}</p><ul>${itens.map((t) => `<li>${esc(t)}${comEmail ? ` ou escreva para <a href="mailto:${esc(CFG.contato.email)}">${esc(CFG.contato.email)}</a>.` : ""}</li>`).join("")}</ul>`;
+    erros.innerHTML = `<p>${esc(titulo)}</p><ul>${itens.map((t) => `<li>${esc(t)}${comEmail ? `${comEmail} <a href="mailto:${esc(CFG.contato.email)}">${esc(CFG.contato.email)}</a>.` : ""}</li>`).join("")}</ul>`;
     erros.hidden = false; erros.focus();
   };
   fc.addEventListener("submit", async (ev) => {
@@ -54,8 +56,11 @@ if (fc) {
       erros.hidden = false; erros.focus();
       return;
     }
+    if (!CFG.contato.endpoint) { falha("O envio pelo formulário ainda não está disponível.", ["Por enquanto, escreva"], " para"); return; }
+    /* captcha:inicio */
     const token = captcha.token();
     if (CFG.contato.captcha && !token) { falha("Falta a verificação contra envios automáticos.", ["Conclua a verificação, logo acima do botão, e envie de novo."]); return; }
+    /* captcha:fim */
     const bt = $('button[type="submit"]', fc), corpo = {
       nome: $("#fc-nome").value.trim(), email: $("#fc-email").value.trim(), municipio: mun.value.trim(), mensagem: msg.value.trim(),
       aceite: $("#fc-aceite").checked, site: $("#fc-site").value, captcha: token,
@@ -69,8 +74,8 @@ if (fc) {
       const d = await r.json().catch(() => ({}));
       if (r.status === 429) falha("Muitas mensagens em pouco tempo.", ["Aguarde alguns minutos e tente novamente."]);
       else if (r.status === 400 && Array.isArray(d.erros) && d.erros.length) falha("A mensagem não foi enviada.", d.erros);
-      else falha(NAO_FOI, [MANTIDO], true);
-    } catch { falha(NAO_FOI, [MANTIDO], true); }
+      else falha(NAO_FOI, [MANTIDO], " ou escreva para");
+    } catch { falha(NAO_FOI, [MANTIDO], " ou escreva para"); }
     finally { clearTimeout(limite); ocupado(false); captcha.renovar(); }
   });
   $("#fc-nova").addEventListener("click", () => { fc.reset(); conta(); ok.hidden = true; fc.hidden = false; $("#fc-nome").focus(); });

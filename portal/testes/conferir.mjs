@@ -115,6 +115,11 @@ const fluxos = {
     await p.click("#form-contato button[type=submit]"); if (await p.locator("#fc-erros li").count() !== 4) throw "a validação não apontou os 4 campos";
     const preencher = async () => { await p.fill("#fc-nome", "Teste do portal"); await p.fill("#fc-email", "teste@exemplo.com"); await p.fill("#fc-msg", "Mensagem de teste do portal."); await p.check("#fc-aceite"); };
     await preencher(); p.esperado = true;
+    if (await p.evaluate(() => window.PORTAL && !window.PORTAL.contato.endpoint)) {
+      await p.click("#form-contato button[type=submit]"); await p.waitForSelector("#fc-erros:has-text('ainda não está disponível')");
+      if (await p.isVisible("#fc-ok")) throw "confirmou um envio que não aconteceu";
+      return p;
+    }
     const alvo = "**/api/contato"; await p.route(alvo, (r) => r.fulfill({ status: 503 }));
     await p.click("#form-contato button[type=submit]"); await p.waitForSelector("#fc-erros:has-text('Não foi possível')");
     if ((await p.inputValue("#fc-msg")) === "") throw "a falha apagou a mensagem";

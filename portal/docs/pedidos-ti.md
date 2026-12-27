@@ -1,11 +1,14 @@
 # Pedidos para a TI da FIEB
 
-1. **Repositório e acesso:** endereço do Git da FIEB, usuário com permissão de envio e o nome da branch de publicação.
-2. **Servidor:** confirmar IIS (versão), ambientes de homologação e produção e quem publica em cada um.
-3. **Domínio:** endereço definitivo, com ou sem `www`, e certificado HTTPS. O endereço entra na configuração do portal antes da publicação.
-4. **.NET:** instalar o ASP.NET Core Hosting Bundle do .NET 10 no servidor do Fale conosco. O .NET 8 deixou de ter suporte em novembro de 2026.
-5. **E-mail do Fale conosco:** servidor SMTP, porta, tipo de segurança, conta de envio e caixa que recebe. As senhas são cadastradas direto no servidor, sem passar por Git, chat ou e-mail.
-6. **CAPTCHA:** escolher Turnstile, reCAPTCHA v2 ou hCaptcha e criar as duas chaves (site e secreta) para os domínios de homologação e produção.
-7. **Rede:** liberar a saída do servidor para o SMTP e para o provedor do CAPTCHA; informar o IP do balanceador, se houver.
-8. **Conteúdo incorporado:** confirmar que o relatório do Power BI continua com "Publicar na Web" ativo e que os álbuns do Flickr são públicos.
-9. **Operação:** cópia de segurança, monitoramento do endereço `/api/contato/situacao` e contato para incidentes.
+O portal está em https://github.com/admniti/mov-ba-educacao, na branch `main`. São arquivos HTML, CSS e JavaScript, prontos para publicar a partir da raiz do repositório.
+
+1. **Endereço do site:** domínio definitivo, com ou sem `www`, e certificado HTTPS. Com ele, completamos o mapa do site para buscadores e a imagem que aparece ao compartilhar o link.
+2. **Homologação:** endereço de teste para a validação antes da publicação, se houver.
+3. **Envio do Fale conosco:** o formulário está pronto e aguarda uma destas opções:
+   - as credenciais de SMTP (servidor, porta, tipo de segurança e conta de envio); ou
+   - uma API de disparo de e-mail (endereço e documentação).
+
+   Informar também a caixa que vai receber as mensagens. Por segurança, combinar um canal próprio para as senhas, fora do Git, de chat e de e-mail.
+4. **Proteção contra envios automáticos:** dizer se a FIEB já usa um serviço de CAPTCHA. Ele entra junto com o envio do formulário.
+5. **Página 404:** configurar o servidor para mostrar o arquivo `404.html` quando o endereço não existir.
+6. **Conteúdo incorporado:** confirmar que o relatório do Power BI continua com "Publicar na Web" ativo e que os álbuns do Flickr são públicos.

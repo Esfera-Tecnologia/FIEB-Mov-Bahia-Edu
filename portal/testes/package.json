@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "description": "Conferência automática do portal (só para desenvolvimento)",
+  "scripts": { "test": "node conferir.mjs" },
+  "devDependencies": { "axe-core": "^4.10.0", "playwright": "^1.50.0" }
+}

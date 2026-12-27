@@ -1,0 +1,35 @@
+<!-- @pagina
+{
+  "rota": "/participe/fale-conosco",
+  "titulo": "Fale conosco — Movimento Bahia pela Educação",
+  "descricao": "Contatos do Movimento Bahia pela Educação e formulário de mensagem para a coordenação executiva.",
+  "capa": {
+    "titulo": "Fale conosco"
+  }
+}
+-->
+<!-- @secao Capa -->
+<p class="pg-lead">Escreva para o Movimento pelo formulário ou pelos contatos desta página.</p>
+<!-- @fim -->
+<main id="conteudo" tabindex="-1">
+<!-- Fale conosco (RF40) — modelo padrão: capa + texto com margem (formulário no texto; contatos na margem) -->
+<partial name="_Capa" />
+
+<section class="pg-sec" aria-label="Contatos e formulário" data-bloco="texto-margem">
+  <div class="wrap pg-duas pg-duas--contato">
+    <div class="pg-texto pg-texto--largo">
+      <partial name="_Contato" />
+    </div>
+    <aside class="pg-margem" aria-label="Nesta página">
+      <figure class="contato-arte"><img src="/assets/imagens/fale-conosco.webp" alt="Duas crianças sentadas conversam por um telefone de copos e barbante. Entre elas, os contatos do Movimento: bahiapelaeducacao@fieb.org.br e (71) 99995-2729, com Daniela Bitencourt, coordenadora executiva" width="1400" height="560"></figure>
+      <p class="pg-margem__t hand">contatos</p>
+      <ul class="contact-list contact-list--pg">
+        <li><span>E-mail</span><a href="mailto:bahiapelaeducacao@fieb.org.br">bahiapelaeducacao@fieb.org.br</a></li>
+        <li><span>Coordenadora Executiva do Movimento Bahia pela Educação</span><span class="contact-list__v"><b>Daniela Bitencourt</b></span></li>
+        <li><span>Telefone</span><a href="tel:+5571999952729">(71) 99995-2729</a></li>
+      </ul>
+      {{INSTA_CTA}}
+    </aside>
+  </div>
+</section>
+</main>

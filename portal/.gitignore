@@ -1,0 +1,7 @@
+node_modules/
+__pycache__/
+bin/
+obj/
+.DS_Store
+*.local.json
+.env*

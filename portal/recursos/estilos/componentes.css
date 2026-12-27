@@ -1,0 +1,176 @@
+/* =========================================================
+   Movimento Bahia pela Educação — Fase 1 (Documento de Requisitos v1.0)
+   Conceito do caderno: papel pautado, margem vermelha, anotações à mão
+   e seções organizadas como lições. Complementa tokens.css e main.css.
+   ========================================================= */
+
+/* Cabeçalho: local e data do acesso (RF04.6) e Fale conosco */
+
+/* Resultados da busca (RF05) */
+.busca-res { list-style: none; margin: .5rem 0 0; padding: 0; max-height: min(60vh, 520px); overflow: auto; }
+.busca-res li + li { border-top: 1px solid var(--rule); }
+.busca-res a { display: grid; gap: .15rem; padding: .8rem .25rem; text-decoration: none; color: var(--mbe-ink); }
+.busca-res a:hover b, .busca-res a:focus-visible b { color: var(--mbe-blue); text-decoration: underline; }
+.busca-res b { font-family: var(--font-head); font-size: 1rem; }
+.busca-res__secao { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.busca-res__trecho { font-size: .92rem; color: #3A3E49; }
+.busca-res mark { background: #FFE39A; color: inherit; padding: 0 .1em; border-radius: 2px; }
+.busca-res__vazio { padding: .8rem .25rem; }
+
+/* Cabeçalho das lições */
+
+/* ---------------- Abertura (RF01) ---------------- */
+
+/* Carrossel de fotos: fotos presas na página do caderno */
+.album { position: relative; }
+
+/* ---------------- Lição 1 — Como está a Bahia? ---------------- */
+
+.combo { position: relative; }
+.combo input { width: 100%; font: inherit; font-size: 1.1rem; padding: .85rem 1rem; min-height: 54px; border: 2px solid var(--mbe-ink); border-radius: var(--radius); background: #fff; }
+.combo__lista { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); list-style: none; margin: 0; padding: .3rem 0; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: 0 14px 28px -16px rgba(22,23,29,.4); max-height: 320px; overflow: auto; }
+.combo__lista li { padding: .65rem 1rem; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: .5rem; }
+.combo__lista li[aria-selected="true"], .combo__lista li:hover { background: #EAF1FB; color: var(--mbe-blue); }
+.combo__lista small { color: var(--muted); font-size: .78rem; }
+.combo__nada { color: var(--muted); cursor: default !important; }
+
+/* mapa por nível — quanto mais escuro, mais preenchido o caderno */
+.mapa-nivel { position: relative; margin: 0; }
+.mapa-nivel__svg { display: block; width: 100%; height: auto; max-height: 560px; }
+#mapa-muns path { stroke: #fff; stroke-width: .5; cursor: pointer; }
+#mapa-muns path:hover { stroke: var(--mbe-ink); stroke-width: 1.2; }
+#mapa-muns path.sel { stroke: var(--mbe-orange); stroke-width: 2.4; }
+#mapa-muns path.toque { stroke: var(--mbe-ink); stroke-width: 2.2; }
+.mapa-nivel__contorno { fill: none; stroke: var(--mbe-ink); stroke-width: 1.4; pointer-events: none; }
+/* escala lilás → roxo, do nível mais baixo ao mais alto */
+.nv0 { --c: #F4EEF8; } .nv1 { --c: #E0D0EE; } .nv2 { --c: #C5A9DF; } .nv3 { --c: #A57ECB; } .nv4 { --c: #7F52AE; } .nv5 { --c: #55287F; } .nd { --c: #fff; }
+#mapa-muns path { fill: var(--c); }
+#mapa-muns path.nd { fill: url(#nd-hach); fill: #EEE; }
+.mapa-nivel__titulo { font-family: var(--font-head); font-weight: 700; }
+.mapa-nivel__leg { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .15rem 1rem; font-size: .82rem; }
+.mapa-nivel__leg li { display: grid; gap: .5rem; align-items: center; padding: .15rem 0; border-bottom: 1px dashed #dde2ea; }
+.mapa-nivel__leg i { background: var(--c); border: 1px solid rgba(22,23,29,.2); }
+.mapa-nivel__leg i.nd { background: #EEE; }
+.mapa-nivel__leg b { font-family: var(--font-head); }
+.mapa-nivel__tip { position: absolute; pointer-events: none; background: var(--mbe-ink); color: #fff; font-family: var(--font-head); font-weight: 700; font-size: .8rem; padding: .3rem .55rem; border-radius: 4px; transform: translate(-50%, -130%); white-space: nowrap; z-index: 5; }
+
+/* card do município (RF51) — página do caderno */
+.grafico .gr { stroke: #DCE2EA; stroke-width: 1; }
+.grafico .eixo { font-size: 12px; fill: var(--muted); font-family: var(--font-body); }
+.grafico .obs { fill: none; stroke: var(--mbe-blue); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.grafico .obs-p { fill: var(--mbe-blue); stroke: #fff; stroke-width: 2; }
+.grafico .meta { fill: none; stroke: var(--mbe-orange); stroke-width: 2.5; stroke-dasharray: 7 6; }
+.grafico .meta-p { fill: #fff; stroke: var(--orange-700); stroke-width: 2; }
+.grafico .rot { font-family: var(--font-head); font-weight: 700; font-size: 13px; }
+.grafico .rot--obs { fill: var(--mbe-blue); }
+.grafico .rot--meta { fill: var(--orange-700); font-size: 12px; }
+.grafico .var { font-family: "Anotacao", sans-serif; font-weight: 600; font-size: 21px; fill: var(--acento); }
+.card-mun__leg { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; font-size: .82rem; color: var(--muted); margin: .25rem 0 .75rem; }
+.card-mun__leg span { display: inline-flex; align-items: center; gap: .45rem; }
+.lg-obs::before { content: ""; width: 22px; height: 4px; border-radius: 2px; background: var(--mbe-blue); }
+.lg-meta::before { content: ""; width: 22px; border-top: 3px dashed var(--mbe-orange); }
+.card-mun__resumo { display: flex; align-items: baseline; gap: .75rem; margin: 0 0 1rem; padding: .6rem 0; border-block: 1px solid var(--rule); font-size: 1.02rem; }
+.card-mun__resumo b { font-family: var(--font-head); font-weight: 800; padding-right: .75rem; border-right: 2px solid var(--mbe-ink); }
+.selo { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; padding: .9rem 1rem; background: #fff; border: 1px solid var(--rule); border-left: 8px solid var(--c); margin-bottom: 1rem; }
+.selo__nivel { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.15rem; line-height: 1.1; max-width: 7em; }
+.selo__faixa { margin: 0; font-weight: 600; }
+.selo__frase { margin: .15rem 0 0; font-size: .95rem; color: #3A3E49; }
+
+/* ---------------- Lição 2 — Como o Movimento atua? ---------------- */
+.mapa-par { width: 100%; height: auto; display: block; }
+.mapa-par g path { fill: #fff; stroke: #C9CFDA; stroke-width: .4; }
+.mapa-par g path.par { fill: var(--mbe-orange); stroke: #fff; stroke-width: .6; }
+.mapa-par__contorno { fill: none; stroke: var(--mbe-ink); stroke-width: 1.2; }
+
+/* ---------------- Lição 4 — Fale conosco ---------------- */
+
+/* Quem faz parte */
+.members { padding-block: clamp(2.5rem, 2rem + 2vw, 3.5rem); }
+.logos__item { flex-direction: column; }
+.logos__item:has(.logos__papel) { padding-top: 2rem; }
+.logos__papel { position: absolute; top: .6rem; left: 50%; transform: translateX(-50%); font-style: normal; font-family: var(--font-head); font-weight: 700; font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--orange-700); white-space: nowrap; }
+
+/* Rodapé */
+
+/* Janela do Painel (RF47) */
+.painel-modal { width: min(1280px, 96vw); height: min(860px, 92vh); max-width: none; max-height: none; padding: 0; border: 0; border-radius: 8px; overflow: hidden; display: none; }
+.painel-modal[open] { display: grid; grid-template-rows: auto 1fr; }
+.painel-modal::backdrop { background: rgba(22,23,29,.7); }
+.painel-modal__cab { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .5rem .5rem .5rem 1.25rem; border-bottom: 1px solid var(--rule); background: #fff; }
+.painel-modal__cab h2 { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: 1.05rem; }
+.painel-modal__corpo { position: relative; background: var(--paper-2); }
+.painel-modal__frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+.painel-modal__estado { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: .6rem; text-align: center; padding: 2rem; max-width: 46ch; margin: auto; }
+.painel-modal__estado p { margin: 0; }
+.spinner { width: 42px; height: 42px; border-radius: 50%; border: 4px solid var(--line); border-top-color: var(--mbe-blue); animation: gira 1s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+@media (max-width: 760px) { .painel-modal { width: 100vw; height: 100dvh; border-radius: 0; } }
+
+/* Celular */
+@media (max-width: 520px) { .selo { grid-template-columns: 1fr; gap: .4rem; } .selo__nivel { max-width: none; } }
+/* Capa: consulta do município (RF51) e mapa por nível */
+#municipio { scroll-margin-top: calc(var(--header-h) + 24px); }
+.capa__busca { align-items: stretch; }
+.capa__busca .combo { flex: 1; min-width: 0; }
+.capa__busca .combo input { min-height: 52px; }
+.capa__busca .btn { min-height: 52px; white-space: nowrap; }
+.capa__aviso { color: var(--muted); font-weight: 400; font-size: .9rem; }
+.capa__mapa .mapa-nivel__svg { max-height: 64vh; }
+.capa__mapa figcaption { display: block; }
+.mapa-nivel__titulo span { font-weight: 400; color: var(--muted); }
+.capa__exp button { min-height: 44px; }
+
+/* Folha do município */
+.folha__nome small { display: block; font-size: .42em; font-weight: 700; letter-spacing: 0; color: var(--muted); margin-bottom: .15rem; }
+.folha .card-mun__grafico { margin-top: .25rem; }
+.folha .selo { margin-top: .2rem; }
+.folha .lado .licao { margin-top: 1.25rem; }
+.folha__links { display: flex !important; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .6rem !important; }
+.folha__pe .btn { min-height: 44px; }
+
+/* Lição 1: carrossel no lugar da foto do "O que é" */
+
+/* Lição 2: ranking, chamada da folha e Painel */
+
+/* Lição 3: mapa do PAR no lugar da ilustração */
+
+/* Lição 4: trilhas do PAR na linha do tempo */
+
+/* Lição 5: Fale conosco */
+.join__grid--f1 { grid-template-columns: minmax(0, 1fr) !important; max-width: 720px; }
+.join__card--contact .btn { justify-self: start; align-self: flex-start; margin-top: .5rem; }
+.contact-list__v { overflow-wrap: anywhere; }
+
+/* =========================================================
+   Política de Privacidade (RF44) — página do caderno
+   ========================================================= */
+.pol-capa__in { padding-left: max(clamp(1.15rem, .6rem + 2.5vw, 2.5rem), calc(var(--margem) + 1rem)); }
+@media (min-width: 1341px) { .pol-capa__in { padding-left: clamp(1.15rem, .6rem + 2.5vw, 2.5rem); } }
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; margin: 0 0 1.25rem; padding: 0; font-size: .88rem; color: var(--muted); }
+.breadcrumb li + li::before { content: "›"; margin-right: .3rem; }
+.breadcrumb a { color: var(--mbe-blue); }
+.pol-capa__titulo { font-family: var(--font-head); font-weight: 800; font-size: clamp(1.8rem, 1.2rem + 2.2vw, 3rem); line-height: 1.1; letter-spacing: -.015em; margin: 0 0 .75rem; max-width: 22em; }
+.pol-capa__meta { margin: 0 0 1rem; font-size: .9rem; color: var(--muted); }
+.pol-capa__lead { font-size: var(--fs-1); max-width: 60ch; margin: 0 0 .75rem; }
+.pol-capa__dpo { margin: 0; padding: .6rem .9rem; background: #FFF6D8; display: inline-block; transform: rotate(-.4deg); }
+.pol { background: #fff; border-top: 1px solid var(--rule); }
+.pol__in { display: grid; gap: 2rem 4rem; }
+@media (min-width: 1000px) { .pol__in { grid-template-columns: 17rem minmax(0, 1fr); align-items: start; } .pol__sumario { position: sticky; top: calc(var(--header-h) + 1.5rem); max-height: calc(100vh - var(--header-h) - 3rem); overflow: auto; } }
+.pol__sumario-titulo { font-family: var(--font-head); font-weight: 800; font-size: 1rem; margin: 0 0 .5rem; }
+.pol__sumario ol { list-style: none; margin: 0; padding: 0; }
+.pol__sumario a { display: flex; gap: .5rem; align-items: baseline; padding: .35rem 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--mbe-ink); font-size: .92rem; }
+.pol__sumario a:hover { color: var(--mbe-blue); text-decoration: underline; }
+.pol__sumario .hand { color: var(--acento); font-size: 1.2rem; min-width: 1.6rem; line-height: 1; }
+.pol__texto { max-width: 72ch; font-size: 1.02rem; line-height: 1.65; }
+.pol__texto p { margin: 0 0 1rem; }
+.pol__h2 { font-family: var(--font-head); font-weight: 800; font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem); line-height: 1.25; margin: 2.5rem 0 1rem; padding-top: .5rem; border-top: 2px solid var(--line); scroll-margin-top: calc(var(--header-h) + 1rem); }
+.pol__h2:first-child { margin-top: 0; }
+.pol__h2 .hand { color: var(--acento); font-size: 1.5em; font-weight: 600; margin-right: .2rem; }
+.pol__h3 { font-family: var(--font-head); font-weight: 700; font-size: 1.05rem; margin: 1.75rem 0 .6rem; }
+.pol__lista { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+.pol__lista li { margin-bottom: .45rem; }
+.pol__lista ul { margin-top: .4rem; padding-left: 1.2rem; list-style: circle; }
+.pol__citacao { margin: 0 0 1.1rem; padding: .8rem 1.1rem; border-left: 4px solid var(--mbe-purple); background: var(--paper); font-style: italic; }
+.pol__citacao p { margin: 0; }
+.pol__fim { margin-top: 2rem; }

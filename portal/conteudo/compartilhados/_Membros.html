@@ -1,0 +1,23 @@
+<!-- Faixa de logos dos membros, acima do rodapé (RF42). A página com "sem_faixa_logos" não recebe esta faixa -->
+<section class="members section" id="integrantes" data-busca="nao" aria-labelledby="members-titulo">
+  <div class="wrap">
+    <div class="section-head section-head--row" data-anim="rise">
+      <div>
+        <h2 id="members-titulo" class="h2">Membros</h2>
+      </div>
+      <a class="link-arrow" href="/sobre/quem-somos">Quem somos</a>
+    </div>
+    <div class="logos" data-anim="rise">
+      <div class="logos__viewport" id="logos-viewport" tabindex="0" role="region" aria-label="Logos dos membros do Movimento (rolagem horizontal)">
+        <ul class="logos__track" id="logos-track">
+{{LOGOS}}
+        </ul>
+      </div>
+      <div class="logos__controls">
+        <button type="button" class="logos__btn" data-logos="prev" aria-controls="logos-viewport"><span aria-hidden="true">←</span><span class="visually-hidden">Logos anteriores</span></button>
+        <button type="button" class="logos__btn logos__btn--play" data-logos="toggle" aria-controls="logos-viewport" aria-pressed="false"><span class="logos__pause-ico" aria-hidden="true"></span><span class="logos__label">Pausar</span></button>
+        <button type="button" class="logos__btn" data-logos="next" aria-controls="logos-viewport"><span aria-hidden="true">→</span><span class="visually-hidden">Próximos logos</span></button>
+      </div>
+    </div>
+  </div>
+</section>

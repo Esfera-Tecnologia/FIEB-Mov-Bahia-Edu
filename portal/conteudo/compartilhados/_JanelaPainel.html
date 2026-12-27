@@ -1,0 +1,22 @@
+<!-- Janela única para conteúdo incorporado: Painel (Power BI, RF47) e fotos (Flickr, RF20) -->
+<dialog class="painel-modal" id="painel-modal" aria-labelledby="painel-titulo">
+  <div class="painel-modal__cab">
+    <h2 id="painel-titulo">Painel da Educação dos Municípios</h2>
+    <a class="painel-modal__origem" data-painel-link href="#" target="_blank" rel="noopener"><span data-m="link">Abrir no Power BI</span><partial name="_IconeExterno" /></a>
+    <button type="button" class="icon-btn" data-painel-fechar aria-label="Fechar"><partial name="_IconeFechar" /></button>
+  </div>
+  <p class="painel-modal__aviso" id="painel-aviso" hidden>Para acessar os dados mais aprofundados do painel, é preciso preencher um breve cadastro.</p>
+  <div class="painel-modal__corpo" id="painel-corpo">
+    <div class="painel-modal__estado" id="painel-carregando" hidden><span class="spinner" aria-hidden="true"></span><p>Carregando <span data-m="nome">o painel</span>…</p></div>
+    <div class="painel-modal__estado" id="painel-consent" hidden>
+      <p><b><span data-m="Nome">O painel</span> é um conteúdo incorporado do <span data-m="servico">Power BI (Microsoft)</span>.</b></p>
+      <p data-m-consent>Para ver aqui, é preciso permitir conteúdos incorporados de terceiros.</p>
+      <p class="painel-modal__acoes"><button type="button" class="btn btn--primary" data-painel-permitir>Permitir e carregar</button> <a class="btn btn--ghost" data-painel-link href="#" target="_blank" rel="noopener"><span data-m="link">Abrir no Power BI</span><partial name="_IconeExterno" /></a></p>
+    </div>
+    <div class="painel-modal__estado" id="painel-erro" hidden>
+      <p><b>Não foi possível carregar <span data-m="nome">o painel</span>.</b></p>
+      <p>Verifique sua conexão e tente novamente.</p>
+      <p class="painel-modal__acoes"><button type="button" class="btn btn--primary" data-painel-tentar>Tentar novamente</button> <a class="btn btn--ghost" data-painel-link href="#" target="_blank" rel="noopener"><span data-m="link">Abrir no Power BI</span><partial name="_IconeExterno" /></a></p>
+    </div>
+  </div>
+</dialog>

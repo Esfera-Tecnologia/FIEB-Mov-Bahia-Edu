@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- Moldura de todas as páginas. O marcador MAIN recebe o conteúdo da página (no Razor: @RenderBody()) -->
+<html lang="pt-BR">
+<head>
+<partial name="_Head" />
+</head>
+<body data-pagina="{{PG_ID}}">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+<partial name="_Cabecalho" />
+<partial name="_MenuCelular" />
+{{MAIN}}
+
+<partial name="_Membros" />
+<partial name="_JanelaPainel" />
+<partial name="_Rodape" />
+<a class="to-top" href="#topo" aria-label="Voltar ao topo"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+
+<partial name="_AvisoCookies" />
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script type="application/json" id="config-portal">{{CONFIG_JSON}}</script>
+{{SCRIPTS_PAGINA}}<script src="/assets/portal.js" defer></script>
+</body>
+</html>

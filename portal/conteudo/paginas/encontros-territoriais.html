@@ -1,0 +1,66 @@
+<!-- @pagina
+{
+  "rota": "/acoes/formacoes/encontros-territoriais",
+  "titulo": "Encontros Territoriais — Movimento Bahia pela Educação",
+  "descricao": "Sete encontros territoriais em 2026, em Juazeiro, Ilhéus, Feira de Santana, Vitória da Conquista, Barreiras, Eunápolis e Salvador, com 1.156 profissionais da educação certificados.",
+  "capa": {
+    "titulo": "Encontros Territoriais",
+    "imagem": "banners/capa-encontros-territoriais.webp",
+    "alt": "Plateia do encontro em Vitória da Conquista"
+  }
+}
+-->
+<!-- @secao Capa -->
+<p class="pg-lead">Os <strong>Encontros Territoriais do Movimento Bahia pela Educação</strong> foram realizados em sete localidades ao longo de 2026 e reuniram representantes de mais da metade dos 417 municípios do estado.</p>
+<!-- @fim -->
+<main id="conteudo" tabindex="-1">
+<!-- Encontros Territoriais (RF20) — modelo padrão: capa + texto com margem + bloco "tabela" -->
+<partial name="_Capa" />
+
+<section class="pg-sec" aria-label="Sobre os encontros" data-bloco="texto-margem">
+  <div class="wrap pg-duas">
+    <div class="pg-texto">
+      <p>Ao todo, foram certificados 1.156 profissionais, entre secretários municipais de educação, coordenadores pedagógicos, gestores escolares, formadores, articuladores e técnicos educacionais.</p>
+      <p>A programação contou com palestras e debates sobre alfabetização na idade certa, letramento matemático, financiamento educacional e boas práticas na gestão da educação pública.</p>
+      <p>Entre os palestrantes estiveram referências nacionais da área educacional, como Mozart Neves Ramos, Maria Helena Guimarães de Castro e Kátia Smole, além de Leomar da Silva, Cristiane Chica, Silvia Regina Longato e Cenilza Pereira.</p>
+      <p>A expressiva participação dos municípios baianos evidencia o fortalecimento do compromisso coletivo com a melhoria da educação e reforça o papel do Movimento como espaço de cooperação, articulação e disseminação de políticas voltadas à garantia do direito de aprender.</p>
+    </div>
+    <aside class="pg-margem" aria-label="Nesta página">
+      <p class="pg-margem__t hand">em números</p>
+      <p class="num"><b>7</b> encontros em 2026</p>
+      <p class="num"><b>1.156</b> profissionais certificados</p>
+      <p class="pg-margem__t hand">Veja mais no caderno</p>
+      <ul class="pg-margem__links"><li><a class="link-arrow" href="/acoes/formacoes">Nossas formações</a></li><li><a class="link-arrow" href="/sobre/historico">Histórico</a></li></ul>
+    </aside>
+  </div>
+</section>
+
+<section class="pg-bloco pg-bloco--papel2" id="os-encontros" aria-labelledby="os-encontros-t" data-bloco="tabela">
+  <div class="wrap">
+    <header class="pg-bloco__cab">
+      <h2 id="os-encontros-t" class="pg-h2">Os sete encontros</h2>
+      <p class="pg-intro">Ordene por data, município ou participantes. Os álbuns de fotos, publicados no Flickr do Sistema FIEB, abrem nesta página.</p>
+    </header>
+    <div class="enc">
+      <table class="enc__tab" id="enc-tab">
+        <caption class="visually-hidden">Encontros Territoriais de 2026: foto, município, data, local, participantes e álbum de fotos. Os botões do cabeçalho ordenam a tabela.</caption>
+        <thead>
+          <tr>
+            <th scope="col" class="enc__foto-h"><span class="visually-hidden">Foto</span></th>
+            <th scope="col" aria-sort="none"><button type="button" data-ordenar="municipio">Município<span class="enc__seta" aria-hidden="true"></span></button></th>
+            <th scope="col" aria-sort="ascending"><button type="button" data-ordenar="data">Data<span class="enc__seta" aria-hidden="true"></span></button></th>
+            <th scope="col">Local</th>
+            <th scope="col" aria-sort="none"><button type="button" data-ordenar="participantes">Participantes<span class="enc__seta" aria-hidden="true"></span></button></th>
+            <th scope="col">Álbum de fotos</th>
+          </tr>
+        </thead>
+        <tbody>
+{{ENCONTROS_TABELA}}
+        </tbody>
+      </table>
+      <p class="visually-hidden" id="enc-status" role="status"></p>
+      <p class="enc__creditos"><b>Fotos:</b> Juazeiro, Ivan Cruz/Coperphoto/Sistema FIEB; Ilhéus, Clodoaldo Ribeiro/Coperphoto/Sistema FIEB; Feira de Santana, Sergio Pedreira/Coperphoto/Sistema FIEB; Vitória da Conquista, Elisângela Rosa/Coperphoto/Sistema FIEB; Barreiras, Péricles Monteiro/Coperphoto/Sistema FIEB; Eunápolis, Valma Silva Santos/Sesi Bahia; Salvador, Antônio Cavalcante/Coperphoto/Sistema FIEB.</p>
+    </div>
+  </div>
+</section>
+</main>

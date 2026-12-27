@@ -1,0 +1,48 @@
+/* =========================================================
+   Tokens — Movimento Bahia pela Educação
+   Cores amostradas dos vetores originais da marca (logo PDF).
+   Tipografia: substitutas temporárias declaradas (ver docs/).
+   ========================================================= */
+
+@font-face { font-family: "Montserrat"; font-weight: 600; font-style: normal; font-display: swap; src: url("fontes/montserrat-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; font-style: normal; font-display: swap; src: url("fontes/montserrat-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 800; font-style: normal; font-display: swap; src: url("fontes/montserrat-latin-800-normal.woff2") format("woff2"); }
+/* Anotações e rótulos: Montserrat reduzida, para não ficar maior que o texto em volta */
+@font-face { font-family: "Anotacao"; font-weight: 600; font-style: normal; font-display: swap; size-adjust: 66%; src: url("fontes/montserrat-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 400; font-style: normal; font-display: swap; src: url("fontes/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 600; font-style: normal; font-display: swap; src: url("fontes/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 700; font-style: normal; font-display: swap; src: url("fontes/source-sans-3-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  /* Marca — cores do lápis */
+  --mbe-orange:  #F2992D;
+  --mbe-purple:  #6E44A5;
+  --mbe-blue:    #2A4CA5;
+  --mbe-cyan:    #48B9D6;
+  --mbe-ink:     #16171D; /* lettering da marca (#040606) suavizado p/ texto longo */
+
+  /* Derivadas para interface (contraste AA) */
+  --blue-700:   #1F3C88;   /* hover de botões */   /* faixa "Como está a Bahia?" */
+  --purple-600: #5E3994;   /* texto roxo sobre branco (AA) */
+  --orange-700: #94500A;   /* texto laranja sobre claro (AA) */
+  --red-600:    #C81E2A;   /* só mensagens de erro (formulários) */ /* linha de margem do caderno */   /* papel do caderno */   /* pauta */   /* divisórias */
+  --muted:      #4A4F5B;   /* textos de apoio: contraste reforçado */
+  --white:      #FFFFFF;
+
+  /* Tipografia */
+  --font-head: "Montserrat", "TCCC Unity Headline", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Myriad Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-0: 1rem;        /* 16–17 px corpo */
+  --fs-1: 1.125rem;
+  --fs-2: clamp(1.25rem, 1.1rem + .5vw, 1.5rem);
+  --fs-3: clamp(1.6rem, 1.25rem + 1.3vw, 2.4rem);
+  --fs-4: clamp(2.2rem, 1.5rem + 3vw, 4.25rem);
+
+  /* Espaço */
+  --sec: clamp(4rem, 2.6rem + 5vw, 7.5rem);
+  --wrap: 1240px;
+  --radius: 6px;
+  --header-h: 84px;
+  --pauta: 34px;
+}

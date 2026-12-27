@@ -1,0 +1,90 @@
+{
+  "_sobre": "Fonte única da navegação: gera o cabeçalho, o menu do celular, o rodapé, a trilha \"Você está em\", a sequência de páginas e o sitemap. \"menu\": false tira o item do menu principal, mas mantém a página e o link do rodapé.",
+  "principal": [
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "Sobre o Movimento",
+      "descricao": "Quem integra o Movimento, sua visão, a trajetória desde 2025, como atua e o desafio da Bahia.",
+      "filhos": [
+        {
+          "label": "Quem somos",
+          "url": "/sobre/quem-somos"
+        },
+        {
+          "label": "Visão e propósito",
+          "url": "/sobre/visao-e-proposito"
+        },
+        {
+          "label": "Histórico",
+          "url": "/sobre/historico"
+        },
+        {
+          "label": "Como atuamos?",
+          "url": "/sobre/como-atuamos"
+        },
+        {
+          "label": "O Desafio da Bahia",
+          "url": "/sobre/o-desafio-da-bahia"
+        }
+      ]
+    },
+    {
+      "label": "Nossas ações",
+      "descricao": "Formações, Painel da Educação dos Municípios, Prêmio Município Alfabetizador e mais.",
+      "filhos": [
+        {
+          "label": "Nossas formações",
+          "url": "/acoes/formacoes",
+          "filhos": [
+            {
+              "label": "Encontros Territoriais",
+              "url": "/acoes/formacoes/encontros-territoriais"
+            },
+            {
+              "label": "Formações para professores",
+              "url": "/acoes/formacoes/par"
+            },
+            {
+              "label": "Alfabetização Inclusiva",
+              "url": "/acoes/formacoes/alfabetizacao-inclusiva"
+            },
+            {
+              "label": "Lideranças Transformacionais para a Escola",
+              "url": "/acoes/formacoes/liderancas-transformacionais"
+            }
+          ]
+        },
+        {
+          "label": "Painel da Educação dos Municípios",
+          "url": "/acoes/painel-da-educacao"
+        },
+        {
+          "label": "Prêmio Município Alfabetizador",
+          "url": "/acoes/premio"
+        }
+      ]
+    },
+    {
+      "label": "Fale conosco",
+      "url": "/participe/fale-conosco",
+      "menu": false
+    }
+  ],
+  "rodape": [
+    {
+      "label": "Política de Privacidade",
+      "url": "/privacidade"
+    },
+    {
+      "label": "Política de Cookies",
+      "url": "/cookies"
+    },
+    {
+      "label": "Termos de Uso",
+      "url": "/termos-de-uso"
+    }
+  ]
+}

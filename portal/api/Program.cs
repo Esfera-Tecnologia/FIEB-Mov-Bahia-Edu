@@ -42,7 +42,7 @@ app.UseRateLimiter();
 if (opcoes.Pendencias().ToList() is { Count: > 0 } faltam)
     app.Logger.LogWarning("Fale conosco sem configuração completa. Faltam: {Faltam}", string.Join(", ", faltam));
 
-// No IIS, como aplicativo /api, a rota chega como /contato; rodando sozinho, como /api/contato
+// Publicado como aplicativo em /api, a rota chega como /contato; rodando sozinho, como /api/contato
 foreach (var prefixo in new[] { "", "/api" })
 {
     app.MapPost($"{prefixo}/contato", ReceberAsync).RequireRateLimiting("envio");

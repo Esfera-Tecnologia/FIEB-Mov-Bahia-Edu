@@ -2,7 +2,7 @@ using System.Net.Mail;
 
 namespace MovimentoBahia.Contato;
 
-/// <summary>Dados enviados pelo formulário do Fale conosco (recursos/scripts/fale-conosco.js).</summary>
+/// <summary>Dados enviados pelo formulário do Fale conosco.</summary>
 public sealed record MensagemContato(
     string? Nome, string? Email, string? Municipio, string? Mensagem, bool Aceite, string? Site, string? Captcha)
 {

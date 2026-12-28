@@ -66,15 +66,15 @@ O formulário está pronto e **desligado em produção** (`"ativo": false`): a p
 
    | Variável | Exemplo |
    |---|---|
-   | `Contato__Destinatario` | quem recebe (aceita mais de um, separados por vírgula) |
+   | `Contato__Destinatario` | quem recebe; já vem com o e-mail do Movimento (aceita mais de um, separados por vírgula) |
    | `Contato__Remetente` | conta autorizada a enviar |
-   | `Contato__Smtp__Servidor` / `Contato__Smtp__Porta` | `smtp.exemplo.org.br` / `587` |
-   | `Contato__Smtp__Seguranca` | `StartTls`, `SslOnConnect` ou `None` |
+   | `Contato__Smtp__Servidor` / `Contato__Smtp__Porta` | já em `appsettings.json`: `Mailingsesi` / `25` |
+   | `Contato__Smtp__Seguranca` | já em `appsettings.json`: `None` (`StartTls` ou `SslOnConnect` se o servidor passar a ter TLS) |
    | `Contato__Smtp__Usuario` / `Contato__Smtp__Senha` | se o servidor exigir |
    | `Contato__Captcha__Provedor` / `Contato__Captcha__ChaveSecreta` | `turnstile`, `recaptcha` ou `hcaptcha` |
    | `Contato__ProxiesConfiaveis__0` | IP do balanceador, se houver |
 
-4. Abra `/api/contato/situacao`: deve responder `configurado`.
+4. Na pasta publicada, rode `dotnet MovimentoBahia.Contato.dll --testar-envio`: envia uma mensagem de teste e mostra o erro do SMTP, se houver. Depois abra `/api/contato/situacao`: deve responder `configurado`.
 5. Em `conteudo/portal.json`, ponha `"ativo": true` e, se houver CAPTCHA, o mesmo provedor e a **chave de site** (pública). Rode o build e publique `site/`. O build libera o provedor na política de segurança.
 6. Envie uma mensagem de teste e confira a chegada.
 

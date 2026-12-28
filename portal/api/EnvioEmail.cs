@@ -1,3 +1,4 @@
+using MailKit;
 using MailKit.Net.Smtp;
 using Microsoft.Extensions.Options;
 using MimeKit;
@@ -9,7 +10,7 @@ public interface IEnvioMensagem
     Task EnviarAsync(MensagemContato m, CancellationToken ct);
 }
 
-/// <summary>Envia a mensagem pelo SMTP da FIEB. Na Fase 2, basta outra implementação de IEnvioMensagem para também gravar no banco.</summary>
+/// <summary>Envia a mensagem pelo servidor SMTP configurado. Para gravar em banco ou usar outro canal, basta outra implementação de IEnvioMensagem.</summary>
 public sealed class EnvioEmail(IOptions<OpcoesContato> opcoes) : IEnvioMensagem
 {
     public async Task EnviarAsync(MensagemContato m, CancellationToken ct)
@@ -36,7 +37,7 @@ public sealed class EnvioEmail(IOptions<OpcoesContato> opcoes) : IEnvioMensagem
         using var smtp = new SmtpClient { Timeout = 20_000 };
         await smtp.ConnectAsync(o.Smtp.Servidor, o.Smtp.Porta, o.Smtp.Seguranca, ct);
         if (o.Smtp.Usuario != "") await smtp.AuthenticateAsync(o.Smtp.Usuario, o.Smtp.Senha, ct);
-        await smtp.SendAsync(email, ct);
+        await smtp.SendAsync(new SendRequest(email), ct);
         await smtp.DisconnectAsync(true, ct);
     }
 }

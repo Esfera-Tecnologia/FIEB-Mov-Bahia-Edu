@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Gera a versão entregue ao cliente: só HTML, CSS e JavaScript legíveis, sem etapa de build.
+"""Gera a versão entregue ao cliente: site em HTML, CSS e JavaScript legíveis, sem etapa
+de build, e o serviço do Fale conosco em servico-contato/ (cópia de api/).
 
     python3 entrega.py <pasta de saída nova>
 
@@ -58,8 +59,8 @@ window.PORTAL = {{
   /* Endereço "Publicar na Web" do Power BI. Vazio esconde os botões do Painel. */
   painelUrl: {json.dumps(dados["painelUrl"])},
   contato: {{
-    /* Endereço do serviço que envia o Fale conosco (aguardando SMTP ou API de disparo) */
-    endpoint: "",
+    /* Endereço do serviço que envia o Fale conosco (pasta servico-contato/) */
+    endpoint: "/api/contato",
     email: {json.dumps(dados["email"])},
   }},
 }};
@@ -109,6 +110,8 @@ def main():
     (a / "portal.css").unlink()
     (a / "portal.js").unlink()
     (saida / "robots.txt").write_text("User-agent: *\nAllow: /\n", encoding="utf-8")
+    shutil.copytree(RAIZ / "api", saida / "servico-contato", ignore=shutil.ignore_patterns("bin", "obj"))
+    (saida / ".gitignore").write_text(".DS_Store\nbin/\nobj/\n", encoding="utf-8")
     shutil.copy(RAIZ / "leia-me-entrega.md", saida / "README.md")
     print(f"ok: {len(prontas)} páginas em {saida}")
 

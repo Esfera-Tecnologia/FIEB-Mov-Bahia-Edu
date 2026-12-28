@@ -29,8 +29,14 @@ builder.Services.AddRateLimiter(l =>
         _ => new FixedWindowRateLimiterOptions { PermitLimit = opcoes.LimitePorEndereco, Window = TimeSpan.FromMinutes(opcoes.JanelaMinutos) }));
 });
 
+builder.Services.AddCors(c => c.AddDefaultPolicy(p =>
+    p.WithOrigins(opcoes.OrigensPermitidas).WithMethods("POST").WithHeaders("Content-Type")));
+
 var app = builder.Build();
+if (args.Contains("--testar-envio")) return await TestarEnvioAsync(app.Services);
+
 app.UseForwardedHeaders();
+app.UseCors();
 app.UseRateLimiter();
 
 if (opcoes.Pendencias().ToList() is { Count: > 0 } faltam)
@@ -47,6 +53,31 @@ foreach (var prefixo in new[] { "", "/api" })
 }
 
 app.Run();
+return 0;
+
+// Para a TI conferir o SMTP sem depender da página: envia uma mensagem de teste e mostra o resultado
+static async Task<int> TestarEnvioAsync(IServiceProvider servicos)
+{
+    var o = servicos.GetRequiredService<IOptions<OpcoesContato>>().Value;
+    if (o.Pendencias().ToList() is { Count: > 0 } faltam)
+    {
+        Console.Error.WriteLine($"Falta configurar: {string.Join(", ", faltam)}");
+        return 1;
+    }
+    Console.WriteLine($"Servidor {o.Smtp.Servidor}:{o.Smtp.Porta} ({o.Smtp.Seguranca}), de {o.Remetente} para {o.Destinatario}");
+    try
+    {
+        await servicos.GetRequiredService<IEnvioMensagem>().EnviarAsync(new MensagemContato(
+            "Teste do portal", o.Remetente, "", "Mensagem de teste do serviço do Fale conosco.", true, null, null), CancellationToken.None);
+        Console.WriteLine("O servidor aceitou a mensagem. Confira a chegada na caixa de destino.");
+        return 0;
+    }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine($"Não foi enviada. {ex.GetType().Name}: {ex.Message}");
+        return 1;
+    }
+}
 
 static async Task<IResult> ReceberAsync(MensagemContato recebida, IOptions<OpcoesContato> opcoes, VerificadorCaptcha captcha,
     IEnvioMensagem envio, ILogger<Program> log, CancellationToken ct)

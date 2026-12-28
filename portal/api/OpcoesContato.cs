@@ -1,8 +1,8 @@
 namespace MovimentoBahia.Contato;
 
 /// <summary>
-/// Configuração do serviço. Os valores vêm de variáveis de ambiente do servidor (ex.: Contato__Smtp__Senha).
-/// Nenhuma credencial fica no repositório.
+/// Configuração do serviço: seção "Contato" do appsettings.json. Uma variável de ambiente de mesmo nome
+/// (ex.: Contato__Remetente) vale mais que o arquivo. Se um dia houver senha, use só a variável de ambiente.
 /// </summary>
 public sealed class OpcoesContato
 {
@@ -16,8 +16,11 @@ public sealed class OpcoesContato
     public int LimitePorEndereco { get; set; } = 5;
     public int JanelaMinutos { get; set; } = 10;
 
-    /// <summary>IPs dos balanceadores ou proxies da FIEB na frente deste serviço, para reconhecer o IP de quem envia.</summary>
+    /// <summary>IPs dos balanceadores ou proxies na frente deste serviço, para reconhecer o IP de quem envia.</summary>
     public string[] ProxiesConfiaveis { get; set; } = [];
+
+    /// <summary>Endereços do portal, só se o serviço ficar em outro domínio. Ex.: https://www.exemplo.org.br</summary>
+    public string[] OrigensPermitidas { get; set; } = [];
 
     public IEnumerable<string> Pendencias()
     {
@@ -41,7 +44,7 @@ public sealed class OpcoesSmtp
 
 public sealed class OpcoesCaptcha
 {
-    /// <summary>turnstile, recaptcha, hcaptcha ou vazio (sem CAPTCHA). Precisa ser o mesmo de conteudo/portal.json.</summary>
+    /// <summary>turnstile, recaptcha, hcaptcha ou vazio (sem CAPTCHA). Só ligar depois de incluir o CAPTCHA na página.</summary>
     public string Provedor { get; set; } = "";
     public string ChaveSecreta { get; set; } = "";
 }

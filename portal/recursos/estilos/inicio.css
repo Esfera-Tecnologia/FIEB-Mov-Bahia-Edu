@@ -371,3 +371,15 @@ input::placeholder, textarea::placeholder { color: #5E6370; opacity: 1; }
 .sum a:hover::before, .sum a:focus-visible::before { height: 7px; }
 .sum__n, .sum-m__n { width: fit-content; background: linear-gradient(120deg, var(--c) 15%, color-mix(in srgb, var(--c2) 75%, var(--c)) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 @media (forced-colors: active) { .sum__n, .sum-m__n { color: CanvasText; background: none; } }
+
+/* Celular e tablet em pé: as fotos aparecem inteiras, sem cortar as laterais nem a altura */
+@media (max-width: 959px) {
+  .vit__fotos { aspect-ratio: 3 / 2; }
+  .vit__foto img { object-fit: contain; }
+  .pg-capa--imagem { padding-bottom: calc(100vw / 2.3); }
+  .pg-capa__fundo { height: auto; aspect-ratio: 2.3; }
+  .figura img, .figuras--3 .figura img, .figura--corpo:not(.figura--inteira) img, .premio-foto img,
+  .item__midia img, .marco__foto img, .evento__foto img { aspect-ratio: auto; }
+  .figuras--3 { align-items: start; }
+  .enc__foto img { height: auto; }
+}
